@@ -5,28 +5,56 @@
 ;
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @trashman.t2s
-;   sna2skool.py -H -c trashman.ctl trashman.z80 > trashman.skool
-;   skool2html.py -H trashman.skool -T dark -T wide -toOa
+;   sna2skool.py -H --ini ListRefs=2 -c sources/trashman.ctl Trashman.z80 > sources/trashman.skool
+;   skool2html.py -H sources/trashman.skool -T dark -T wide -toOa
 
 [Config]
 Expand=#INCLUDE(Expand)
-RefFiles=bases.ref;analytics.ref;changelog.ref;pokes.ref
+RefFiles=bases.ref;analytics.ref;changelog.ref;facts.ref;graphics.ref;locations.ref;pokes.ref
 GameDir=trashman
+HtmlWriterClass=:trashman.TrashmanHtmlWriter
 
 [Game]
 Game=Trashman
-Logo=#SCR$01,$0B,$0A,$0A,$05(/images/logo)
+Logo=#LOGO0,0(logo)
+Release=Trashman RAM disassembly 20261223
 Copyright=&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/trashman/
 Canonical=https://skoolkit.arcadegeek.co.uk/trashman/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/trashman/
 OgImage=https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png
-StyleSheet=skoolkit.css;skoolkit-dark.css
 LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
+StyleSheet=skoolkit.css;trashman.css
 
 [PageHeaders]
-GameIndex=The complete<>RAM disassembly (work in progress)
+GameIndex=The complete<>RAM disassembly
+Locations=Streets
+StreetMap=Street Map
+
+[Titles+]
+Locations=Streets
+StreetMap=Street Map
+
+[Paths+]
+Graphics=graphics/graphics.html
+Locations=graphics/locations.html
+StreetMap=graphics/map.html
+
+[Links+]
+Graphics=[Graphics]
+Locations=[Streets]
+StreetMap=[Street Map]
+
+[Page:Graphics]
+SectionPrefix=Graphics
+
+[Page:Locations]
+SectionPrefix=Location
+
+[Page:StreetMap]
+JavaScript=openseadragon.min.js;street-map.js
+PageContent=#INCLUDE(StreetMap)
 
 [Index]
 MemoryMaps
@@ -34,31 +62,28 @@ Graphics
 DataTables
 Reference
 
-[Expand]
-#DEF(#COLOUR(id)
-  #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
-    #MAP({ink})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE)),
-  #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:
-    #MAP({paper})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE))
-  #LET(bright=$id&$40)#IF({bright}>$00)((BRIGHT))
-  #LET(flash=$id&$80)#IF({flash}>$00)(FLASH: ON))
+[Index:Graphics:Graphics]
+Graphics
+StreetMap
+Locations
 
-#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
+[StreetMap]
+<p>
+All of the streets, with their bins and parked cars. Trashman starts at the
+bottom of each one and works his way up. The pictures are drawn by the game's
+own code, from #R$B208 to #R$B3BE.
+</p>
+<p>
+Each street is also shown separately on the
+<a href="locations.html">Streets</a> page.
+</p>
+#HTML(<div class="street-map-viewer" id="street-map-viewer">)
+#CALL(draw_street_map())
+#HTML(</div>)
+<p class="street-map-hint">Drag to move. Scroll or pinch to zoom.</p>
+
+[Expand]
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+#DEF(#LOGO(dark,trans)(fname)
+  #SCR$01,$0B,$0A,$0A,$05({ImagePath}/$fname)
+)

@@ -1,0 +1,45 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; The pictures are drawn by the HtmlWriter in trashman.py.
+
+[Location:street-1:Montague Road]
+The data is at #R$D813. There are five bins to collect, and the bonus starts at
+250.
+
+#UDGTABLE { #CALL(draw_street(1)) } UDGTABLE#
+
+[Location:street-2:Pulteney Road]
+The data is at #R$D9A8. There are six bins to collect, and the bonus starts at
+300.
+
+#UDGTABLE { #CALL(draw_street(2)) } UDGTABLE#
+
+[Location:street-3:Grove Street]
+The data is at #R$DB55. There are seven bins to collect, and the bonus starts
+at 350.
+
+#UDGTABLE { #CALL(draw_street(3)) } UDGTABLE#
+
+[Location:street-4:Lyncombe Vale]
+The data is at #R$DD02. There are eight bins to collect, and the bonus starts
+at 400. The street ends just as it reaches the cafe.
+
+#UDGTABLE { #CALL(draw_street(4)) } UDGTABLE#
+
+[Location:street-5:Widcombe Hill]
+The data is at #R$DEAF. There are nine bins to collect, and the bonus starts at
+450. The cafe and the pub are both on this street.
+
+#UDGTABLE { #CALL(draw_street(5)) } UDGTABLE#
+
+[Location:street-6:Lansdown Road]
+The data is at #R$E075. There are ten bins to collect, and the bonus starts at
+500. The pub is on this street.
+
+#UDGTABLE { #CALL(draw_street(6)) } UDGTABLE#
+
+[Location:street-7:Milsom Street]
+The data is at #R$E23A. There are twelve bins to collect, and the bonus starts
+at 600. The cafe and the pub are both on this street.
+
+#UDGTABLE { #CALL(draw_street(7)) } UDGTABLE#

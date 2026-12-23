@@ -3,6 +3,17 @@
 [Page:Changelog]
 SectionType=BulletPoints
 
+[Changelog:20261223]
+-
+
+- Documented every routine, and corrected the annotations throughout.
+- Added images of the houses, the vehicles and the pavement bikes.
+- Added graphics and streets pages, and a map of all the streets.
+- Added a facts page.
+- Documented the data for each level.
+- Documented the tape loader (see #R$E840).
+- Noted a few bugs in the original game (see #R$A6C7, #R$CB22 and #R$E23A).
+
 [Changelog:20231115]
 -
 

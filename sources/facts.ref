@@ -1,0 +1,52 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Fact:randomNumbers:Not So Random Numbers]
+The random numbers repeat after #N($01FF,$04,$04) steps. Each one is worked out
+from the one before by #R$C1CD, so the same sequence always comes round again.
+
+The routine uses nine bits: all of the byte at #R$C1E5, and the lowest bit of
+the one after it. That would give #N($0200,$04,$04) different values, but zero
+can't be one of them, as the next number after zero is always zero. The
+instruction at #R$A59E makes sure that the game never starts from there.
+
+Among other things, the random numbers decide:
+#LIST
+{ The offer which a householder makes (see #R$BC29). }
+{ Whether Trashman eats too quickly in the cafe (see #R$BC70). }
+{ Whether Trashman gets drunk in the pub (see #R$BC83). }
+{ Which way Trashman staggers when he's drunk (see #R$B790). }
+{ The speed of a car when it comes back around (see #R$C16B). }
+LIST#
+
+[Fact:sourceCode:Leftover Source Code]
+Small pieces of the game's own source code were left in memory, starting at
+#R$9E76. There's more at #R$9EA9 and #R$A002, and in the gaps between the
+#LINK(Graphics#bikes)(pavement bikes).
+
+The first piece is part of the code which hides Trashman when he goes through a
+front door, or the gap in a garden, and it matches the finished game. It also
+shows some of the original label names:
+#TABLE(default,centre,centre)
+{ =h Original Label | =h Address }
+{ BEH1 | #R$B96C }
+{ BEH3 | #R$B944 }
+{ BEH4 | #R$B983 }
+TABLE#
+
+[Fact:missingBikes:Missing Bikes]
+Every street has data for two #LINK(Graphics#bikes)(pavement bikes), but there
+aren't any on #LINK(Locations#street-1)(Montague Road). Both of them have a
+speed of zero, and are placed too far below the screen to ever be seen (see
+#R$D877).
+
+#LINK(Locations#street-2)(Pulteney Road) only has one, as its first bike is
+hidden in the same way (see #R$DA0C).
+
+[Fact:wrongBin:The Wrong Bin]
+One of the houses on #LINK(Locations#street-7)(Milsom Street) has the wrong
+address for its bin (see #R$E357). It should be #N($8C48), but it's #N$C848
+instead, which is in the middle of the pictures of
+#LINK(Graphics#trashman)(Trashman).
+
+It doesn't matter, because this house is right at the start of the street. Only
+the top of it is ever on the screen, and the bin is further down.

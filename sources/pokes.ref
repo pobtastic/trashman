@@ -71,7 +71,7 @@ To the following (which is overwritten immediately, so just never actions the ju
   <tbody>
     <tr>
       <td class="address-1">#R$A5D9</td>
-      <td class="instruction">LD #REGhl,#R$A667(#N$A667)</td>
+      <td class="instruction">LD #REGhl,(#R$A667(#N$A667))</td>
     </tr>
   </tbody>
 </table>

@@ -1,0 +1,7 @@
+# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+GAME=trashman
+SRCFILES=$(echo trashman.skool {trashman,analytics,bases,changelog,facts,graphics,locations,pokes}.ref trashman.css {openseadragon.min,street-map}.js trashman.py COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 23792"
+WAVCONVERT=""

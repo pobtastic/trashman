@@ -1,0 +1,192 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Graphics:long-house:Long House]
+A house with two roofs, one behind the other.
+Found on:
+#LIST
+{ #R$DB55(Grove Street) }
+{ #R$DD02(Lyncombe Vale) }
+{ #R$DEAF(Widcombe Hill) }
+{ #R$E075(Lansdown Road) }
+{ #R$E23A(Milsom Street) }
+LIST#
+
+#UDGTABLE { #PICTURE($8868,$10,$0C)(long-house) } UDGTABLE#
+
+[Graphics:house-side-porch:House With Side Porch]
+A tall house, with the front door around the side.
+Found on:
+#LIST
+{ #R$DB55(Grove Street) }
+{ #R$DD02(Lyncombe Vale) }
+{ #R$DEAF(Widcombe Hill) }
+{ #R$E075(Lansdown Road) }
+{ #R$E23A(Milsom Street) }
+LIST#
+
+#UDGTABLE { #PICTURE($8C68,$10,$0C)(house-side-porch) } UDGTABLE#
+
+[Graphics:wide-house-verge:Wide House With Verge]
+The same house as the #LINK(Graphics#wide-house)(Wide House), but with grass
+beside the pavement.
+Found on:
+#LIST
+{ #R$D9A8(Pulteney Road) }
+{ #R$DB55(Grove Street) }
+{ #R$DD02(Lyncombe Vale) }
+{ #R$DEAF(Widcombe Hill) }
+{ #R$E075(Lansdown Road) }
+{ #R$E23A(Milsom Street) }
+LIST#
+
+#UDGTABLE { #PICTURE($8EAA,$10,$0C)(wide-house-verge) } UDGTABLE#
+
+[Graphics:house-greenhouse:House With Greenhouse]
+A small house, with a greenhouse in the garden.
+Found on every street.
+
+#UDGTABLE { #PICTURE($90EC,$10,$0C)(house-greenhouse) } UDGTABLE#
+
+[Graphics:cafe:Cafe]
+Trashman can eat too quickly here (see #R$BC70), which slows him down.
+Found on:
+#LIST
+{ #R$DD02(Lyncombe Vale) }
+{ #R$DEAF(Widcombe Hill) }
+{ #R$E23A(Milsom Street) }
+LIST#
+
+#UDGTABLE { #PICTURE($932E,$10,$0C)(cafe) } UDGTABLE#
+
+[Graphics:house-hedge:House With Hedge]
+A house with a hedge between the garden and the pavement.
+Found on:
+#LIST
+{ #R$D813(Montague Road) }
+{ #R$D9A8(Pulteney Road) }
+{ #R$DB55(Grove Street) }
+LIST#
+
+#UDGTABLE { #PICTURE($9570,$10,$0C)(house-hedge) } UDGTABLE#
+
+[Graphics:open-ground:Open Ground]
+Grass and bushes, which are used where there isn't a house.
+Found on every street.
+
+#UDGTABLE { #PICTURE($97B2,$10,$0C)(open-ground) } UDGTABLE#
+
+[Graphics:wide-house:Wide House]
+A wide house, with a path along the front of the garden.
+Found on every street.
+
+#UDGTABLE { #PICTURE($99F2,$10,$0C)(wide-house) } UDGTABLE#
+
+[Graphics:pub:Pub]
+The pub, along with its car park. Trashman can get drunk here (see #R$BC83).
+Found on:
+#LIST
+{ #R$DEAF(Widcombe Hill) }
+{ #R$E075(Lansdown Road) }
+{ #R$E23A(Milsom Street) }
+LIST#
+
+#UDGTABLE { #PICTURE($9C34,$10,$0C)(pub) } UDGTABLE#
+
+[Graphics:vehicles:Vehicles]
+The cars, starting with #R$A498, and the dustcart at #R$A56A.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #PICTURE($A498,$02,$05)(purple-car)
+| #PICTURE($A4B6,$02,$05)(yellow-car)
+| #PICTURE($A4D4,$02,$05)(white-car)
+| #PICTURE($A4F2,$02,$05)(red-car) }
+{ #PICTURE($A510,$02,$05)(cyan-car)
+| #PICTURE($A52E,$02,$05)(small-yellow-car)
+| #PICTURE($A54C,$02,$05)(red-car-left)
+| #PICTURE($A56A,$02,$06)(dustcart) }
+UDGTABLE#
+
+[Graphics:bikes:Pavement Bikes]
+The frames at #R$A008, and the animation played by #R$BD24.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h
+| =h First Frame
+| =h Second Frame
+| =h Animated }
+{ Up, beside the kerb
+| #PICTURE($A030,$01,$04)(bike-up-kerb-1*)
+| #PICTURE($A070,$01,$04)(bike-up-kerb-2*)
+| #FRAMES(bike-up-kerb-1,$08;bike-up-kerb-2)(bike-up-kerb) }
+{ Up
+| #PICTURE($A0A8,$01,$04)(bike-up-1*)
+| #PICTURE($A0E8,$01,$04)(bike-up-2*)
+| #FRAMES(bike-up-1,$08;bike-up-2)(bike-up) }
+{ Down, beside the kerb
+| #PICTURE($A128,$01,$04)(bike-down-kerb-1*)
+| #PICTURE($A168,$01,$04)(bike-down-kerb-2*)
+| #FRAMES(bike-down-kerb-1,$08;bike-down-kerb-2)(bike-down-kerb) }
+{ Down
+| #PICTURE($A1A8,$01,$04)(bike-down-1*)
+| #PICTURE($A1E8,$01,$04)(bike-down-2*)
+| #FRAMES(bike-down-1,$08;bike-down-2)(bike-down) }
+UDGTABLE#
+
+[Graphics:trashman:Trashman]
+The sprites at #R$C595, which #R$C495 puts in order.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ =h
+| =h Standing
+| =h Mid-Stride
+| =h With Bin
+| =h With Bin, Mid-Stride }
+{ Right
+| #SPRITE($C595,$01,$02)(trashman-right)
+| #SPRITE($C5B5,$02,$02)(trashman-right-stride)
+| #SPRITE($C6F5,$01,$03)(trashman-right-bin)
+| #SPRITE($C725,$02,$03)(trashman-right-bin-stride) }
+{ Down
+| #SPRITE($C5F5,$01,$02)(trashman-down)
+| #SPRITE($C615,$01,$03)(trashman-down-stride)
+| #SPRITE($C875,$01,$03)(trashman-down-bin)
+| #SPRITE($C8A5,$01,$03)(trashman-down-bin-stride) }
+{ Left
+| #SPRITE($C645,$01,$02)(trashman-left)
+| #SPRITE($C665,$02,$02)(trashman-left-stride)
+| #SPRITE($C7E5,$01,$03)(trashman-left-bin)
+| #SPRITE($C815,$02,$03)(trashman-left-bin-stride) }
+{ Up
+| #SPRITE($C6A5,$01,$02)(trashman-up)
+| #SPRITE($C6C5,$01,$03)(trashman-up-stride)
+| #SPRITE($C785,$01,$03)(trashman-up-bin)
+| #SPRITE($C7B5,$01,$03)(trashman-up-bin-stride) }
+UDGTABLE#
+
+The two frames for emptying a bin into the dustcart:
+
+#UDGTABLE
+{ #SPRITE($C8D5,$01,$03)(trashman-tipping)
+| #SPRITE($C905,$01,$03)(trashman-tipping-stride) }
+UDGTABLE#
+
+[Graphics:dog:Dog]
+The sprites at #R$C935, which #R$C555 puts in order.
+
+#UDGTABLE(default,centre,centre,centre)
+{ =h
+| =h Standing
+| =h Mid-Stride }
+{ Right
+| #SPRITE($C935,$02,$02)(dog-right)
+| #SPRITE($C9F3,$02,$02)(dog-right-stride) }
+{ Down
+| #SPRITE($C975,$01,$02)(dog-down)
+| #SPRITE($CA33,$01,$02)(dog-down-stride) }
+{ Left
+| #SPRITE($C995,$02,$02)(dog-left)
+| #SPRITE($CA53,$02,$02)(dog-left-stride) }
+{ Up
+| #SPRITE($C9D5,$01,$02)(dog-up)
+| #SPRITE($CA93,$01,$02)(dog-up-stride) }
+UDGTABLE#
