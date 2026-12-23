@@ -1,12 +1,16 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
-"""HtmlWriter helpers for Trashman: pictures of the streets."""
+"""HtmlWriter for Trashman.
+
+Pictures of the streets, title-case headers on the game index, and working links
+between the hexadecimal and decimal versions of the "Source Code Remnants" page.
+"""
 
 from skoolkit.graphics import Frame, Udg
-from skoolkit.skoolhtml import HtmlWriter
+from skoolkit.skoolhtml import HtmlWriter, T_LAYOUT
 
 
 class TrashmanHtmlWriter(HtmlWriter):
-    """Draw the streets by running the game's own code."""
+    """Draw the streets by running the game's own code, and fix up some pages."""
 
     STREETS = 7
     LEVELS = 0xB073
@@ -29,6 +33,26 @@ class TrashmanHtmlWriter(HtmlWriter):
 
     def init(self):
         self.streets = {}
+
+    def init_page(self, skoolkit, game):
+        # SkoolKit's tools/publish.py sets 'Path', but it only converts the
+        # address in the file name for the pages of the main disassembly.
+        HtmlWriter.init_page(self, skoolkit, game)
+        if 'Path' in skoolkit and skoolkit['page_id'].startswith('sourcecode-Asm'):
+            folder, name = skoolkit['Path'].rsplit('/', 1)
+            address = name[:-len('.html')]
+            if game['alt_base'] == 'decimal':
+                address = str(int(address, 16))
+            else:
+                address = '{:04X}'.format(int(address))
+            skoolkit['Path'] = '{}/{}.html'.format(folder, address)
+
+    def format_template(self, name, fields):
+        if name == T_LAYOUT and self._get_page_id() == 'GameIndex':
+            for section in fields['sections']:
+                if section['header'] == 'Other code':
+                    section['header'] = 'Other Code'
+        return HtmlWriter.format_template(self, name, fields)
 
     def _run(self, start, stop):
         self.expand('#SIM(start=%d,stop=%d,sp=%d,ix=$C36E)'

@@ -189,7 +189,9 @@ W $9E74,$02 Offers: #R$CCFE.
 
 u $9E76 Leftover Source Code
 D $9E76 Part of the assembly language source for the game's own code, left
-. behind from when it was written.
+. behind from when it was written. See
+. #LINK(sourcecode-Index)(Source Code Remnants) for how each piece matches the
+. finished game.
 T $9E76,$09,$08:n$01
 T $9E7F,$0E,$0D:n$01
 T $9E8D,$04,$03:n$01

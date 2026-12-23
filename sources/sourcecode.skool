@@ -1,0 +1,137 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+@remote=main:$9E9E
+@remote=main:$9F00
+@remote=main:$B724,$B944,$B963,$B96C,$B970,$B983,$B9A7,$B9AE,$B9C4,$B9D3,$B9E0,$B9F0,$B9F2,$B9F6,$B9FB,$BA04,$BA07,$BA15,$BA1D,$BA20
+
+; Hide Trashman At The Front Door Or In The Left Garden
+;
+; This matches the code from #R$B963@main. The label "BEH1" is
+; #R$B96C@main. The last line carries on at #R$9EA9, but the interrupt routine
+; (#R$9E9E@main) was placed over the #N$0B characters in between. From the
+; finished game, these would have been "P (IX+32)", a newline and "J".
+t$9E76 DEFM ",(IX+23)"      ; "#STR(#PC,$04,$08)".
+ $9E7E DEFB $0D             ; Newline.
+ $9E7F DEFM "SET 0,(IX+24)" ; "#STR(#PC,$04,$0D)".
+ $9E8C DEFB $0D             ; Newline.
+ $9E8D DEFM "RET"           ; "#STR(#PC,$04,$03)".
+ $9E90 DEFB $0D             ; Newline.
+ $9E91 DEFM "BEH1:LD A,H"   ; "#STR(#PC,$04,$0B)".
+ $9E9C DEFB $0D             ; Newline.
+ $9E9D DEFM "C"             ; "#STR(#PC,$04,$01)".
+
+i$9E9E
+
+; Hide Trashman In The Left Garden
+;
+; This matches the code from #R$B970@main, and carries on from
+; #R$9E76. The label "BEH3" is #R$B944@main, and "BEH4" is #R$B983@main. The
+; rest was overwritten by the interrupt vectors (#R$9F00@main).
+t$9EA9 DEFM "R NZ,BEH3"     ; "#STR(#PC,$04,$09)".
+ $9EB2 DEFB $0D             ; Newline.
+ $9EB3 DEFM "POP IX"        ; "#STR(#PC,$04,$06)".
+ $9EB9 DEFB $0D             ; Newline.
+ $9EBA DEFM "BIT 1,(IX+23)" ; "#STR(#PC,$04,$0D)".
+ $9EC7 DEFB $0D             ; Newline.
+ $9EC8 DEFM "RET NZ"        ; "#STR(#PC,$04,$06)".
+ $9ECE DEFB $0D             ; Newline.
+ $9ECF DEFM "LD A,C"        ; "#STR(#PC,$04,$06)".
+ $9ED5 DEFB $0D             ; Newline.
+ $9ED6 DEFM "CP 5"          ; "#STR(#PC,$04,$04)".
+ $9EDA DEFB $0D             ; Newline.
+ $9EDB DEFM "JR NC,BEH4"    ; "#STR(#PC,$04,$0A)".
+ $9EE5 DEFB $0D             ; Newline.
+ $9EE6 DEFM "SET 0,(IX+23)" ; "#STR(#PC,$04,$0D)".
+ $9EF3 DEFB $0D             ; Newline.
+ $9EF4 DEFM "RET"           ; "#STR(#PC,$04,$03)".
+ $9EF7 DEFB $0D             ; Newline.
+ $9EF8 DEFM "BEH4:SET"      ; "#STR(#PC,$04,$08)".
+
+i$9F00
+
+; Check Which Side Of The Street
+;
+; This matches the end of the instruction at #R$B9A7@main. The label
+; "CHB1" is #R$B9AE@main.
+t$A002 DEFM "Z,CHB1" ; "#STR(#PC,$04,$06)".
+
+i$A008
+
+; Check For The Gate
+;
+; This matches the code from #R$B9C4@main, which is used when Trashman is
+; walking on the grass.
+t$A03C DEFM "HL,DE"  ; "#STR(#PC,$04,$05)".
+ $A041 DEFB $0D      ; Newline.
+ $A042 DEFM "JR Z,C" ; "#STR(#PC,$04,$06)".
+
+i$A048
+
+; Trodden On The Grass
+;
+; This matches the code from #R$B9D3@main, which makes the time run down
+; faster.
+t$A07C DEFM "L)"     ; "#STR(#PC,$04,$02)".
+ $A07E DEFB $0D      ; Newline.
+ $A07F DEFM "J"      ; "#STR(#PC,$04,$01)".
+
+i$A080
+
+; Check For A Bonus
+;
+; This matches the code from #R$B9E0@main. The label "CHB2" is
+; #R$B9F6@main.
+t$A0B4 DEFM "Z,CHB2" ; "#STR(#PC,$04,$06)".
+ $A0BA DEFB $0D      ; Newline.
+ $A0BB DEFM "BIT 0"  ; "#STR(#PC,$04,$05)".
+
+i$A0C0
+
+; Open The Front Door
+;
+; This matches the code from #R$B9F0@main. The label "CHB3" is
+; #R$B9F2@main.
+t$A0F4 DEFM "NZ,CHB2" ; "#STR(#PC,$04,$07)".
+ $A0FB DEFB $0D       ; Newline.
+ $A0FC DEFM "CHB3"    ; "#STR(#PC,$04,$04)".
+
+i$A100
+
+; Check For The Bin
+;
+; This matches the code from #R$B9FB@main. The start of the label is
+; missing, but it's #R$BA04@main.
+t$A134 DEFM "HBIN2"  ; "#STR(#PC,$04,$05)".
+ $A139 DEFB $0D      ; Newline.
+ $A13A DEFM "LD A,H" ; "#STR(#PC,$04,$06)".
+
+i$A140
+
+; Check For The Gate Again
+;
+; This matches the code from #R$BA07@main. The label "CHG1" is
+; #R$BA1D@main.
+t$A174 DEFM "NZ,CHG1" ; "#STR(#PC,$04,$07)".
+ $A17B DEFB $0D       ; Newline.
+ $A17C DEFM "LD A"    ; "#STR(#PC,$04,$04)".
+
+i$A180
+
+; Open The Gate
+;
+; This matches the code from #R$BA15@main.
+t$A1B4 DEFM " 3,(HL)" ; "#STR(#PC,$04,$07)".
+ $A1BB DEFB $0D       ; Newline.
+ $A1BC DEFM "LD H"    ; "#STR(#PC,$04,$04)".
+
+i$A1C0
+
+; Close The Gate
+;
+; This matches the code from #R$BA20@main.
+t$A1F4 DEFM "1)"     ; "#STR(#PC,$04,$02)".
+ $A1F6 DEFB $0D      ; Newline.
+ $A1F7 DEFM "POP IX" ; "#STR(#PC,$04,$06)".
+ $A1FD DEFB $0D      ; Newline.
+ $A1FE DEFM "CA"     ; "#STR(#PC,$04,$02)".
+

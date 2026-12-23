@@ -979,7 +979,9 @@ b$9C34 DEFW $8100,$8500,$8500,$84C8,$80C8,$8500,$8100,$8100,$8500,$8500,$8100,$8
 ; Leftover Source Code
 ;
 ; Part of the assembly language source for the game's own code, left
-; behind from when it was written.
+; behind from when it was written. See
+; #LINK(sourcecode-Index)(Source Code Remnants) for how each piece matches the
+; finished game.
 u$9E76 DEFM ",(IX+23)",$0D
  $9E7F DEFM "SET 0,(IX+24)",$0D
  $9E8D DEFM "RET",$0D

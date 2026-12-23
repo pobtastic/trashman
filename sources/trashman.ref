@@ -6,6 +6,7 @@
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @trashman.t2s
 ;   sna2skool.py -H --ini ListRefs=2 -c sources/trashman.ctl Trashman.z80 > sources/trashman.skool
+;   sna2skool.py -H -c sources/source_code.ctl Trashman.z80 > sources/sourcecode.skool
 ;   skool2html.py -H sources/trashman.skool -T dark -T wide -toOa
 
 [Config]
@@ -18,7 +19,7 @@ HtmlWriterClass=:trashman.TrashmanHtmlWriter
 Game=Trashman
 Logo=#LOGO0,0(logo)
 Release=Trashman RAM disassembly 20261223
-Copyright=&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.
+Copyright=&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/trashman/
 Canonical=https://skoolkit.arcadegeek.co.uk/trashman/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/trashman/
@@ -26,6 +27,8 @@ OgImage=https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png
 LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
 StyleSheet=skoolkit.css;trashman.css
+
+[OtherCode:sourcecode]
 
 [PageHeaders]
 GameIndex=The complete<>RAM disassembly
@@ -35,11 +38,14 @@ StreetMap=Street Map
 [Titles+]
 Locations=Streets
 StreetMap=Street Map
+sourcecode-Index=Source Code Remnants
 
 [Paths+]
 Graphics=graphics/graphics.html
 Locations=graphics/locations.html
 StreetMap=graphics/map.html
+sourcecode-Index=source-code.html
+sourcecode-CodePath=reference/source-code
 
 [Links+]
 Graphics=[Graphics]
@@ -60,6 +66,7 @@ PageContent=#INCLUDE(StreetMap)
 MemoryMaps
 Graphics
 DataTables
+OtherCode
 Reference
 
 [Index:Graphics:Graphics]
