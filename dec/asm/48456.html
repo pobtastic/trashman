@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,7 +94,7 @@ Next: <a href="48521.html">48521</a>
 </td>
 </tr>
 </table>
-<div class="description">48456: Routine at BD48</div>
+<div class="description">48456: Update Dustcart</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,148 +102,215 @@ Next: <a href="48521.html">48521</a>
 <div class="paragraph">
 Used by the routine at <a href="45217.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Moves the dustcart along the street. It drives four rows at a time, and waits at every stop so that Trashman can catch up with it.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Update_Dustcart</td>
 <td class="address-2"><span id="48456"></span>48456</td>
 <td class="instruction">LD IX,49863</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="49811.html#49863">49863</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the dustcart (<a href="49811.html#49863">49863</a>).</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48460"></span>
+<div class="comments">
+<div class="paragraph">
+The dustcart only moves on every other call.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48460"></span>48460</td>
 <td class="instruction">LD A,(IX+7)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+7.</td>
+<td class="comment-1" rowspan="1">Fetch the dustcart's flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48463"></span>48463</td>
 <td class="instruction">XOR %01000000</td>
-<td class="comment-1" rowspan="1">Reset bits 6.</td>
+<td class="comment-1" rowspan="1">Flip bit 6.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48465"></span>48465</td>
 <td class="instruction">BIT 6,A</td>
-<td class="comment-1" rowspan="1">Test bit 6 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Test bit 6.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48467"></span>48467</td>
 <td class="instruction">LD (IX+7),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+7.</td>
+<td class="comment-1" rowspan="1">Store the dustcart's flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48470"></span>48470</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if bit 6 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="1">Return if bit 6 is set.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48471"></span>
+<div class="comments">
+<div class="paragraph">
+Has the dustcart reached its next stop?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48471"></span>48471</td>
 <td class="instruction">LD A,(IX+0)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="1">Fetch the dustcart's position on the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48474"></span>48474</td>
 <td class="instruction">LD HL,49782</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49782.html">49782</a>.</td>
+<td class="comment-1" rowspan="2">Add *<a href="49782.html">Street_ScrollPosition</a> to give its position on the street.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48477"></span>48477</td>
 <td class="instruction">ADD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48478"></span>48478</td>
 <td class="instruction">LD HL,49791</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49791.html">49791</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="49791.html">Dustcart_NextStop</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48481"></span>48481</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="48456.html#48488">48488</a> if <span class="register">A</span> is equal to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="48456.html#48488">Dustcart_Wait</a> if the dustcart has reached its next stop.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48482"></span>48482</td>
-<td class="instruction">JR Z,<a href="48456.html#48488">48488</a></td>
+<td class="instruction">JR Z,<a href="48456.html#48488">Dustcart_Wait</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48484"></span>48484</td>
-<td class="instruction">CALL <a href="49187.html">49187</a></td>
-<td class="comment-1" rowspan="1">Call <a href="49187.html">49187</a>.</td>
+<td class="instruction">CALL <a href="49187.html">Move_StreetObject</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49187.html">Move_StreetObject</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48487"></span>48487</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48488"></span>
+<div class="comments">
+<div class="paragraph">
+The dustcart is at a stop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dustcart_Wait</td>
 <td class="address-2"><span id="48488"></span>48488</td>
 <td class="instruction">LD BC,1</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0001.</td>
+<td class="comment-1" rowspan="1">Set the amount to subtract to 0001.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48491"></span>48491</td>
 <td class="instruction">LD HL,(49789)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="49789.html">49789</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="49789.html">Dustcart_WaitCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48494"></span>48494</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="2">Decrease the wait counter by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48495"></span>48495</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48497"></span>48497</td>
 <td class="instruction">LD (49789),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="49789.html">49789</a>.</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="49789.html">Dustcart_WaitCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48500"></span>48500</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if {} is not zero.</td>
+<td class="comment-1" rowspan="1">Return if there's still time left to wait.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48501"></span>
+<div class="comments">
+<div class="paragraph">
+It's time to go. Trashman now has the full waiting time at the next stop, if there is one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48501"></span>48501</td>
 <td class="instruction">LD HL,(49787)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="49787.html">49787</a>.</td>
+<td class="comment-1" rowspan="2">Copy *<a href="49787.html">Dustcart_WaitingTime</a> to *<a href="49789.html">Dustcart_WaitCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48504"></span>48504</td>
 <td class="instruction">LD (49789),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="49789.html">49789</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48507"></span>48507</td>
 <td class="instruction">LD HL,49785</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49785.html">49785</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="49785.html">Street_End</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48510"></span>48510</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is higher than *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Return if the dustcart has already reached the end of the street.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48511"></span>48511</td>
 <td class="instruction">RET NC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48512"></span>48512</td>
 <td class="instruction">LD A,(49791)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="49791.html">49791</a>.</td>
+<td class="comment-1" rowspan="3">Add 4 to *<a href="49791.html">Dustcart_NextStop</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48515"></span>48515</td>
 <td class="instruction">ADD A,4</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=4.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48517"></span>48517</td>
 <td class="instruction">LD (49791),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="49791.html">49791</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48520"></span>48520</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -261,7 +328,7 @@ Next: <a href="48521.html">48521</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

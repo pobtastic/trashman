@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,430 +94,692 @@ Next: <a href="BF50.html">BF50</a>
 </td>
 </tr>
 </table>
-<div class="description">BE75: Routine at BE75</div>
+<div class="description">BE75: Move Dog</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="BD89.html">BD89</a>.
+Used by the routine at <a href="BD89.html">Handler_DogMovement</a>.
+</div>
+<div class="paragraph">
+Tries to move the dog one step in its current direction. If the way is blocked this returns to the caller, which can then try another direction. If the dog does move then the caller's return address is discarded, so that no other directions are tried.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the dog's data (<a href="C356.html">Dog_PreviousDrawingData</a>)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="be75"></span>
+<div class="comments">
+<div class="paragraph">
+Remember which axis this attempt is on. <a href="BD89.html">Handler_DogMovement</a> uses this to decide which direction to try first next time.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Move_Dog</td>
 <td class="address-2"><span id="be75"></span>BE75</td>
 <td class="instruction">RES 5,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Reset bit 5 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Reset bit 5 of *<span class="register">IX</span>+17 (horizontal).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be79"></span>BE79</td>
 <td class="instruction">BIT 3,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#be83">BE83</a> if bit 3 of *<span class="register">IX</span>+13 is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#be83">Move_Dog_FindOffset</a> if the dog is facing left or right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be7d"></span>BE7D</td>
-<td class="instruction">JR Z,<a href="BE75.html#be83">$BE83</a></td>
+<td class="instruction">JR Z,<a href="BE75.html#be83">Move_Dog_FindOffset</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be7f"></span>BE7F</td>
 <td class="instruction">SET 5,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Set bit 5 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Set bit 5 of *<span class="register">IX</span>+17 (vertical).</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="be83"></span>
+<div class="comments">
+<div class="paragraph">
+Each entry in the table is a word, which is added to the attribute buffer address to move one character block right, down, left or up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_FindOffset</td>
 <td class="address-2"><span id="be83"></span>BE83</td>
 <td class="instruction">LD HL,$C1E7</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="C14C.html#c1e7">C1E7</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="C1E7.html">MovementOffsets</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be86"></span>BE86</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
+<td class="comment-1" rowspan="1">Set the high byte of the table offset to 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be88"></span>BE88</td>
 <td class="instruction">LD A,(IX+$13)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+13.</td>
+<td class="comment-1" rowspan="1">Fetch the dog's direction.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be8b"></span>BE8B</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the direction).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be8d"></span>BE8D</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="2">Divide by four to give the table offset.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be8e"></span>BE8E</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be8f"></span>BE8F</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the entry for this direction.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be90"></span>BE90</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be91"></span>BE91</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Fetch the movement offset into <span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be92"></span>BE92</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be93"></span>BE93</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be94"></span>BE94</td>
 <td class="instruction">LD L,(IX+$10)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+10.</td>
+<td class="comment-1" rowspan="2">Fetch the dog's position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be97"></span>BE97</td>
 <td class="instruction">LD H,(IX+$11)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+11.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be9a"></span>BE9A</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add the movement offset to give the dog's new position.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="be9b"></span>
+<div class="comments">
+<div class="paragraph">
+The dog can't leave the screen, or go out of the front of the garden. This only needs checking when it moves left or right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be9b"></span>BE9B</td>
 <td class="instruction">BIT 3,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#beb8">BEB8</a> if bit 3 of *<span class="register">IX</span>+13 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#beb8">Move_Dog_TestObstacle</a> if the dog is facing up or down.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="be9f"></span>BE9F</td>
-<td class="instruction">JR NZ,<a href="BE75.html#beb8">$BEB8</a></td>
+<td class="instruction">JR NZ,<a href="BE75.html#beb8">Move_Dog_TestObstacle</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bea1"></span>BEA1</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Copy the low byte of the new position into <span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bea2"></span>BEA2</td>
 <td class="instruction">BIT 4,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#beb2">BEB2</a> if bit 4 of *<span class="register">IX</span>+13 is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#beb2">Move_Dog_FacingRight</a> if the dog is facing right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bea6"></span>BEA6</td>
-<td class="instruction">JR Z,<a href="BE75.html#beb2">$BEB2</a></td>
+<td class="instruction">JR Z,<a href="BE75.html#beb2">Move_Dog_FacingRight</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bea8"></span>
+<div class="comments">
+<div class="paragraph">
+The dog is facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bea8"></span>BEA8</td>
 <td class="instruction">AND %00011111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4 (the column).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beaa"></span>BEAA</td>
 <td class="instruction">CP $1F</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is equal to 1F.</td>
+<td class="comment-1" rowspan="2">Return if the dog would go off the left edge of the screen (and wrap around to column 1F).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beac"></span>BEAC</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bead"></span>BEAD</td>
 <td class="instruction">CP $15</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is equal to 15.</td>
+<td class="comment-1" rowspan="2">Return if the dog would leave the garden on the right (column 15).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beaf"></span>BEAF</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beb0"></span>BEB0</td>
-<td class="instruction">JR <a href="BE75.html#beb8">$BEB8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#beb8">BEB8</a>.</td>
+<td class="instruction">JR <a href="BE75.html#beb8">Move_Dog_TestObstacle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#beb8">Move_Dog_TestObstacle</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="beb2"></span>
+<div class="comments">
+<div class="paragraph">
+The dog is facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_FacingRight</td>
 <td class="address-2"><span id="beb2"></span>BEB2</td>
 <td class="instruction">AND %00011111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4 (the column).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beb4"></span>BEB4</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if the result is zero.</td>
+<td class="comment-1" rowspan="1">Return if the dog would go off the right edge of the screen (and wrap around to column 00).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beb5"></span>BEB5</td>
 <td class="instruction">CP $0A</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is equal to 0A.</td>
+<td class="comment-1" rowspan="2">Return if the dog would leave the garden on the left (column 0A).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beb7"></span>BEB7</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="beb8"></span>
+<div class="comments">
+<div class="paragraph">
+Obstacles have bit 7 set in their attribute byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_TestObstacle</td>
 <td class="address-2"><span id="beb8"></span>BEB8</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bef9">BEF9</a> if bit 7 of *<span class="register">HL</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bef9">Move_Dog_Obstacle</a> if there's an obstacle at the new position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beba"></span>BEBA</td>
-<td class="instruction">JR NZ,<a href="BE75.html#bef9">$BEF9</a></td>
+<td class="instruction">JR NZ,<a href="BE75.html#bef9">Move_Dog_Obstacle</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bebc"></span>
+<div class="comments">
+<div class="paragraph">
+The way is clear. Bit 5 of *<a href="C36E.html#c386">Player_HouseFlags</a> (which is *<span class="register">IX</span>+30 here) is set while the dog is passing through the gap at <a href="B724.html#b917">B917</a>. If it was, then the dog is now coming out of the other side, so one column of it can be seen again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bebc"></span>BEBC</td>
 <td class="instruction">BIT 5,(IX+$30)</td>
 <td class="comment-1" rowspan="1">Test bit 5 of *<span class="register">IX</span>+30.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bec0"></span>BEC0</td>
 <td class="instruction">RES 5,(IX+$30)</td>
 <td class="comment-1" rowspan="1">Reset bit 5 of *<span class="register">IX</span>+30.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bec4"></span>BEC4</td>
-<td class="instruction">JR Z,<a href="BE75.html#bee0">$BEE0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee0">BEE0</a> if bit 5 of *<span class="register">IX</span>+30 is not set.</td>
+<td class="instruction">JR Z,<a href="BE75.html#bee0">Move_Dog_FullyVisible</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee0">Move_Dog_FullyVisible</a> if the dog wasn't passing through the gap.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bec6"></span>BEC6</td>
 <td class="instruction">BIT 4,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bed6">BED6</a> if bit 4 of *<span class="register">IX</span>+13 is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bed6">Move_Dog_AppearRight</a> if the dog is facing right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beca"></span>BECA</td>
-<td class="instruction">JR Z,<a href="BE75.html#bed6">$BED6</a></td>
+<td class="instruction">JR Z,<a href="BE75.html#bed6">Move_Dog_AppearRight</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="becc"></span>
+<div class="comments">
+<div class="paragraph">
+The dog is coming out facing left, so only its left column is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="becc"></span>BECC</td>
 <td class="instruction">RES 1,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Reset bit 1 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Reset bit 1 of *<span class="register">IX</span>+17 (the dog is hidden).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bed0"></span>BED0</td>
 <td class="instruction">SET 0,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Set bit 0 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Set bit 0 of *<span class="register">IX</span>+17 (draw the left column only).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bed4"></span>BED4</td>
-<td class="instruction">JR <a href="BE75.html#bee8">$BEE8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">BEE8</a>.</td>
+<td class="instruction">JR <a href="BE75.html#bee8">Move_Dog_Moved</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">Move_Dog_Moved</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bed6"></span>
+<div class="comments">
+<div class="paragraph">
+The dog is coming out facing right, so only its right column is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_AppearRight</td>
 <td class="address-2"><span id="bed6"></span>BED6</td>
 <td class="instruction">RES 1,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Reset bit 1 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Reset bit 1 of *<span class="register">IX</span>+17 (the dog is hidden).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beda"></span>BEDA</td>
 <td class="instruction">SET 2,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Set bit 2 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Set bit 2 of *<span class="register">IX</span>+17 (draw the right column only).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bede"></span>BEDE</td>
-<td class="instruction">JR <a href="BE75.html#bee8">$BEE8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">BEE8</a>.</td>
+<td class="instruction">JR <a href="BE75.html#bee8">Move_Dog_Moved</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">Move_Dog_Moved</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bee0"></span>
+<div class="comments">
+<div class="paragraph">
+The dog is out in the open, so all of it is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_FullyVisible</td>
 <td class="address-2"><span id="bee0"></span>BEE0</td>
 <td class="instruction">RES 2,(IX+$17)</td>
 <td class="comment-1" rowspan="1">Reset bit 2 of *<span class="register">IX</span>+17.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bee4"></span>BEE4</td>
 <td class="instruction">RES 0,(IX+$17)</td>
 <td class="comment-1" rowspan="1">Reset bit 0 of *<span class="register">IX</span>+17.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bee8"></span>
+<div class="comments">
+<div class="paragraph">
+The dog has moved, so make sure that the caller doesn't try any other directions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_Moved</td>
 <td class="address-2"><span id="bee8"></span>BEE8</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bee9"></span>BEE9</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the dog's new position on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beea"></span>BEEA</td>
 <td class="instruction">CALL <a href="BE59.html">Handler_BittenByDog</a></td>
 <td class="comment-1" rowspan="1">Call <a href="BE59.html">Handler_BittenByDog</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="beed"></span>
+<div class="comments">
+<div class="paragraph">
+This is requested on every step the dog takes, not just when it bites.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="beed"></span>BEED</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="CB9C.html#cc3d">CC3D</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 1 of *<a href="CC3D.html">SoundEffect</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bef0"></span>BEF0</td>
 <td class="instruction">SET 1,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 1 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bef2"></span>BEF2</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the dog's new position from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bef3"></span>BEF3</td>
 <td class="instruction">LD B,(IX+$13)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+13.</td>
+<td class="comment-1" rowspan="1">Fetch the dog's direction.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bef6"></span>BEF6</td>
-<td class="instruction">JP <a href="B724.html#b88a">$B88A</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B724.html#b88a">B88A</a>.</td>
+<td class="instruction">JP <a href="B724.html#b88a">Character_StorePosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B724.html#b88a">Character_StorePosition</a> to store the dog's new position.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bef9"></span>
+<div class="comments">
+<div class="paragraph">
+There's an obstacle in the way. The dog can only pass if it's level with the gap, so work out which row it needs to be on. This is one row different when it's facing up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_Obstacle</td>
 <td class="address-2"><span id="bef9"></span>BEF9</td>
 <td class="instruction">LD A,($B918)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="B724.html#b918">B918</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the row of the gap from *<a href="B724.html#b918">B918</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="befc"></span>BEFC</td>
 <td class="instruction">BIT 3,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf0b">BF0B</a> if bit 3 of *<span class="register">IX</span>+13 is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf0b">Move_Dog_TestRow</a> if the dog is facing left or right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf00"></span>BF00</td>
-<td class="instruction">JR Z,<a href="BE75.html#bf0b">$BF0B</a></td>
+<td class="instruction">JR Z,<a href="BE75.html#bf0b">Move_Dog_TestRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf02"></span>BF02</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Increment the row by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf03"></span>BF03</td>
 <td class="instruction">BIT 4,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf0b">BF0B</a> if bit 4 of *<span class="register">IX</span>+13 is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf0b">Move_Dog_TestRow</a> if the dog is facing down.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf07"></span>BF07</td>
-<td class="instruction">JR Z,<a href="BE75.html#bf0b">$BF0B</a></td>
+<td class="instruction">JR Z,<a href="BE75.html#bf0b">Move_Dog_TestRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf09"></span>BF09</td>
 <td class="instruction">SUB $02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=02.</td>
+<td class="comment-1" rowspan="1">Subtract 02 from the row, as the dog is facing up.</td>
 </tr>
 <tr>
+<td class="asm-label">Move_Dog_TestRow</td>
 <td class="address-2"><span id="bf0b"></span>BF0B</td>
 <td class="instruction">CP (IX+$07)</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> with *<span class="register">IX</span>+07 is not zero.</td>
+<td class="comment-1" rowspan="2">Return if the dog isn't on this row, as it's blocked.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf0e"></span>BF0E</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf0f"></span>BF0F</td>
 <td class="instruction">SET 5,(IX+$30)</td>
-<td class="comment-1" rowspan="1">Set bit 5 of *<span class="register">IX</span>+30.</td>
+<td class="comment-1" rowspan="1">Set bit 5 of *<span class="register">IX</span>+30 (the dog is passing through the gap).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf13"></span>BF13</td>
 <td class="instruction">BIT 1,(IX+$17)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bee8">BEE8</a> if bit 1 of *<span class="register">IX</span>+17 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bee8">Move_Dog_Moved</a> if the dog is already hidden.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf17"></span>BF17</td>
-<td class="instruction">JR NZ,<a href="BE75.html#bee8">$BEE8</a></td>
+<td class="instruction">JR NZ,<a href="BE75.html#bee8">Move_Dog_Moved</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf19"></span>BF19</td>
 <td class="instruction">BIT 3,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Return if bit 3 of *<span class="register">IX</span>+13 is set.</td>
+<td class="comment-1" rowspan="2">Return if the dog is facing up or down.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf1d"></span>BF1D</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf1e"></span>BF1E</td>
 <td class="instruction">BIT 4,(IX+$13)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf3a">BF3A</a> if bit 4 of *<span class="register">IX</span>+13 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf3a">Move_Dog_EnterLeft</a> if the dog is facing left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf22"></span>BF22</td>
-<td class="instruction">JR NZ,<a href="BE75.html#bf3a">$BF3A</a></td>
+<td class="instruction">JR NZ,<a href="BE75.html#bf3a">Move_Dog_EnterLeft</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bf24"></span>
+<div class="comments">
+<div class="paragraph">
+The dog is going in facing right, so its right column disappears first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf24"></span>BF24</td>
 <td class="instruction">BIT 0,(IX+$17)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf30">BF30</a> if bit 0 of *<span class="register">IX</span>+17 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf30">Move_Dog_HideRight</a> if only the left column is being drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf28"></span>BF28</td>
-<td class="instruction">JR NZ,<a href="BE75.html#bf30">$BF30</a></td>
+<td class="instruction">JR NZ,<a href="BE75.html#bf30">Move_Dog_HideRight</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf2a"></span>BF2A</td>
 <td class="instruction">SET 0,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Set bit 0 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Set bit 0 of *<span class="register">IX</span>+17 (draw the left column only).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf2e"></span>BF2E</td>
-<td class="instruction">JR <a href="BE75.html#bee8">$BEE8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">BEE8</a>.</td>
+<td class="instruction">JR <a href="BE75.html#bee8">Move_Dog_Moved</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">Move_Dog_Moved</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bf30"></span>
+<div class="comments">
+<div class="paragraph">
+The left column now disappears too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_HideRight</td>
 <td class="address-2"><span id="bf30"></span>BF30</td>
 <td class="instruction">RES 0,(IX+$17)</td>
 <td class="comment-1" rowspan="1">Reset bit 0 of *<span class="register">IX</span>+17.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf34"></span>BF34</td>
 <td class="instruction">SET 1,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Set bit 1 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Set bit 1 of *<span class="register">IX</span>+17 (the dog is hidden).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf38"></span>BF38</td>
-<td class="instruction">JR <a href="BE75.html#bee8">$BEE8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">BEE8</a>.</td>
+<td class="instruction">JR <a href="BE75.html#bee8">Move_Dog_Moved</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">Move_Dog_Moved</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bf3a"></span>
+<div class="comments">
+<div class="paragraph">
+The dog is going in facing left, so its left column disappears first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_EnterLeft</td>
 <td class="address-2"><span id="bf3a"></span>BF3A</td>
 <td class="instruction">BIT 2,(IX+$17)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf46">BF46</a> if bit 2 of *<span class="register">IX</span>+17 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BE75.html#bf46">Move_Dog_HideLeft</a> if only the right column is being drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf3e"></span>BF3E</td>
-<td class="instruction">JR NZ,<a href="BE75.html#bf46">$BF46</a></td>
+<td class="instruction">JR NZ,<a href="BE75.html#bf46">Move_Dog_HideLeft</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf40"></span>BF40</td>
 <td class="instruction">SET 2,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Set bit 2 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Set bit 2 of *<span class="register">IX</span>+17 (draw the right column only).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf44"></span>BF44</td>
-<td class="instruction">JR <a href="BE75.html#bee8">$BEE8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">BEE8</a>.</td>
+<td class="instruction">JR <a href="BE75.html#bee8">Move_Dog_Moved</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">Move_Dog_Moved</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bf46"></span>
+<div class="comments">
+<div class="paragraph">
+The right column now disappears too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Dog_HideLeft</td>
 <td class="address-2"><span id="bf46"></span>BF46</td>
 <td class="instruction">RES 2,(IX+$17)</td>
 <td class="comment-1" rowspan="1">Reset bit 2 of *<span class="register">IX</span>+17.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf4a"></span>BF4A</td>
 <td class="instruction">SET 1,(IX+$17)</td>
-<td class="comment-1" rowspan="1">Set bit 1 of *<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Set bit 1 of *<span class="register">IX</span>+17 (the dog is hidden).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf4e"></span>BF4E</td>
-<td class="instruction">JR <a href="BE75.html#bee8">$BEE8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">BEE8</a>.</td>
+<td class="instruction">JR <a href="BE75.html#bee8">Move_Dog_Moved</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE75.html#bee8">Move_Dog_Moved</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -532,7 +794,7 @@ Next: <a href="BF50.html">BF50</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

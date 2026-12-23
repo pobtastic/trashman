@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -100,7 +100,10 @@ Next: <a href="CB40.html">CB40</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A590.html">GameEntryPoint</a> and <a href="B724.html">B724</a>.
+Used by the routines at <a href="A590.html">GameEntryPoint</a> and <a href="B724.html">Handler_TrashmanMovement</a>.
+</div>
+<div class="paragraph">
+Adds points to the active player's score. Both are stored in BCD, with their lowest digits first.
 </div>
 </div>
 <table class="input">
@@ -109,48 +112,27 @@ Used by the routines at <a href="A590.html">GameEntryPoint</a> and <a href="B724
 </tr>
 <tr>
 <td class="register">HL</td>
-<td class="register-desc">Pointer to address of points to add to score</td>
+<td class="register-desc">Pointer to the points to add (two bytes)</td>
 </tr>
 </table>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="cb22"></span>
-<div class="comments">
-<div class="paragraph">
-An example of <span class="register">HL</span> is <a href="C272.html">Time_Remaining</a> which would add the time remaining to the score when the level is complete.
-</div>
-</div>
 </td>
 </tr>
 <tr>
 <td class="asm-label">AddPointsToScore</td>
 <td class="address-2"><span id="cb22"></span>CB22</td>
 <td class="instruction">LD IX,$CB96</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="CB96.html">ActivePlayer_Score</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="cb26"></span>
-<div class="comments">
-<div class="paragraph">
-Handle the "tens" units.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="CB96.html">ActivePlayer_Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb26"></span>CB26</td>
 <td class="instruction">LD A,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="4">Add the lowest two digits.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb29"></span>CB29</td>
 <td class="instruction">ADD A,(HL)</td>
-<td class="comment-1" rowspan="2">Add *<span class="register">HL</span> to score byte #1 with BCD conversion.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -161,45 +143,23 @@ Handle the "tens" units.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb2b"></span>CB2B</td>
 <td class="instruction">LD (IX+$00),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+00.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="cb2e"></span>
-<div class="comments">
-<div class="paragraph">
-Move onto the next score digit.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb2e"></span>CB2E</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="cb2f"></span>
-<div class="comments">
-<div class="paragraph">
-Handle the "thousands" units.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the points.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb2f"></span>CB2F</td>
 <td class="instruction">LD A,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+01.</td>
+<td class="comment-1" rowspan="4">Add the middle two digits, along with anything carried over.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb32"></span>CB32</td>
 <td class="instruction">ADC A,(HL)</td>
-<td class="comment-1" rowspan="2">Add (with carry) *<span class="register">HL</span> to score byte #2 with BCD conversion.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,27 +167,16 @@ Handle the "thousands" units.
 <td class="instruction">DAA</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="cb34"></span>
-<div class="comments">
-<div class="paragraph">
-Handle the "hundreds of thousands" units.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb34"></span>CB34</td>
 <td class="instruction">LD (IX+$01),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+01.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="cb37"></span>
 <div class="comments">
 <div class="paragraph">
-The final digit always has a base of 00.
+The points only have two bytes, so all that's left is the carry. There's no &lt;code&gt;DAA&lt;/code&gt; after this one, so the highest digits aren't kept as BCD.
 </div>
 </div>
 </td>
@@ -236,7 +185,7 @@ The final digit always has a base of 00.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb37"></span>CB37</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Add (with carry) 00 to *<span class="register">IX</span>+02 to score byte #3.</td>
+<td class="comment-1" rowspan="3">Add anything carried over to the highest two digits.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,7 +196,6 @@ The final digit always has a base of 00.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb3c"></span>CB3C</td>
 <td class="instruction">LD (IX+$02),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -268,7 +216,7 @@ Next: <a href="CB40.html">CB40</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

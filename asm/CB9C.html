@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -90,394 +90,573 @@ Prev: <a href="CB99.html">CB99</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#cb9c">Map</a></td>
 <td class="next">
-Next: <a href="CC3E.html">CC3E</a>
+Next: <a href="CC3B.html">CC3B</a>
 </td>
 </tr>
 </table>
-<div class="description">CB9C: Routine at CB9C</div>
+<div class="description">CB9C: Play Sound Effects</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A78C.html">Controller_NameSelect</a>, <a href="A7F5.html">PressAnyKey</a> and <a href="B0A1.html">StartGame</a>.
+Used by the routines at <a href="A78C.html">Controller_NameSelect</a>, <a href="A7F5.html">Press_Fire</a> and <a href="B0A1.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Plays one of the sound effects requested in <a href="CC3D.html">SoundEffect</a> until the next frame starts, or just waits for the next frame if there aren't any. This also sets the speed of the game.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Play_SoundEffects</td>
 <td class="address-2"><span id="cb9c"></span>CB9C</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="CB9C.html#cc3d">CC3D</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="CC3D.html">SoundEffect</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cb9f"></span>CB9F</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "new frame" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cba1"></span>CBA1</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the sound effect flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cba2"></span>CBA2</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> right one bit (with carry).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbd0">Play_Tone</a> if a tone has been requested.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cba3"></span>CBA3</td>
-<td class="instruction">JR C,<a href="CB9C.html#cbd0">$CBD0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbd0">CBD0</a> if the carry bit was set.</td>
+<td class="instruction">JR C,<a href="CB9C.html#cbd0">Play_Tone</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cba5"></span>CBA5</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> right one bit (with carry).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbfb">Sound_Dog</a> if the dog is making a noise.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cba6"></span>CBA6</td>
-<td class="instruction">JR C,<a href="CB9C.html#cbfb">$CBFB</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbfb">CBFB</a> if the carry bit was set.</td>
+<td class="instruction">JR C,<a href="CB9C.html#cbfb">Sound_Dog</a></td>
 </tr>
 <tr>
+<td class="asm-label">Play_SoundEffects_TestClatter</td>
 <td class="address-2"><span id="cba8"></span>CBA8</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> right one bit (with carry).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cc0b">Sound_Clatter</a> if something is clattering.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cba9"></span>CBA9</td>
-<td class="instruction">JR C,<a href="CB9C.html#cc0b">$CC0B</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc0b">CC0B</a> if the carry bit was set.</td>
+<td class="instruction">JR C,<a href="CB9C.html#cc0b">Sound_Clatter</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbab"></span>CBAB</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> right one bit (with carry).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbbc">Sound_EmptyBin</a> if the sound of an empty bin has been requested.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbac"></span>CBAC</td>
-<td class="instruction">JR C,<a href="CB9C.html#cbbc">$CBBC</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbbc">CBBC</a> if the carry bit was set.</td>
+<td class="instruction">JR C,<a href="CB9C.html#cbbc">Sound_EmptyBin</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbae"></span>CBAE</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> right one bit (with carry).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbc7">Sound_FullBin</a> if the sound of a full bin has been requested.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbaf"></span>CBAF</td>
-<td class="instruction">JR C,<a href="CB9C.html#cbc7">$CBC7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbc7">CBC7</a> if the carry bit was set.</td>
+<td class="instruction">JR C,<a href="CB9C.html#cbc7">Sound_FullBin</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbb1"></span>CBB1</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> right one bit (with carry).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbf2">Sound_Hurt</a> if Trashman has been hurt.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbb2"></span>CBB2</td>
-<td class="instruction">JR C,<a href="CB9C.html#cbf2">$CBF2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbf2">CBF2</a> if the carry bit was set.</td>
+<td class="instruction">JR C,<a href="CB9C.html#cbf2">Sound_Hurt</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbb4"></span>
+<div class="comments">
+<div class="paragraph">
+There's nothing to play.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbb4"></span>CBB4</td>
 <td class="instruction">LD A,$06</td>
-<td class="comment-1" rowspan="2">Set border to YELLOW.</td>
+<td class="comment-1" rowspan="2">Set the border colour to YELLOW.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbb6"></span>CBB6</td>
 <td class="instruction">OUT ($FE),A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbb8"></span>CBB8</td>
 <td class="instruction">HALT</td>
-<td class="comment-1" rowspan="1">Halt operation (suspend CPU until the next interrupt).</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbb9"></span>CBB9</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "new frame" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbbb"></span>CBBB</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbbc"></span>
+<div class="comments">
+<div class="paragraph">
+An empty bin makes a higher tone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_EmptyBin</td>
 <td class="address-2"><span id="cbbc"></span>CBBC</td>
 <td class="instruction">LD DE,$0070</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0070.</td>
+<td class="comment-1" rowspan="2">Write 0070 to *<a href="CC3B.html">Sound_Delay</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbbf"></span>CBBF</td>
 <td class="instruction">LD ($CC3B),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="CB9C.html#cc3b">CC3B</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbc3"></span>CBC3</td>
 <td class="instruction">RES 3,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 3 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the request.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbc5"></span>CBC5</td>
-<td class="instruction">JR <a href="CB9C.html#cbd0">$CBD0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbd0">CBD0</a>.</td>
+<td class="instruction">JR <a href="CB9C.html#cbd0">Play_Tone</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbd0">Play_Tone</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbc7"></span>
+<div class="comments">
+<div class="paragraph">
+A full bin makes a lower tone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_FullBin</td>
 <td class="address-2"><span id="cbc7"></span>CBC7</td>
 <td class="instruction">LD DE,$0100</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0100.</td>
+<td class="comment-1" rowspan="2">Write 0100 to *<a href="CC3B.html">Sound_Delay</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbca"></span>CBCA</td>
 <td class="instruction">LD ($CC3B),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="CB9C.html#cc3b">CC3B</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbce"></span>CBCE</td>
 <td class="instruction">RES 4,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 4 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the request.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbd0"></span>
+<div class="comments">
+<div class="paragraph">
+Play a tone, using the pitch in <a href="CC3B.html">Sound_Delay</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Tone</td>
 <td class="address-2"><span id="cbd0"></span>CBD0</td>
 <td class="instruction">RES 0,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 0 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear any request for a tone.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbd2"></span>CBD2</td>
 <td class="instruction">LD A,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=06.</td>
+<td class="comment-1" rowspan="1">Set the border colour to YELLOW, with the speaker off.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbd4"></span>CBD4</td>
 <td class="instruction">LD DE,$FFFF</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF, to subtract one from the delay each time.</td>
 </tr>
 <tr>
+<td class="asm-label">Play_Tone_Loop</td>
 <td class="address-2"><span id="cbd7"></span>CBD7</td>
 <td class="instruction">LD IX,($CC3B)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="CB9C.html#cc3b">CC3B</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the delay from *<a href="CC3B.html">Sound_Delay</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">Play_Tone_Delay_Loop</td>
 <td class="address-2"><span id="cbdb"></span>CBDB</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Decrease the delay by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbdd"></span>CBDD</td>
-<td class="instruction">JR NC,<a href="CB9C.html#cbe5">$CBE5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbe5">CBE5</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="CB9C.html#cbe5">Play_Tone_Speaker</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbe5">Play_Tone_Speaker</a> if the delay has finished.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbdf"></span>CBDF</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbef">CBEF</a> if bit 7 of *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbef">Play_Tone_Finish</a> if the next frame has started.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbe1"></span>CBE1</td>
-<td class="instruction">JR NZ,<a href="CB9C.html#cbef">$CBEF</a></td>
+<td class="instruction">JR NZ,<a href="CB9C.html#cbef">Play_Tone_Finish</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbe3"></span>CBE3</td>
-<td class="instruction">JR <a href="CB9C.html#cbdb">$CBDB</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbdb">CBDB</a>.</td>
+<td class="instruction">JR <a href="CB9C.html#cbdb">Play_Tone_Delay_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbdb">Play_Tone_Delay_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbe5"></span>
+<div class="comments">
+<div class="paragraph">
+The delay has finished, so it's time to move the speaker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Tone_Speaker</td>
 <td class="address-2"><span id="cbe5"></span>CBE5</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbef">CBEF</a> if bit 7 of *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cbef">Play_Tone_Finish</a> if the next frame has started.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbe7"></span>CBE7</td>
-<td class="instruction">JR NZ,<a href="CB9C.html#cbef">$CBEF</a></td>
+<td class="instruction">JR NZ,<a href="CB9C.html#cbef">Play_Tone_Finish</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbe9"></span>CBE9</td>
 <td class="instruction">XOR %00011000</td>
-<td class="comment-1" rowspan="1">XOR bits 3-4 (if they are set, unset them and if they are unset, set them).</td>
+<td class="comment-1" rowspan="1">Flip bits 3-4 (the speaker).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbeb"></span>CBEB</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send this to the speaker and the border.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbed"></span>CBED</td>
-<td class="instruction">JR <a href="CB9C.html#cbd7">$CBD7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbd7">CBD7</a>.</td>
+<td class="instruction">JR <a href="CB9C.html#cbd7">Play_Tone_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cbd7">Play_Tone_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbef"></span>
+<div class="comments">
+<div class="paragraph">
+The next frame has started, so stop here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Tone_Finish</td>
 <td class="address-2"><span id="cbef"></span>CBEF</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "new frame" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbf1"></span>CBF1</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbf2"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman has been bitten, or hit by a bike.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_Hurt</td>
 <td class="address-2"><span id="cbf2"></span>CBF2</td>
 <td class="instruction">RES 5,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 5 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the request.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbf4"></span>CBF4</td>
 <td class="instruction">LD C,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=00.</td>
+<td class="comment-1" rowspan="1">Set the border colour to BLACK.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbf6"></span>CBF6</td>
 <td class="instruction">LD DE,$0040</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0040.</td>
+<td class="comment-1" rowspan="1">Set the delay to 0040.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbf9"></span>CBF9</td>
-<td class="instruction">JR <a href="CB9C.html#cc12">$CC12</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc12">CC12</a>.</td>
+<td class="instruction">JR <a href="CB9C.html#cc12">Play_Noise</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc12">Play_Noise</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cbfb"></span>
+<div class="comments">
+<div class="paragraph">
+The dog only makes a noise about half of the time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_Dog</td>
 <td class="address-2"><span id="cbfb"></span>CBFB</td>
 <td class="instruction">RES 1,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 1 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the request.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbfd"></span>CBFD</td>
-<td class="instruction">CALL <a href="C14C.html#c1cd">$C1CD</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C14C.html#c1cd">C1CD</a>.</td>
+<td class="instruction">CALL <a href="C1CD.html">Update_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C1CD.html">Update_RandomNumber</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc00"></span>CC00</td>
 <td class="instruction">BIT 0,(IX+$00)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cba8">CBA8</a> if bit 0 of *<span class="register">IX</span>+00 is not zero.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="CB9C.html#cba8">Play_SoundEffects_TestClatter</a> if the random number is odd.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc04"></span>CC04</td>
-<td class="instruction">JR NZ,<a href="CB9C.html#cba8">$CBA8</a></td>
+<td class="instruction">JR NZ,<a href="CB9C.html#cba8">Play_SoundEffects_TestClatter</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc06"></span>CC06</td>
 <td class="instruction">LD DE,$0020</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0020.</td>
+<td class="comment-1" rowspan="1">Set the delay to 0020.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc09"></span>CC09</td>
-<td class="instruction">JR <a href="CB9C.html#cc10">$CC10</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc10">CC10</a>.</td>
+<td class="instruction">JR <a href="CB9C.html#cc10">Play_Noise_YellowBorder</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc10">Play_Noise_YellowBorder</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cc0b"></span>
+<div class="comments">
+<div class="paragraph">
+Gates, front doors and full bins all clatter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_Clatter</td>
 <td class="address-2"><span id="cc0b"></span>CC0B</td>
 <td class="instruction">RES 2,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 2 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the request.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc0d"></span>CC0D</td>
 <td class="instruction">LD DE,$0060</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0060.</td>
+<td class="comment-1" rowspan="1">Set the delay to 0060.</td>
 </tr>
 <tr>
+<td class="asm-label">Play_Noise_YellowBorder</td>
 <td class="address-2"><span id="cc10"></span>CC10</td>
 <td class="instruction">LD C,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=06.</td>
+<td class="comment-1" rowspan="1">Set the border colour to YELLOW.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cc12"></span>
+<div class="comments">
+<div class="paragraph">
+Play some random noise.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Noise</td>
 <td class="address-2"><span id="cc12"></span>CC12</td>
 <td class="instruction">LD ($CC3B),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="CB9C.html#cc3b">CC3B</a>.</td>
+<td class="comment-1" rowspan="1">Write the delay to *<a href="CC3B.html">Sound_Delay</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc16"></span>CC16</td>
 <td class="instruction">LD DE,$FFFF</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF, to subtract one from the delay each time.</td>
 </tr>
 <tr>
+<td class="asm-label">Play_Noise_Loop</td>
 <td class="address-2"><span id="cc19"></span>CC19</td>
 <td class="instruction">LD IX,($CC3B)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="CB9C.html#cc3b">CC3B</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the delay from *<a href="CC3B.html">Sound_Delay</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">Play_Noise_Delay_Loop</td>
 <td class="address-2"><span id="cc1d"></span>CC1D</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Decrease the delay by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc1f"></span>CC1F</td>
-<td class="instruction">JR NC,<a href="CB9C.html#cc27">$CC27</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc27">CC27</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="CB9C.html#cc27">Play_Noise_Speaker</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc27">Play_Noise_Speaker</a> if the delay has finished.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc21"></span>CC21</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cc38">CC38</a> if bit 7 of *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cc38">Play_Noise_Finish</a> if the next frame has started.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc23"></span>CC23</td>
-<td class="instruction">JR NZ,<a href="CB9C.html#cc38">$CC38</a></td>
+<td class="instruction">JR NZ,<a href="CB9C.html#cc38">Play_Noise_Finish</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc25"></span>CC25</td>
-<td class="instruction">JR <a href="CB9C.html#cc1d">$CC1D</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc1d">CC1D</a>.</td>
+<td class="instruction">JR <a href="CB9C.html#cc1d">Play_Noise_Delay_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc1d">Play_Noise_Delay_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cc27"></span>
+<div class="comments">
+<div class="paragraph">
+The delay has finished, so set the speaker at random.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Noise_Speaker</td>
 <td class="address-2"><span id="cc27"></span>CC27</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cc38">CC38</a> if bit 7 of *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CB9C.html#cc38">Play_Noise_Finish</a> if the next frame has started.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc29"></span>CC29</td>
-<td class="instruction">JR NZ,<a href="CB9C.html#cc38">$CC38</a></td>
+<td class="instruction">JR NZ,<a href="CB9C.html#cc38">Play_Noise_Finish</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc2b"></span>CC2B</td>
-<td class="instruction">CALL <a href="C14C.html#c1cd">$C1CD</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C14C.html#c1cd">C1CD</a>.</td>
+<td class="instruction">CALL <a href="C1CD.html">Update_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C1CD.html">Update_RandomNumber</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc2e"></span>CC2E</td>
 <td class="instruction">LD A,($C1E5)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="C14C.html#c1e5">C1E5</a>.</td>
+<td class="comment-1" rowspan="1">Fetch a random number from *<a href="C1E5.html">Random_Number</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc31"></span>CC31</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the speaker).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc33"></span>CC33</td>
 <td class="instruction">OR C</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Merge in the border colour.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc34"></span>CC34</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send this to the speaker and the border.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc36"></span>CC36</td>
-<td class="instruction">JR <a href="CB9C.html#cc19">$CC19</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc19">CC19</a>.</td>
+<td class="instruction">JR <a href="CB9C.html#cc19">Play_Noise_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB9C.html#cc19">Play_Noise_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cc38"></span>
+<div class="comments">
+<div class="paragraph">
+The next frame has started, so stop here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Noise_Finish</td>
 <td class="address-2"><span id="cc38"></span>CC38</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "new frame" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cc3a"></span>CC3A</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="cc3b"></span>CC3B</td>
-<td class="instruction">DEFW $0100</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="cc3d"></span>CC3D</td>
-<td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -487,12 +666,12 @@ Prev: <a href="CB99.html">CB99</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#cb9c">Map</a></td>
 <td class="next">
-Next: <a href="CC3E.html">CC3E</a>
+Next: <a href="CC3B.html">CC3B</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

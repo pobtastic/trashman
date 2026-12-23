@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Data at 9F00</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Data at 9F00. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Data at 9F00" />
+<meta property="og:description" content="Trashman: Data at 9F00. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/9F00.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/9F00.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Data at 9F00",
+"name": "Trashman: Data at 9F00",
+"description": "Trashman: Data at 9F00. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/9F00.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 9F00"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/9F00.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9EA9.html">9EA9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9f00">Map</a></td>
+<td class="next">
+Next: <a href="A002.html">A002</a>
+</td>
+</tr>
+</table>
+<div class="description">9F00: Table: Interrupt Vectors</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The game uses interrupt mode 2 with <span class="register">I</span> set to 9F. Every byte here is 9E, so the address is always <a href="9E9E.html">Interrupt_Routine</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_InterruptVectors</td>
+<td class="address-1"><span id="9f00"></span>9F00</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f10"></span>9F10</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f20"></span>9F20</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f30"></span>9F30</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f40"></span>9F40</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f50"></span>9F50</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f60"></span>9F60</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f70"></span>9F70</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f80"></span>9F80</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f90"></span>9F90</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fa0"></span>9FA0</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fb0"></span>9FB0</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fc0"></span>9FC0</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fd0"></span>9FD0</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fe0"></span>9FE0</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ff0"></span>9FF0</td>
+<td class="instruction">DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a000"></span>A000</td>
+<td class="instruction">DEFB $9E,$9E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9EA9.html">9EA9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9f00">Map</a></td>
+<td class="next">
+Next: <a href="A002.html">A002</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../dec/asm/40704.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

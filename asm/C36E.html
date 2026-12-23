@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -99,74 +99,138 @@ Next: <a href="C387.html">C387</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Everything about Trashman. The routines which move him use <span class="register">IX</span> to point here, so the offsets in their comments are counted from this address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c36e"></span>
+<div class="comments">
+<div class="paragraph">
+A copy of the data at <a href="C36E.html#c375">Player_Row</a> from before he moved, which is used to erase him.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="asm-label">Player_Data</td>
 <td class="address-1"><span id="c36e"></span>C36E</td>
-<td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">Player_ScreenXPosition</td>
-<td class="address-1"><span id="c36f"></span>C36F</td>
-<td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="routine-comment" colspan="5">
+<span id="c375"></span>
+<div class="comments">
+<div class="paragraph">
+The current data.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="asm-label">Player_ScreenYPosition</td>
-<td class="address-1"><span id="c370"></span>C370</td>
-<td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label">Player_SpriteHeight</td>
-<td class="address-1"><span id="c371"></span>C371</td>
-<td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label">Player_SpriteWidth</td>
-<td class="address-1"><span id="c372"></span>C372</td>
-<td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label">Player_SpriteGraphics</td>
-<td class="address-1"><span id="c373"></span>C373</td>
-<td class="instruction">DEFB $00,$00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
+<td class="asm-label">Player_Row</td>
 <td class="address-1"><span id="c375"></span>C375</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Row.</td>
 </tr>
 <tr>
 <td class="asm-label">Player_ScreenBuffer</td>
 <td class="address-1"><span id="c376"></span>C376</td>
-<td class="instruction">DEFB $00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">Player_SpriteHeight</td>
 <td class="address-1"><span id="c378"></span>C378</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Height of the sprite.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">Player_SpriteWidth</td>
+<td class="address-1"><span id="c379"></span>C379</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Width of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label">Player_AttributeBuffer</td>
+<td class="address-1"><span id="c37a"></span>C37A</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label">Player_SpriteGraphics</td>
+<td class="address-1"><span id="c37c"></span>C37C</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the sprite graphics.</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Position</td>
+<td class="address-1"><span id="c37e"></span>C37E</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position in <a href="7840.html">ShadowBuffer_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Colour</td>
 <td class="address-1"><span id="c380"></span>C380</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Colour.</td>
 </tr>
 <tr>
-<td class="asm-label">Player_</td>
+<td class="asm-label">Player_Direction</td>
+<td class="address-1"><span id="c381"></span>C381</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Direction and flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label">Player_AnimationTable</td>
+<td class="address-1"><span id="c382"></span>C382</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the animation table.</td>
+</tr>
+<tr>
+<td class="asm-label">Player_SpriteColumnLength</td>
+<td class="address-1"><span id="c384"></span>C384</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Length of each column of the sprite, in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Flags</td>
+<td class="address-1"><span id="c385"></span>C385</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c386"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Inside a house</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Walking on the grass</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HouseFlags</td>
 <td class="address-1"><span id="c386"></span>C386</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -181,7 +245,7 @@ Next: <a href="C387.html">C387</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

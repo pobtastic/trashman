@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,219 +94,307 @@ Next: <a href="BFEC.html">BFEC</a>
 </td>
 </tr>
 </table>
-<div class="description">BF9F: Routine at BF9F</div>
+<div class="description">BF9F: Flash Trashman</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="BF50.html">BF50</a>.
+Used by the routine at <a href="BF50.html">Check_TrashmanHit</a>.
+</div>
+<div class="paragraph">
+Flashes Trashman and the border after he's been run over, while making a noise which gets lower. There are 0F flashes, and each of them lasts for one frame longer than the last.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Flash_Trashman</td>
 <td class="address-2"><span id="bf9f"></span>BF9F</td>
 <td class="instruction">LD E,$42</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=42.</td>
+<td class="comment-1" rowspan="1">Set Trashman's first colour to INK:RED, PAPER:BLACK (BRIGHT).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfa1"></span>BFA1</td>
 <td class="instruction">LD BC,$0000</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0000.</td>
+<td class="comment-1" rowspan="1">Set the flash counter to 00 and the border to BLACK.</td>
 </tr>
 <tr>
+<td class="asm-label">Flash_Trashman_Loop</td>
 <td class="address-2"><span id="bfa4"></span>BFA4</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="1">Increment the flash counter by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfa5"></span>BFA5</td>
 <td class="instruction">BIT 4,B</td>
-<td class="comment-1" rowspan="2">Return if bit 4 of <span class="register">B</span> is set.</td>
+<td class="comment-1" rowspan="2">Return if this has reached 10.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfa7"></span>BFA7</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfa8"></span>BFA8</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">BC</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the flash counter and the border colour on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label">Flash_Trashman_Frame_Loop</td>
 <td class="address-2"><span id="bfa9"></span>BFA9</td>
 <td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Stash Trashman's colour, the frame counter and the border colour on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfaa"></span>BFAA</td>
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfab"></span>BFAB</td>
 <td class="instruction">LD IX,$C36E</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C36E.html">Player_Data</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="C36E.html">Player_Data</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfaf"></span>BFAF</td>
 <td class="instruction">LD (IX+$12),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">IX</span>+12.</td>
+<td class="comment-1" rowspan="1">Store Trashman's colour.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfb2"></span>BFB2</td>
-<td class="instruction">CALL <a href="B416.html">PlaceTrashman</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B416.html">PlaceTrashman</a>.</td>
+<td class="instruction">CALL <a href="B416.html">Draw_Trashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B416.html">Draw_Trashman</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfb5"></span>BFB5</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the frame counter and the border colour from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfb6"></span>BFB6</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="CB9C.html#cc3d">CC3D</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="CC3D.html">SoundEffect</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bfb9"></span>
+<div class="comments">
+<div class="paragraph">
+Make some noise until the next frame. The interrupt routine shows when that is, by setting bit 7 of <a href="CC3D.html">SoundEffect</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_Trashman_Noise_Loop</td>
 <td class="address-2"><span id="bfb9"></span>BFB9</td>
-<td class="instruction">CALL <a href="C14C.html#c1cd">$C1CD</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C14C.html#c1cd">C1CD</a>.</td>
+<td class="instruction">CALL <a href="C1CD.html">Update_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C1CD.html">Update_RandomNumber</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfbc"></span>BFBC</td>
 <td class="instruction">LD A,($C1E5)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="C14C.html#c1e5">C1E5</a>.</td>
+<td class="comment-1" rowspan="1">Fetch a random number from *<a href="C1E5.html">Random_Number</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfbf"></span>BFBF</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the speaker).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfc1"></span>BFC1</td>
 <td class="instruction">OR C</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Merge in the border colour.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfc2"></span>BFC2</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send this to the speaker and the border.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bfc4"></span>
+<div class="comments">
+<div class="paragraph">
+The length of the delay sets the pitch. It depends on the frame counter, so it starts off longer for each new flash.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfc4"></span>BFC4</td>
 <td class="instruction">LD E,B</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="4">Multiply the frame counter by four.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfc5"></span>BFC5</td>
 <td class="instruction">SLA E</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">E</span> left (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfc7"></span>BFC7</td>
 <td class="instruction">SLA E</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">E</span> left (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfc9"></span>BFC9</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfcb"></span>BFCB</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Copy this to <span class="register">IX</span> (using the stack).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfcc"></span>BFCC</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfce"></span>BFCE</td>
 <td class="instruction">LD DE,$FFFF</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF, to subtract one from the delay each time.</td>
 </tr>
 <tr>
+<td class="asm-label">Flash_Trashman_Delay_Loop</td>
 <td class="address-2"><span id="bfd1"></span>BFD1</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Decrease the delay by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfd3"></span>BFD3</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BF9F.html#bfdb">BFDB</a> if bit 7 of *<span class="register">HL</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BF9F.html#bfdb">Flash_Trashman_NextFrame</a> if the next frame has started.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfd5"></span>BFD5</td>
-<td class="instruction">JR NZ,<a href="BF9F.html#bfdb">$BFDB</a></td>
+<td class="instruction">JR NZ,<a href="BF9F.html#bfdb">Flash_Trashman_NextFrame</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfd7"></span>BFD7</td>
-<td class="instruction">JR C,<a href="BF9F.html#bfd1">$BFD1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BF9F.html#bfd1">BFD1</a> if {} is lower.</td>
+<td class="instruction">JR C,<a href="BF9F.html#bfd1">Flash_Trashman_Delay_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BF9F.html#bfd1">Flash_Trashman_Delay_Loop</a> until the delay has finished.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfd9"></span>BFD9</td>
-<td class="instruction">JR <a href="BF9F.html#bfb9">$BFB9</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BF9F.html#bfb9">BFB9</a>.</td>
+<td class="instruction">JR <a href="BF9F.html#bfb9">Flash_Trashman_Noise_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BF9F.html#bfb9">Flash_Trashman_Noise_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bfdb"></span>
+<div class="comments">
+<div class="paragraph">
+The next frame has started.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_Trashman_NextFrame</td>
 <td class="address-2"><span id="bfdb"></span>BFDB</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "new frame" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfdd"></span>BFDD</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore Trashman's colour from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfde"></span>BFDE</td>
-<td class="instruction">DJNZ <a href="BF9F.html#bfa9">$BFA9</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BF9F.html#bfa9">BFA9</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BF9F.html#bfa9">Flash_Trashman_Frame_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="BF9F.html#bfa9">Flash_Trashman_Frame_Loop</a> until this flash is done.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bfe0"></span>
+<div class="comments">
+<div class="paragraph">
+Swap both of the colours for the next flash.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe0"></span>BFE0</td>
 <td class="instruction">LD A,$05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=05.</td>
+<td class="comment-1" rowspan="3">Swap Trashman's colour between INK:RED, PAPER:BLACK (BRIGHT) and INK:WHITE, PAPER:BLACK (BRIGHT).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe2"></span>BFE2</td>
 <td class="instruction">XOR E</td>
-<td class="comment-1" rowspan="1">Reset the bits from <span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe3"></span>BFE3</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe4"></span>BFE4</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the flash counter and the border colour from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe5"></span>BFE5</td>
 <td class="instruction">LD A,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=06.</td>
+<td class="comment-1" rowspan="3">Swap the border colour between BLACK and YELLOW.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe7"></span>BFE7</td>
 <td class="instruction">XOR C</td>
-<td class="comment-1" rowspan="1">Reset the bits from <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe8"></span>BFE8</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfe9"></span>BFE9</td>
-<td class="instruction">JR <a href="BF9F.html#bfa4">$BFA4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BF9F.html#bfa4">BFA4</a>.</td>
+<td class="instruction">JR <a href="BF9F.html#bfa4">Flash_Trashman_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BF9F.html#bfa4">Flash_Trashman_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bfeb"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing reaches this, as <a href="BF9F.html#bfa5">BFA5</a> returns when the flashes are done.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bfeb"></span>BFEB</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -324,7 +412,7 @@ Next: <a href="BFEC.html">BFEC</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

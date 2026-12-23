@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -100,7 +100,29 @@ Next: <a href="48757.html">48757</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="48757.html">48757</a>.
+Used by the routine at <a href="48757.html">Move_Dog</a>.
+</div>
+<div class="paragraph">
+Checks if the dog has caught Trashman, by comparing their attribute buffer addresses. If they match then Trashman is slowed down for a while, and the "Ouch!  Scat, before I bite  YOUR leg orf." message is printed.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the dog's data (<a href="50006.html">Dog_PreviousDrawingData</a>)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48729"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman's data (<a href="50030.html">Player_Data</a>) is 24 bytes after the dog's data, so *<span class="register">IX</span>+40 is Trashman's own position (his offset 16).
 </div>
 </div>
 </td>
@@ -109,49 +131,55 @@ Used by the routine at <a href="48757.html">48757</a>.
 <td class="asm-label">Handler_BittenByDog</td>
 <td class="address-2"><span id="48729"></span>48729</td>
 <td class="instruction">LD L,(IX+16)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+16.</td>
+<td class="comment-1" rowspan="2">Fetch the dog's position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48732"></span>48732</td>
 <td class="instruction">LD H,(IX+17)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+17.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48735"></span>48735</td>
 <td class="instruction">LD E,(IX+40)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">IX</span>+40.</td>
+<td class="comment-1" rowspan="2">Fetch Trashman's position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48738"></span>48738</td>
 <td class="instruction">LD D,(IX+41)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">IX</span>+41.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48741"></span>48741</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="3">Return if the dog and Trashman aren't at the same position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48742"></span>48742</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48744"></span>48744</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if the result is not zero.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="48745"></span>
+<div class="comments">
+<div class="paragraph">
+The dog has caught Trashman.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_BittenByDog_Caught</td>
 <td class="address-1"><span id="48745"></span>48745</td>
 <td class="instruction">LD HL,49808</td>
-<td class="comment-1" rowspan="2">Write 100 to *<a href="49808.html">49808</a>.</td>
+<td class="comment-1" rowspan="2">Write 100 to *<a href="49808.html">Injury_SlowdownCounter</a> to slow Trashman down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -162,13 +190,19 @@ Used by the routine at <a href="48757.html">48757</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="48750"></span>48750</td>
 <td class="instruction">LD HL,49697</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49697.html">Messaging_LegOrf</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print: <table class="default">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="leg-orf-1" src="../../images/font/leg-orf-1.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="leg-orf-2" src="../../images/font/leg-orf-2.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48753"></span>48753</td>
-<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessaging</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48278.html#48286">Print_BonusMessaging</a>.</td>
+<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessage_Text</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -189,7 +223,7 @@ Next: <a href="48757.html">48757</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

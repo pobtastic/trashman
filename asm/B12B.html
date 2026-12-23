@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -90,11 +90,11 @@ Prev: <a href="B123.html">B123</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b12b">Map</a></td>
 <td class="next">
-Next: <a href="B147.html">B147</a>
+Next: <a href="B146.html">B146</a>
 </td>
 </tr>
 </table>
-<div class="description">B12B: Routine at B12B</div>
+<div class="description">B12B: Update Time</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,82 +102,103 @@ Next: <a href="B147.html">B147</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Takes a unit off the time left every 19 calls, or on every other call while Trashman is walking on the grass.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Update_Time</td>
 <td class="address-2"><span id="b12b"></span>B12B</td>
 <td class="instruction">LD HL,$B146</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B12B.html#b146">B146</a>.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="B146.html">Timer_DisplayCounter</a> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b12e"></span>B12E</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b12f"></span>B12F</td>
 <td class="instruction">LD A,($C386)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="C36E.html#c386">Player_</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="C36E.html#c386">Player_HouseFlags</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b132"></span>B132</td>
-<td class="instruction">JR NZ,<a href="B12B.html#b140">$B140</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B12B.html#b140">B140</a> if is not zero.</td>
+<td class="instruction">JR NZ,<a href="B12B.html#b140">Update_Time_TestGrass</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B12B.html#b140">Update_Time_TestGrass</a> if the counter isn't zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b134"></span>B134</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="1">Test bit 4 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Test whether Trashman is on the grass.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b136"></span>B136</td>
 <td class="instruction">LD (HL),$02</td>
-<td class="comment-1" rowspan="1">Write 02 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset the counter to 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b138"></span>B138</td>
-<td class="instruction">JR NZ,<a href="B12B.html#b13c">$B13C</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B12B.html#b13c">B13C</a> if bit 4 of <span class="register">A</span> is set.</td>
+<td class="instruction">JR NZ,<a href="B12B.html#b13c">Update_Time_Tick</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B12B.html#b13c">Update_Time_Tick</a> if Trashman is on the grass.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b13a"></span>B13A</td>
 <td class="instruction">LD (HL),$19</td>
-<td class="comment-1" rowspan="1">Write 19 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset the counter to 19 instead.</td>
 </tr>
 <tr>
+<td class="asm-label">Update_Time_Tick</td>
 <td class="address-2"><span id="b13c"></span>B13C</td>
-<td class="instruction">CALL <a href="CB40.html">Handler_Time</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CB40.html">Handler_Time</a>.</td>
+<td class="instruction">CALL <a href="CB40.html">Decrease_Time</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CB40.html">Decrease_Time</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b13f"></span>B13F</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="address-2"><span id="b140"></span>B140</td>
-<td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="2">Return if bit 4 of <span class="register">A</span> is not set.</td>
+<td class="routine-comment" colspan="5">
+<span id="b140"></span>
+<div class="comments">
+<div class="paragraph">
+The counter is still running, but don't wait for it on the grass.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">Update_Time_TestGrass</td>
+<td class="address-2"><span id="b140"></span>B140</td>
+<td class="instruction">BIT 4,A</td>
+<td class="comment-1" rowspan="2">Return if Trashman isn't on the grass.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b142"></span>B142</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b143"></span>B143</td>
 <td class="instruction">LD (HL),$01</td>
-<td class="comment-1" rowspan="1">Write 01 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set the counter to 01, so that it runs out on the next call.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b145"></span>B145</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="b146"></span>B146</td>
-<td class="instruction">DEFB $19</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -187,12 +208,12 @@ Prev: <a href="B123.html">B123</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b12b">Map</a></td>
 <td class="next">
-Next: <a href="B147.html">B147</a>
+Next: <a href="B146.html">B146</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

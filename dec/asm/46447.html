@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Routine at 46447</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Routine at 46447. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Routine at 46447" />
+<meta property="og:description" content="Trashman: Routine at 46447. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/46447.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/46447.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Routine at 46447",
+"name": "Trashman: Routine at 46447",
+"description": "Trashman: Routine at 46447. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/46447.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46447"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/46447.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46332.html">46332</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46447">Map</a></td>
+<td class="next">
+Next: <a href="46481.html">46481</a>
+</td>
+</tr>
+</table>
+<div class="description">46447: Check Street Finished</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="46481.html">Scroll_StreetForward</a>.
+</div>
+<div class="paragraph">
+Trashman is trying to leave the end of the street, which he can only do when every bin has been emptied and returned.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_StreetFinished</td>
+<td class="address-2"><span id="46447"></span>46447</td>
+<td class="instruction">LD IX,50061</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="50061.html">Street_Map</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46451"></span>46451</td>
+<td class="instruction">LD DE,12</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=0012 (the length of the data for each house).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46454"></span>46454</td>
+<td class="instruction">LD A,(49786)</td>
+<td class="comment-1" rowspan="2">Set a counter for the number of houses, from *<a href="49786.html">House_Count</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46457"></span>46457</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Check_StreetFinished_Loop</td>
+<td class="address-2"><span id="46458"></span>46458</td>
+<td class="instruction">BIT 7,(IX+33)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46447.html#46475">Check_StreetFinished_BinsRemaining</a> if this bin hasn't been emptied and returned.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46462"></span>46462</td>
+<td class="instruction">JR Z,<a href="46447.html#46475">Check_StreetFinished_BinsRemaining</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46464"></span>46464</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move to the next house.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46466"></span>46466</td>
+<td class="instruction">DJNZ <a href="46447.html#46458">Check_StreetFinished_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the house counter by one and loop back to <a href="46447.html#46458">Check_StreetFinished_Loop</a> until every house has been checked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46468"></span>
+<div class="comments">
+<div class="paragraph">
+The street is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46468"></span>46468</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address, so that returning leaves the game loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46469"></span>46469</td>
+<td class="instruction">LD HL,45064</td>
+<td class="comment-1" rowspan="2">Set bit 1 of *<a href="45064.html">Flag_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46472"></span>46472</td>
+<td class="instruction">SET 1,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46474"></span>46474</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46475"></span>
+<div class="comments">
+<div class="paragraph">
+There's still work to do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_StreetFinished_BinsRemaining</td>
+<td class="address-2"><span id="46475"></span>46475</td>
+<td class="instruction">LD HL,49659</td>
+<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print <a href="49659.html">Messaging_NotAllTheBins</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46478"></span>46478</td>
+<td class="instruction">JP <a href="48278.html#48286">Print_BonusMessage_Text</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46332.html">46332</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46447">Map</a></td>
+<td class="next">
+Next: <a href="46481.html">46481</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../../asm/B56F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

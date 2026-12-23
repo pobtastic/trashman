@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,13 +94,16 @@ Next: <a href="B2A4.html">B2A4</a>
 </td>
 </tr>
 </table>
-<div class="description">B293: Playarea Copier</div>
+<div class="description">B293: Copy Playarea</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="B208.html">B208</a> and <a href="C023.html">C023</a>.
+Used by the routines at <a href="B208.html">Copy_HouseTiles</a> and <a href="C023.html">Move_StreetObject</a>.
+</div>
+<div class="paragraph">
+Copies a block of tile addresses into the shadow buffer. Each tile is a two-byte address, so a row of the shadow buffer is 40 bytes long.
 </div>
 </div>
 <table class="input">
@@ -108,12 +111,16 @@ Used by the routines at <a href="B208.html">B208</a> and <a href="C023.html">C02
 <th colspan="2">Input</th>
 </tr>
 <tr>
-<td class="register">BC</td>
-<td class="register-desc">Number of bytes to copy (needs changing)</td>
+<td class="register">B</td>
+<td class="register-desc">Number of rows</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Number of bytes in each row</td>
 </tr>
 <tr>
 <td class="register">DE</td>
-<td class="register-desc">Target address</td>
+<td class="register-desc">Destination in the shadow buffer</td>
 </tr>
 <tr>
 <td class="register">HL</td>
@@ -123,10 +130,10 @@ Used by the routines at <a href="B208.html">B208</a> and <a href="C023.html">C02
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayareaCopier</td>
+<td class="asm-label">Copy_Playarea</td>
 <td class="address-2"><span id="b293"></span>B293</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the size and the destination on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -137,31 +144,30 @@ Used by the routines at <a href="B208.html">B208</a> and <a href="C023.html">C02
 <td class="asm-label"></td>
 <td class="address-1"><span id="b295"></span>B295</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=00.</td>
+<td class="comment-1" rowspan="2">Copy one row of tile addresses.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b297"></span>B297</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy <span class="register">HL</span> to <span class="register">DE</span> the number of times held by <span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b299"></span>B299</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> register with the shadow <span class="register">HL</span> register.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the next row of source data (via <span class="register">HL</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b29a"></span>B29A</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the start of this row from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b29b"></span>B29B</td>
 <td class="instruction">LD BC,$0040</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0040.</td>
+<td class="comment-1" rowspan="2">Move down one row in the shadow buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,19 +178,19 @@ Used by the routines at <a href="B208.html">B208</a> and <a href="C023.html">C02
 <td class="asm-label"></td>
 <td class="address-1"><span id="b29f"></span>B29F</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Switch the <span class="register">DE</span> and <span class="register">HL</span> registers back.</td>
+<td class="comment-1" rowspan="1">Switch the source and destination pointers back.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b2a0"></span>B2A0</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the size from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b2a1"></span>B2A1</td>
-<td class="instruction">DJNZ <a href="B293.html#b293">PlayareaCopier</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="B293.html">PlayareaCopier</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="B293.html#b293">Copy_Playarea</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="B293.html">Copy_Playarea</a> until every row is copied.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -205,7 +211,7 @@ Next: <a href="B2A4.html">B2A4</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

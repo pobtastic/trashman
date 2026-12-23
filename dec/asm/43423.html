@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,6 +102,9 @@ Next: <a href="43476.html">43476</a>
 <div class="paragraph">
 Used by the routine at <a href="42384.html">GameEntryPoint</a>.
 </div>
+<div class="paragraph">
+Congratulates the active player on finishing a street.
+</div>
 </div>
 </td>
 </tr>
@@ -122,7 +125,7 @@ Used by the routine at <a href="42384.html">GameEntryPoint</a>.
 <span id="43429"></span>
 <div class="comments">
 <div class="paragraph">
-Print "Good days work  there, Trashman".
+Print " Good days work  there, Trashman".
 </div>
 </div>
 </td>
@@ -131,79 +134,46 @@ Print "Good days work  there, Trashman".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43429"></span>43429</td>
 <td class="instruction">LD HL,44440</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44440.html">Messaging_FinishedStreet_1</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="45185.html">PrintString</a> print <a href="44440.html">Messaging_FinishedStreet_GoodDaysWork</a> at 18496 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43432"></span>43432</td>
 <td class="instruction">LD DE,18496</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=18496 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43435"></span>43435</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43438"></span>43438</td>
 <td class="instruction">LD HL,43914</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="43914.html">Game_Flags</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43441"></span>
-<div class="comments">
-<div class="paragraph">
-Who is in play, is it 1UP or 2UP?
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="2">Test whether player two is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43441"></span>43441</td>
 <td class="instruction">BIT 4,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 4 of *<span class="register">HL</span>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43443"></span>
-<div class="comments">
-<div class="paragraph">
-Default to using the 1UP name.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43443"></span>43443</td>
 <td class="instruction">LD HL,44198</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44198">Name_1UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44198">Name_1UP</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43446"></span>43446</td>
 <td class="instruction">JR Z,<a href="43423.html#43451">FinishedStreet_Print</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43423.html#43451">FinishedStreet_Print</a> if this is player one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43448"></span>
-<div class="comments">
-<div class="paragraph">
-Else, use the name for 2UP.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Jump to <a href="43423.html#43451">FinishedStreet_Print</a> if player one is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43448"></span>43448</td>
 <td class="instruction">LD HL,44231</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44231">Name_2UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44231">Name_2UP</a> instead.</td>
 </tr>
 <tr>
 <td class="asm-label">FinishedStreet_Print</td>
@@ -212,20 +182,10 @@ Else, use the name for 2UP.
 <td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43454"></span>
-<div class="comments">
-<div class="paragraph">
-Overwrite the ")" from the players name string.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43454"></span>43454</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move back over the ")" from the end of the name.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -241,13 +201,12 @@ Print the "Tomorrow we've another street for you." messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43455"></span>43455</td>
 <td class="instruction">LD HL,44473</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44440.html#44473">Messaging_FinishedStreet_2</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="44440.html#44473">Messaging_FinishedStreet_Tomorrow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43458"></span>43458</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -256,6 +215,9 @@ Print the "Tomorrow we've another street for you." messaging.
 <div class="paragraph">
 This entry point is used by the routines at <a href="42384.html">GameEntryPoint</a> and <a href="42542.html">Handler_Fired</a>.
 </div>
+<div class="paragraph">
+Save the score, so that it's kept while the other player has their turn.
+</div>
 </div>
 </td>
 </tr>
@@ -263,16 +225,12 @@ This entry point is used by the routines at <a href="42384.html">GameEntryPoint<
 <td class="asm-label">CopyScore_ActiveScore</td>
 <td class="address-2"><span id="43461"></span>43461</td>
 <td class="instruction">LD DE,(43902)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="43902.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the active player's score, using *<a href="43902.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43465"></span>43465</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="2">Move to where the scores are held: <ul class="">
-<li><a href="43902.html#43906">1UP_Score</a></li>
-<li><a href="43902.html#43911">2UP_Score</a></li>
-</ul></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -283,29 +241,17 @@ This entry point is used by the routines at <a href="42384.html">GameEntryPoint<
 <td class="asm-label"></td>
 <td class="address-1"><span id="43467"></span>43467</td>
 <td class="instruction">LD HL,52118</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="52118.html">ActivePlayer_Score</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43470"></span>
-<div class="comments">
-<div class="paragraph">
-Scores are held using three bytes.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="3">Copy 0003 bytes from <a href="52118.html">ActivePlayer_Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43470"></span>43470</td>
 <td class="instruction">LD BC,3</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0003.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43473"></span>43473</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy the three score digits for the current player into the active players score location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -326,7 +272,7 @@ Next: <a href="43476.html">43476</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

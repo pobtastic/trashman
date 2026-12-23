@@ -72,35 +72,38 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="50061.html">50061</a>
+Prev: <a href="51509.html">51509</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#51891">Map</a></td>
 <td class="next">
-Next: <a href="51978.html">51978</a>
+Next: <a href="51951.html">51951</a>
 </td>
 </tr>
 </table>
-<div class="description">51891: Print Numbers</div>
+<div class="description">51891: Print Number</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="43625.html">Print_HighScoreTable</a>, <a href="43794.html">Messaging_GameOver</a> and <a href="51978.html">Print_Bonus</a>.
+Used by the routines at <a href="43625.html">Print_HighScoreTable</a>, <a href="43794.html">Print_Diploma</a> and <a href="51978.html">Print_Bonus</a>.
+</div>
+<div class="paragraph">
+Prints a BCD number, using spaces instead of any zeros at the front. If the whole number is zero then only spaces are printed.
 </div>
 </div>
 <table class="input">
@@ -109,76 +112,64 @@ Used by the routines at <a href="43625.html">Print_HighScoreTable</a>, <a href="
 </tr>
 <tr>
 <td class="register">B</td>
-<td class="register-desc">Number of characters to print</td>
+<td class="register-desc">Number of bytes to print (each one holds two digits)</td>
 </tr>
 <tr>
 <td class="register">DE</td>
-<td class="register-desc">Screen buffer pointer</td>
+<td class="register-desc">Screen buffer address</td>
 </tr>
 <tr>
 <td class="register">HL</td>
-<td class="register-desc">Pointer to end of number string data</td>
+<td class="register-desc">Pointer to the last byte of the number, which has the highest digits</td>
 </tr>
 </table>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers</td>
+<td class="asm-label">PrintNumber</td>
 <td class="address-2"><span id="51891"></span>51891</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="2">Rotate the first digit of this byte into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51893"></span>51893</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">Extract the first digit into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51895"></span>51895</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the digit on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51896"></span>51896</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51930">PrintNumbers_BigNumber</a> if <span class="register">A</span> is not 0.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51930">PrintNumber_FirstDigit</a> if this isn't zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51898"></span>51898</td>
-<td class="instruction">JR NZ,<a href="51891.html#51930">PrintNumbers_BigNumber</a></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="51900"></span>
-<div class="comments">
-<div class="paragraph">
-The highest digit is zero, so instead of printing an ASCII zero, print an ASCII space character instead.
-</div>
-</div>
-</td>
+<td class="instruction">JR NZ,<a href="51891.html#51930">PrintNumber_FirstDigit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51900"></span>51900</td>
 <td class="instruction">LD A,32</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=ASCII "space" character (32).</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> to print a space (32) instead of a zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51902"></span>51902</td>
-<td class="instruction">CALL <a href="51891.html#51951">PrintNumbers_Print</a></td>
-<td class="comment-1" rowspan="1">Call <a href="51891.html#51951">PrintNumbers_Print</a>.</td>
+<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="51905"></span>
 <div class="comments">
 <div class="paragraph">
-Move onto the next digit extraction.
+Rotating the byte again gives the second digit.
 </div>
 </div>
 </td>
@@ -187,86 +178,65 @@ Move onto the next digit extraction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51905"></span>51905</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the previous digit from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51906"></span>51906</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">Extract the next digit into <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Rotate the second digit into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51908"></span>51908</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the digit on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51909"></span>51909</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51939">PrintNumbers_LittleNumber</a> if <span class="register">A</span> is not 0.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51939">PrintNumber_SecondDigit</a> if this isn't zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51911"></span>51911</td>
-<td class="instruction">JR NZ,<a href="51891.html#51939">PrintNumbers_LittleNumber</a></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="51913"></span>
-<div class="comments">
-<div class="paragraph">
-The next digit is also zero, so again print an ASCII space character.
-</div>
-</div>
-</td>
+<td class="instruction">JR NZ,<a href="51891.html#51939">PrintNumber_SecondDigit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51913"></span>51913</td>
 <td class="instruction">LD A,32</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=ASCII "space" character (32).</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> to print a space (32) instead of a zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51915"></span>51915</td>
-<td class="instruction">CALL <a href="51891.html#51951">PrintNumbers_Print</a></td>
-<td class="comment-1" rowspan="1">Call <a href="51891.html#51951">PrintNumbers_Print</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="51918"></span>
-<div class="comments">
-<div class="paragraph">
-Housekeeping, and loop control.
-</div>
-</div>
-</td>
+<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51918"></span>51918</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the previous digit from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51919"></span>51919</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">Restore the original byte value back to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Rotate the byte once more, to put it back to how it was.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51921"></span>51921</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease the string pointer by one - move to the next number character.</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51922"></span>51922</td>
-<td class="instruction">DJNZ <a href="51891.html#51891">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Decrease the length counter by one and loop back to <a href="51891.html">PrintNumbers</a> until the counter is zero.</td>
+<td class="instruction">DJNZ <a href="51891.html#51891">PrintNumber</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51891.html">PrintNumber</a> until the whole number is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -279,94 +249,91 @@ Housekeeping, and loop control.
 <span id="51925"></span>
 <div class="comments">
 <div class="paragraph">
-Note; the above doesn't jump straight to this, as it's already processing the first RLD result.
+The number has started, so from here on any zeros are printed too.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_Loop</td>
+<td class="asm-label">PrintNumber_Loop</td>
 <td class="address-2"><span id="51925"></span>51925</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="2">Rotate the first digit of this byte into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51927"></span>51927</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">Extract the first digit into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51929"></span>51929</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the digit on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_BigNumber</td>
+<td class="asm-label">PrintNumber_FirstDigit</td>
 <td class="address-2"><span id="51930"></span>51930</td>
 <td class="instruction">ADD A,48</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span> contains the number character to be printed - add ASCII zero to it (48).</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> with the digit converted to ASCII (by adding 48).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51932"></span>51932</td>
-<td class="instruction">CALL <a href="51891.html#51951">PrintNumbers_Print</a></td>
-<td class="comment-1" rowspan="1">Call <a href="51891.html#51951">PrintNumbers_Print</a>.</td>
+<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51935"></span>51935</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the previous digit from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51936"></span>51936</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">Extract the next digit into <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Rotate the second digit into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51938"></span>51938</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the digit on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_LittleNumber</td>
+<td class="asm-label">PrintNumber_SecondDigit</td>
 <td class="address-2"><span id="51939"></span>51939</td>
 <td class="instruction">ADD A,48</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span> contains the number character to be printed - add ASCII zero to it (48).</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> with the digit converted to ASCII (by adding 48).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51941"></span>51941</td>
-<td class="instruction">CALL <a href="51891.html#51951">PrintNumbers_Print</a></td>
-<td class="comment-1" rowspan="1">Call <a href="51891.html#51951">PrintNumbers_Print</a>.</td>
+<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51944"></span>51944</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the previous digit from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51945"></span>51945</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">Restore the original byte value back to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Rotate the byte once more, to put it back to how it was.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51947"></span>51947</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease the string pointer by one - move to the next number character.</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51948"></span>51948</td>
-<td class="instruction">DJNZ <a href="51891.html#51925">PrintNumbers_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the length counter by one and loop back to <a href="51891.html#51925">PrintNumbers_Loop</a> until the counter is zero.</td>
+<td class="instruction">DJNZ <a href="51891.html#51925">PrintNumber_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51891.html#51925">PrintNumber_Loop</a> until the whole number is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -374,166 +341,20 @@ Note; the above doesn't jump straight to this, as it's already processing the fi
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="51951"></span>
-<div class="comments">
-<div class="paragraph">
-This is similar in functionality to <a href="45185.html">PrintString</a>. It differs as it doesn't use a terminator rather the length is known.
-</div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="asm-label">PrintNumbers_Print</td>
-<td class="address-2"><span id="51951"></span>51951</td>
-<td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2">Stash pointer to the string and the length counter on the stack.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51952"></span>51952</td>
-<td class="instruction">PUSH BC</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="51953"></span>
-<div class="comments">
-<div class="paragraph">
-Create an offset in <span class="register">HL</span> using <span class="register">A</span> - which contains the number value we want to print.
-</div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51953"></span>51953</td>
-<td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="5"><span class="register">HL</span>=<span class="register">A</span>*$08 (as each font character is made up of 8 bytes).</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51954"></span>51954</td>
-<td class="instruction">LD H,0</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51956"></span>51956</td>
-<td class="instruction">ADD HL,HL</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51957"></span>51957</td>
-<td class="instruction">ADD HL,HL</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51958"></span>51958</td>
-<td class="instruction">ADD HL,HL</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51959"></span>51959</td>
-<td class="instruction">LD BC,58391</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=<a href="58391.html">Font</a>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51962"></span>51962</td>
-<td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51963"></span>51963</td>
-<td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51964"></span>51964</td>
-<td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash the current screen buffer pointer on the stack.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51965"></span>51965</td>
-<td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8 (because each font character is 8 bytes).</td>
-</tr>
-<tr>
-<td class="asm-label">PrintNumbers_Print_Loop</td>
-<td class="address-2"><span id="51967"></span>51967</td>
-<td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1">Fetch a byte from the custom font.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51968"></span>51968</td>
-<td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write the byte to the screen buffer.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51969"></span>51969</td>
-<td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Move onto the next byte of the custom font.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51970"></span>51970</td>
-<td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Adjust the screen buffer position down one row.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51971"></span>51971</td>
-<td class="instruction">DJNZ <a href="51891.html#51967">PrintNumbers_Print_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51891.html#51967">PrintNumbers_Print_Loop</a> until the counter is zero (all 8 bytes have been copied to the screen buffer).</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51973"></span>51973</td>
-<td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore the original screen buffer pointer from the stack.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51974"></span>51974</td>
-<td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Move the screen buffer pointer right one character block ready for printing the next character.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51975"></span>51975</td>
-<td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="2">Restore the length counter and pointer to the string from the stack.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51976"></span>51976</td>
-<td class="instruction">POP HL</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="51977"></span>51977</td>
-<td class="instruction">RET</td>
-<td class="comment-1" rowspan="1">Return.</td>
-</tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="50061.html">50061</a>
+Prev: <a href="51509.html">51509</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#51891">Map</a></td>
 <td class="next">
-Next: <a href="51978.html">51978</a>
+Next: <a href="51951.html">51951</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

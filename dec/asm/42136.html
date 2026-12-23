@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Data at 42136</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Data at 42136. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Data at 42136" />
+<meta property="og:description" content="Trashman: Data at 42136. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/42136.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/42136.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Data at 42136",
+"name": "Trashman: Data at 42136",
+"description": "Trashman: Data at 42136. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/42136.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 42136"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/42136.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41472.html">41472</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42136">Map</a></td>
+<td class="next">
+Next: <a href="42346.html">42346</a>
+</td>
+</tr>
+</table>
+<div class="description">42136: Graphics: Cars</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The cars, which are used both for the traffic and for the parked cars. Each one has the addresses of its tiles, followed by their attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42136"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="purple-car" src="../../images/udgs/purple-car.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_PurpleCar</td>
+<td class="address-1"><span id="42136"></span>42136</td>
+<td class="instruction">DEFW <a href="41472.html">Graphics_VehicleTiles</a>,41512</td>
+<td class="comment-1" rowspan="5">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42140"></span>42140</td>
+<td class="instruction">DEFW <a href="41472.html#41480">41480</a>,41520</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42144"></span>42144</td>
+<td class="instruction">DEFW <a href="41472.html#41488">41488</a>,41528</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42148"></span>42148</td>
+<td class="instruction">DEFW <a href="41472.html#41496">41496</a>,41536</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42152"></span>42152</td>
+<td class="instruction">DEFW <a href="41472.html#41504">41504</a>,41544</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42156"></span>42156</td>
+<td class="instruction">DEFB 64,64</td>
+<td class="comment-1" rowspan="5">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42158"></span>42158</td>
+<td class="instruction">DEFB 3,131</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42160"></span>42160</td>
+<td class="instruction">DEFB 3,131</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42162"></span>42162</td>
+<td class="instruction">DEFB 3,131</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42164"></span>42164</td>
+<td class="instruction">DEFB 3,3</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42166"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="yellow-car" src="../../images/udgs/yellow-car.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_YellowCar</td>
+<td class="address-1"><span id="42166"></span>42166</td>
+<td class="instruction">DEFW <a href="41472.html#41560">41560</a>,41600</td>
+<td class="comment-1" rowspan="5">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42170"></span>42170</td>
+<td class="instruction">DEFW <a href="41472.html#41568">41568</a>,41608</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42174"></span>42174</td>
+<td class="instruction">DEFW <a href="41472.html#41576">41576</a>,41616</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42178"></span>42178</td>
+<td class="instruction">DEFW <a href="41472.html#41584">41584</a>,41624</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42182"></span>42182</td>
+<td class="instruction">DEFW <a href="41472.html#41592">41592</a>,41632</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42186"></span>42186</td>
+<td class="instruction">DEFB 6,134</td>
+<td class="comment-1" rowspan="5">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42188"></span>42188</td>
+<td class="instruction">DEFB 6,134</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42190"></span>42190</td>
+<td class="instruction">DEFB 6,134</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42192"></span>42192</td>
+<td class="instruction">DEFB 6,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42194"></span>42194</td>
+<td class="instruction">DEFB 64,64</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42196"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="white-car" src="../../images/udgs/white-car.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_WhiteCar</td>
+<td class="address-1"><span id="42196"></span>42196</td>
+<td class="instruction">DEFW <a href="41472.html#41640">41640</a>,41680</td>
+<td class="comment-1" rowspan="5">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42200"></span>42200</td>
+<td class="instruction">DEFW <a href="41472.html#41648">41648</a>,41688</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42204"></span>42204</td>
+<td class="instruction">DEFW <a href="41472.html#41656">41656</a>,41696</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42208"></span>42208</td>
+<td class="instruction">DEFW <a href="41472.html#41664">41664</a>,41704</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42212"></span>42212</td>
+<td class="instruction">DEFW <a href="41472.html#41672">41672</a>,41712</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42216"></span>42216</td>
+<td class="instruction">DEFB 64,64</td>
+<td class="comment-1" rowspan="5">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42218"></span>42218</td>
+<td class="instruction">DEFB 7,135</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42220"></span>42220</td>
+<td class="instruction">DEFB 7,135</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42222"></span>42222</td>
+<td class="instruction">DEFB 7,135</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42224"></span>42224</td>
+<td class="instruction">DEFB 7,7</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42226"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="red-car" src="../../images/udgs/red-car.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_RedCar</td>
+<td class="address-1"><span id="42226"></span>42226</td>
+<td class="instruction">DEFW <a href="41472.html#41720">41720</a>,41760</td>
+<td class="comment-1" rowspan="5">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42230"></span>42230</td>
+<td class="instruction">DEFW <a href="41472.html#41728">41728</a>,41768</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42234"></span>42234</td>
+<td class="instruction">DEFW <a href="41472.html#41736">41736</a>,41776</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42238"></span>42238</td>
+<td class="instruction">DEFW <a href="41472.html#41744">41744</a>,41784</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42242"></span>42242</td>
+<td class="instruction">DEFW <a href="41472.html#41752">41752</a>,41792</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42246"></span>42246</td>
+<td class="instruction">DEFB 2,130</td>
+<td class="comment-1" rowspan="5">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42248"></span>42248</td>
+<td class="instruction">DEFB 2,130</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42250"></span>42250</td>
+<td class="instruction">DEFB 2,130</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42252"></span>42252</td>
+<td class="instruction">DEFB 2,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42254"></span>42254</td>
+<td class="instruction">DEFB 64,64</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42256"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="cyan-car" src="../../images/udgs/cyan-car.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_CyanCar</td>
+<td class="address-1"><span id="42256"></span>42256</td>
+<td class="instruction">DEFW <a href="41472.html#41792">41792</a>,41832</td>
+<td class="comment-1" rowspan="5">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42260"></span>42260</td>
+<td class="instruction">DEFW <a href="41472.html#41800">41800</a>,41840</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42264"></span>42264</td>
+<td class="instruction">DEFW <a href="41472.html#41808">41808</a>,41848</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42268"></span>42268</td>
+<td class="instruction">DEFW <a href="41472.html#41816">41816</a>,41856</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42272"></span>42272</td>
+<td class="instruction">DEFW <a href="41472.html#41824">41824</a>,41864</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42276"></span>42276</td>
+<td class="instruction">DEFB 64,64</td>
+<td class="comment-1" rowspan="5">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42278"></span>42278</td>
+<td class="instruction">DEFB 64,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42280"></span>42280</td>
+<td class="instruction">DEFB 5,133</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42282"></span>42282</td>
+<td class="instruction">DEFB 5,133</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42284"></span>42284</td>
+<td class="instruction">DEFB 5,5</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42286"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="small-yellow-car" src="../../images/udgs/small-yellow-car.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_SmallYellowCar</td>
+<td class="address-1"><span id="42286"></span>42286</td>
+<td class="instruction">DEFW <a href="41472.html#41872">41872</a>,41912</td>
+<td class="comment-1" rowspan="5">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42290"></span>42290</td>
+<td class="instruction">DEFW <a href="41472.html#41880">41880</a>,41920</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42294"></span>42294</td>
+<td class="instruction">DEFW <a href="41472.html#41888">41888</a>,41928</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42298"></span>42298</td>
+<td class="instruction">DEFW <a href="41472.html#41896">41896</a>,41936</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42302"></span>42302</td>
+<td class="instruction">DEFW <a href="41472.html#41904">41904</a>,41944</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42306"></span>42306</td>
+<td class="instruction">DEFB 64,64</td>
+<td class="comment-1" rowspan="5">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42308"></span>42308</td>
+<td class="instruction">DEFB 134,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42310"></span>42310</td>
+<td class="instruction">DEFB 134,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42312"></span>42312</td>
+<td class="instruction">DEFB 134,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42314"></span>42314</td>
+<td class="instruction">DEFB 6,6</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42316"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="red-car-left" src="../../images/udgs/red-car-left.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_RedCar_Left</td>
+<td class="address-1"><span id="42316"></span>42316</td>
+<td class="instruction">DEFW <a href="41472.html#41952">41952</a>,41992</td>
+<td class="comment-1" rowspan="5">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42320"></span>42320</td>
+<td class="instruction">DEFW <a href="41472.html#41960">41960</a>,42000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42324"></span>42324</td>
+<td class="instruction">DEFW <a href="41472.html#41968">41968</a>,42008</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42328"></span>42328</td>
+<td class="instruction">DEFW <a href="41472.html#41976">41976</a>,42016</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42332"></span>42332</td>
+<td class="instruction">DEFW <a href="41472.html#41984">41984</a>,42024</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42336"></span>42336</td>
+<td class="instruction">DEFB 130,2</td>
+<td class="comment-1" rowspan="5">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42338"></span>42338</td>
+<td class="instruction">DEFB 130,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42340"></span>42340</td>
+<td class="instruction">DEFB 130,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42342"></span>42342</td>
+<td class="instruction">DEFB 2,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42344"></span>42344</td>
+<td class="instruction">DEFB 64,64</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41472.html">41472</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42136">Map</a></td>
+<td class="next">
+Next: <a href="42346.html">42346</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../../asm/A498.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

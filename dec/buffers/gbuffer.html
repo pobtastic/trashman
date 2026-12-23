@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="GameStatusBuffer">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -96,6 +96,9 @@
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/43902.html">Pointer To Active Player</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points at the lives for whichever player is active, either <a href="../asm/43902.html#43904">1UP_Lives</a> or <a href="../asm/43902.html#43909">2UP_Lives</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -117,10 +120,10 @@
 <th colspan="1" rowspan="1">3</th>
 </tr>
 <tr>
-<td class="centre" colspan="1" rowspan="1">On High Score table</td>
-<td class="centre" colspan="1" rowspan="1">To-do</td>
-<td class="centre" colspan="1" rowspan="1">To-do</td>
-<td class="centre" colspan="1" rowspan="1">To-do</td>
+<td class="centre" colspan="1" rowspan="1">On High Score table/ Name entry</td>
+<td class="centre" colspan="1" rowspan="1">Name entry</td>
+<td class="centre" colspan="1" rowspan="1">Name entry</td>
+<td class="centre" colspan="1" rowspan="1">Name entry</td>
 </tr>
 <tr>
 <th colspan="1" rowspan="1">4</th>
@@ -130,11 +133,11 @@
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">Active player</td>
-<td class="centre" colspan="1" rowspan="1">1UP or 2UP</td>
+<td class="centre" colspan="1" rowspan="1">Two player game</td>
 <td class="centre" colspan="1" rowspan="1">1UP In-Play</td>
 <td class="centre" colspan="1" rowspan="1">2UP In-Play</td>
 </tr>
-</table>
+</table> Bits 0-3 are the letter counter while a name is being entered.
 </div>
 </div>
 </td>
@@ -155,6 +158,18 @@ A flag to indicate if the game is still in-play, or what the reason for death is
 <td class="centre" colspan="1" rowspan="1">0</td>
 <td class="centre" colspan="1" rowspan="1">Not "Game Over"</td>
 </tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Bit 0 set</td>
+<td class="centre" colspan="1" rowspan="1">Trashman has been killed</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Bit 1 set</td>
+<td class="centre" colspan="1" rowspan="1">The street is complete</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Bit 2 set</td>
+<td class="centre" colspan="1" rowspan="1">Out of time</td>
+</tr>
 </table>
 </div>
 </div>
@@ -166,6 +181,45 @@ A flag to indicate if the game is still in-play, or what the reason for death is
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45123.html">High Score Table</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The best score is first. Each score is stored with its lowest digits first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="45382"></span><a href="../asm/45382.html">45382</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45382.html">Timer Display Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down to when the next unit is taken off the time (see <a href="../asm/45355.html">Update_Time</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="49637"></span><a href="../asm/49637.html">49637</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49637.html">Random Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The current random number, which is updated by <a href="../asm/49613.html">Update_RandomNumber</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="49639"></span><a href="../asm/49639.html">49639</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49639.html">Table: Movement Offsets</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+What to add to a position to move by one character block. These are in the same order as the directions.
+</div>
 </div>
 </td>
 </tr>
@@ -176,7 +230,7 @@ A flag to indicate if the game is still in-play, or what the reason for death is
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49776.html">Number Of Bins String</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Points to the string which contains the number of bins to collect for the current street. <table class="default">
+Points to how many bins there are to collect on the current street. <table class="default">
 <tr>
 <td class="centre" colspan="1" rowspan="1"><a href="../asm/45086.html">Messaging_Five</a></td>
 </tr>
@@ -210,26 +264,7 @@ Points to the string which contains the number of bins to collect for the curren
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49778.html">Time Remaining</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Time Remaining equates to how much bonus the player receives when the level is completed. Stored as e.g.
-</div>
-<div class="paragraph">
-<table class="default">
-<tr>
-<th colspan="1" rowspan="1">Location</th>
-<th colspan="1" rowspan="1">Value</th>
-</tr>
-<tr>
-<td class="centre" colspan="1" rowspan="1"><a href="../asm/49778.html">49778</a></td>
-<td class="centre" colspan="1" rowspan="1">80</td>
-</tr>
-<tr>
-<td class="centre" colspan="1" rowspan="1"><a href="../asm/49778.html#49779">49779</a></td>
-<td class="centre" colspan="1" rowspan="1">2</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-For "250" seconds/ bonus points remaining.
+The time left, which is also the bonus for finishing the street. This is stored in BCD with the lowest digits first, so for "250" the first byte is 80 and the second is 2.
 </div>
 </div>
 </td>
@@ -238,8 +273,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49780"></span><a href="../asm/49780.html">49780</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49780.html">Game status buffer entry at C274</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49780.html">Bin Points</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The points which are added to the score when an emptied bin is returned (see <a href="../asm/46884.html#47758">47758</a>).
+</div>
 </div>
 </td>
 </tr>
@@ -247,8 +285,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49782"></span><a href="../asm/49782.html">49782</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49782.html">Game status buffer entry at C276</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49782.html">Street Scroll Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How far along the street the screen has scrolled. Adding this to a position on the screen gives the position on the street.
+</div>
 </div>
 </td>
 </tr>
@@ -256,8 +297,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49783"></span><a href="../asm/49783.html">49783</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49783.html">Game status buffer entry at C277</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49783.html">Current Street Section</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points into <a href="../asm/50061.html">Street_Map</a>. The pair of houses in the middle of the view starts 24 bytes after this.
+</div>
 </div>
 </td>
 </tr>
@@ -265,8 +309,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49785"></span><a href="../asm/49785.html">49785</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49785.html">Game status buffer entry at C279</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49785.html">Street End</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Where the street ends. The dustcart has no more stops once it gets here, and going past it is how Trashman leaves the street (see <a href="../asm/46481.html">Scroll_StreetForward</a>).
+</div>
 </div>
 </td>
 </tr>
@@ -274,8 +321,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49786"></span><a href="../asm/49786.html">49786</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49786.html">Game status buffer entry at C27A</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49786.html">House Count</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of houses to check when working out whether the street is finished (see <a href="../asm/46447.html">Check_StreetFinished</a>).
+</div>
 </div>
 </td>
 </tr>
@@ -283,8 +333,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49787"></span><a href="../asm/49787.html">49787</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49787.html">Game status buffer entry at C27B</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49787.html">Dustcart Waiting Time</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How long the dustcart waits at each stop. This is copied to <a href="../asm/49789.html">Dustcart_WaitCounter</a> every time that the dustcart sets off.
+</div>
 </div>
 </td>
 </tr>
@@ -292,8 +345,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49789"></span><a href="../asm/49789.html">49789</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49789.html">Game status buffer entry at C27D</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49789.html">Dustcart Wait Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down while the dustcart is waiting at a stop.
+</div>
 </div>
 </td>
 </tr>
@@ -301,8 +357,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49791"></span><a href="../asm/49791.html">49791</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49791.html">Game status buffer entry at C27F</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49791.html">Dustcart Next Stop</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The position on the street where the dustcart stops next.
+</div>
 </div>
 </td>
 </tr>
@@ -310,8 +369,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49806"></span><a href="../asm/49806.html">49806</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49806.html">Game status buffer entry at C28E</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49806.html">Trashman Movement Delay</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Trashman can only move when both of these counters reach zero. The first is made longer while he's slowed down by <a href="../asm/49808.html">Injury_SlowdownCounter</a> or <a href="../asm/49809.html">Food_SlowdownCounter</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -319,8 +381,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49808"></span><a href="../asm/49808.html">49808</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49808.html">Game status buffer entry at C290</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49808.html">Injury Slowdown Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How long Trashman is slowed down for, after being bitten by the dog (<a href="../asm/48729.html">Handler_BittenByDog</a>) or hit by a bike (<a href="../asm/49038.html">Handler_HitByBike</a>).
+</div>
 </div>
 </td>
 </tr>
@@ -328,8 +393,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49809"></span><a href="../asm/49809.html">49809</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49809.html">Game status buffer entry at C291</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49809.html">Food Slowdown Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How long Trashman is slowed down for, after eating too quickly (see <a href="../asm/53023.html">Messaging_WolfingThatLotDown</a>).
+</div>
 </div>
 </td>
 </tr>
@@ -337,8 +405,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49810"></span><a href="../asm/49810.html">49810</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49810.html">Game status buffer entry at C292</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49810.html">Drunk Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How long Trashman is drunk for (see <a href="../asm/52759.html">Messaging_HicHic</a>). The controls are ignored for some of this time, and he either keeps going or turns at random.
+</div>
 </div>
 </td>
 </tr>
@@ -348,6 +419,62 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49811.html">Table: Street Objects</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Four cars, the dustcart and two pavement bikes. Only the column is used from the two buffer addresses, as <a href="../asm/49187.html#49239">Place_StreetObject</a> works out the rest of them. The positions in the level data are 12 rows too high, because <a href="../asm/46481.html">Scroll_StreetForward</a> scrolls the street by that much when it's first drawn. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Position, in rows up from the bottom of the playarea</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1-2</td>
+<td class="centre" colspan="1" rowspan="1">Screen buffer address</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">Visible height</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Width</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5-6</td>
+<td class="centre" colspan="1" rowspan="1">Attribute buffer address</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7, bits 0-2</td>
+<td class="centre" colspan="1" rowspan="1">Pixel offset</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7, bit 6</td>
+<td class="centre" colspan="1" rowspan="1">Dustcart only: moves on every other call</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7, bit 7</td>
+<td class="centre" colspan="1" rowspan="1">Moving down the screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">Speed, in pixels</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9-10</td>
+<td class="centre" colspan="1" rowspan="1">Address of the graphics</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="centre" colspan="1" rowspan="1">Position where it's gone off the top of the screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">Full height</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
@@ -355,8 +482,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="49902"></span><a href="../asm/49902.html">49902</a></td>
 <td class="map-length">104</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49902.html">Table:</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/49902.html">Table: Parked Cars</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The cars which are parked along the street. These have the same layout as the objects in <a href="../asm/49811.html">Table_StreetObjects</a>, but they never move.
+</div>
 </div>
 </td>
 </tr>
@@ -364,8 +494,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="50006"></span><a href="../asm/50006.html">50006</a></td>
 <td class="map-length">7</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50006.html">Game status buffer entry at C356</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50006.html">Previous Dog Drawing Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+A copy of the first 7 bytes of <a href="../asm/50013.html">Dog_Data</a> from before the dog moved, which is used to erase it.
+</div>
 </div>
 </td>
 </tr>
@@ -373,8 +506,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="50013"></span><a href="../asm/50013.html">50013</a></td>
 <td class="map-length">17</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50013.html">Game status buffer entry at C35D</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50013.html">Dog Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The current data for the dog. Together with <a href="../asm/50006.html">Dog_PreviousDrawingData</a> this has the same layout as <a href="../asm/50030.html">Player_Data</a>, so offsets are counted from there. See <a href="../asm/48521.html">Handler_DogMovement</a> for what the flags mean.
+</div>
 </div>
 </td>
 </tr>
@@ -384,6 +520,9 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50030.html">Player Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Everything about Trashman. The routines which move him use <span class="register">IX</span> to point here, so the offsets in their comments are counted from this address.
+</div>
 </div>
 </td>
 </tr>
@@ -391,8 +530,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="50055"></span><a href="../asm/50055.html">50055</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50055.html">Game status buffer entry at C387</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50055.html">Dog Movement Delay</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The dog only moves when this counts down to zero.
+</div>
 </div>
 </td>
 </tr>
@@ -400,8 +542,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="50056"></span><a href="../asm/50056.html">50056</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50056.html">Game status buffer entry at C388</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50056.html">Message Timer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down while a message is being shown. The message is cleared when this reaches 1.
+</div>
 </div>
 </td>
 </tr>
@@ -409,8 +554,24 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="50057"></span><a href="../asm/50057.html">50057</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50057.html">Game status buffer entry at C389</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50057.html">Offer Flags</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">An offer has been made</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">Flips so that <a href="../asm/50056.html">Message_Timer</a> only counts down every other time</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
@@ -418,8 +579,11 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="50058"></span><a href="../asm/50058.html">50058</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50058.html">Bonus Messaging</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50058.html">Offer Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points at the next part of the current offer in <a href="../asm/52286.html">Table_HouseholderOffers</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -427,17 +591,56 @@ For "250" seconds/ bonus points remaining.
 <td class="map-g"><span id="50060"></span><a href="../asm/50060.html">50060</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50060.html">Game status buffer entry at C38C</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50060.html">Traffic Wrap Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Moving traffic runs between this position and 32. Anything which reaches one end goes back to the other (see <a href="../asm/49484.html">Wrap_Traffic</a>).
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="50061"></span><a href="../asm/50061.html">50061</a></td>
-<td class="map-length">1830</td>
+<td class="map-length">250</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50061.html">Game status buffer entry at C38D</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/50061.html">Street Map</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The houses along the current street, starting with the empty space before the first ones. Each house uses 12 bytes, and they alternate between the left and the right side of the street. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bytes</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0-1</td>
+<td class="centre" colspan="1" rowspan="1">Address of the picture</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2-3</td>
+<td class="centre" colspan="1" rowspan="1">Position of the bin</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4-5</td>
+<td class="centre" colspan="1" rowspan="1">Address of the bin tile</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6-7</td>
+<td class="centre" colspan="1" rowspan="1">Position of the gate</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">Row of the gap which the dog can use</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">Flags (see <a href="../asm/46884.html">Handler_TrashmanMovement</a>)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10-11</td>
+<td class="centre" colspan="1" rowspan="1">Position of the front door</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
@@ -488,9 +691,70 @@ See <a href="../asm/52118.html">ActivePlayer_Score</a> for explanation.
 </div>
 </td>
 </tr>
+<tr>
+<td class="map-g"><span id="52283"></span><a href="../asm/52283.html">52283</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/52283.html">Sound Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long to wait between each movement of the speaker. Longer delays give a lower pitch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="52285"></span><a href="../asm/52285.html">52285</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/52285.html">Sound Effect</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Tone, using the pitch in <a href="../asm/52283.html">Sound_Delay</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">Dog</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">Clatter (gate, front door or full bin)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">Empty bin</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Picking up a full bin</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">Trashman is hurt</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">A new frame has started (set by <a href="../asm/40606.html">Interrupt_Routine</a>)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

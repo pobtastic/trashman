@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,6 +102,9 @@ Next: <a href="B123.html">B123</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Clears the screen, and prints the headings around the edge of it.
+</div>
 </div>
 </td>
 </tr>
@@ -123,7 +126,7 @@ Used by the routine at <a href="B0A1.html">StartGame</a>.
 <td class="asm-label">Play_Window</td>
 <td class="address-2"><span id="b0ea"></span>B0EA</td>
 <td class="instruction">LD HL,$4000</td>
-<td class="comment-1" rowspan="5">Write 00 to 1800 bytes starting from 4000.</td>
+<td class="comment-1" rowspan="5">Write 00 to 1800 bytes from 4000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -146,64 +149,32 @@ Used by the routine at <a href="B0A1.html">StartGame</a>.
 <td class="instruction">LDIR</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="b0f7"></span>
-<div class="comments">
-<div class="paragraph">
-Paint the top two lines INK:
-BLACK,
-PAPER:
-YELLOW
-
-.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b0f7"></span>B0F7</td>
 <td class="instruction">LD HL,$5800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5800.</td>
+<td class="comment-1" rowspan="2">Call <a href="B123.html">PaintYellow</a> for the top two lines at 5800 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b0fa"></span>B0FA</td>
 <td class="instruction">CALL <a href="B123.html">PaintYellow</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B123.html">PaintYellow</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="b0fd"></span>
-<div class="comments">
-<div class="paragraph">
-Paint the bottom two lines INK:
-BLACK,
-PAPER:
-YELLOW
-
-.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b0fd"></span>B0FD</td>
 <td class="instruction">LD HL,$5AC0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5AC0.</td>
+<td class="comment-1" rowspan="2">Call <a href="B123.html">PaintYellow</a> for the bottom two lines at 5AC0 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b100"></span>B100</td>
 <td class="instruction">CALL <a href="B123.html">PaintYellow</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B123.html">PaintYellow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b103"></span>B103</td>
 <td class="instruction">LD A,$06</td>
-<td class="comment-1" rowspan="2">Set the border to YELLOW.</td>
+<td class="comment-1" rowspan="2">Set the border colour to YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -224,19 +195,17 @@ Print "Score".
 <td class="asm-label"></td>
 <td class="address-1"><span id="b107"></span>B107</td>
 <td class="instruction">LD DE,$4001</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4001 (screen buffer location).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="C1F5.html">Messaging_Score</a> at 4001 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b10a"></span>B10A</td>
 <td class="instruction">LD HL,$C1F5</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="C1F5.html">Messaging_Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b10d"></span>B10D</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -252,26 +221,24 @@ Print "Bonus".
 <td class="asm-label"></td>
 <td class="address-1"><span id="b110"></span>B110</td>
 <td class="instruction">LD DE,$401A</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=401A (screen buffer location).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="C1EF.html">Messaging_Bonus</a> at 401A (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b113"></span>B113</td>
 <td class="instruction">LD HL,$C1EF</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="C1EF.html">Messaging_Bonus</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b116"></span>B116</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="b119"></span>
 <div class="comments">
 <div class="paragraph">
-Prints the road name.
+Print the street name.
 </div>
 </div>
 </td>
@@ -280,19 +247,17 @@ Prints the road name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b119"></span>B119</td>
 <td class="instruction">LD DE,$4009</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4009 (screen buffer location).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="C280.html">Messaging_RoadName</a> at 4009 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b11c"></span>B11C</td>
 <td class="instruction">LD HL,$C280</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="C280.html">Messaging_RoadName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b11f"></span>B11F</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -313,7 +278,7 @@ Next: <a href="B123.html">B123</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

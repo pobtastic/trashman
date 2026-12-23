@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,7 +94,7 @@ Next: <a href="C023.html">C023</a>
 </td>
 </tr>
 </table>
-<div class="description">BFEC: Routine at BFEC</div>
+<div class="description">BFEC: Update Street Objects</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,130 +102,175 @@ Next: <a href="C023.html">C023</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Updates the four moving objects at the start of <a href="C293.html">Table_StreetObjects</a>. This takes three passes: move each object, wrap any which have reached the end of the street (giving them a new random speed), then match the speed of any object which is catching up with the one in front.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Update_StreetObjects</td>
 <td class="address-2"><span id="bfec"></span>BFEC</td>
 <td class="instruction">LD IX,$C293</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C293.html">Table_StreetObjects</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="C293.html">Table_StreetObjects</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bff0"></span>BFF0</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter for the four moving objects.</td>
 </tr>
 <tr>
+<td class="asm-label">Update_StreetObjects_Move_Loop</td>
 <td class="address-2"><span id="bff2"></span>BFF2</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the object counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bff3"></span>BFF3</td>
-<td class="instruction">CALL <a href="C023.html">$C023</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C023.html">C023</a>.</td>
+<td class="instruction">CALL <a href="C023.html">Move_StreetObject</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C023.html">Move_StreetObject</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bff6"></span>BFF6</td>
 <td class="instruction">LD BC,$000D</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=000D.</td>
+<td class="comment-1" rowspan="2">Move to the next object (each one is 0D bytes long).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bff9"></span>BFF9</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bffb"></span>BFFB</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the object counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bffc"></span>BFFC</td>
-<td class="instruction">DJNZ <a href="BFEC.html#bff2">$BFF2</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BFEC.html#bff2">BFF2</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BFEC.html#bff2">Update_StreetObjects_Move_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="BFEC.html#bff2">Update_StreetObjects_Move_Loop</a> until all four objects have been moved.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bffe"></span>
+<div class="comments">
+<div class="paragraph">
+Wrap any objects which have reached the end of the street.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_StreetObjects_Wrapping</td>
 <td class="address-1"><span id="bffe"></span>BFFE</td>
 <td class="instruction">LD IX,$C293</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C293.html">Table_StreetObjects</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="C293.html">Table_StreetObjects</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c002"></span>C002</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter for the four moving objects.</td>
 </tr>
 <tr>
+<td class="asm-label">Update_StreetObjects_Wrapping_Loop</td>
 <td class="address-2"><span id="c004"></span>C004</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the object counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c005"></span>C005</td>
-<td class="instruction">CALL <a href="C14C.html">$C14C</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C14C.html">C14C</a>.</td>
+<td class="instruction">CALL <a href="C14C.html">Wrap_Traffic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C14C.html">Wrap_Traffic</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c008"></span>C008</td>
 <td class="instruction">LD BC,$000D</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=000D.</td>
+<td class="comment-1" rowspan="2">Move to the next object (each one is 0D bytes long).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c00b"></span>C00B</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c00d"></span>C00D</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the object counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c00e"></span>C00E</td>
-<td class="instruction">DJNZ <a href="BFEC.html#c004">$C004</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BFEC.html#c004">C004</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BFEC.html#c004">Update_StreetObjects_Wrapping_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="BFEC.html#c004">Update_StreetObjects_Wrapping_Loop</a> until all four objects have been checked.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c010"></span>
+<div class="comments">
+<div class="paragraph">
+Stop the objects from running into each other.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_StreetObjects_MatchSpeed</td>
 <td class="address-1"><span id="c010"></span>C010</td>
 <td class="instruction">LD IX,$C293</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C293.html">Table_StreetObjects</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="C293.html">Table_StreetObjects</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c014"></span>C014</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter for the four moving objects.</td>
 </tr>
 <tr>
+<td class="asm-label">Update_StreetObjects_MatchSpeed_Loop</td>
 <td class="address-2"><span id="c016"></span>C016</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the object counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c017"></span>C017</td>
-<td class="instruction">CALL <a href="C14C.html#c178">$C178</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C14C.html#c178">C178</a>.</td>
+<td class="instruction">CALL <a href="C178.html">Match_TrafficSpeed</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C178.html">Match_TrafficSpeed</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c01a"></span>C01A</td>
 <td class="instruction">LD BC,$000D</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=000D.</td>
+<td class="comment-1" rowspan="2">Move to the next object (each one is 0D bytes long).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c01d"></span>C01D</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c01f"></span>C01F</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the object counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c020"></span>C020</td>
-<td class="instruction">DJNZ <a href="BFEC.html#c016">$C016</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BFEC.html#c016">C016</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BFEC.html#c016">Update_StreetObjects_MatchSpeed_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="BFEC.html#c016">Update_StreetObjects_MatchSpeed_Loop</a> until all four objects have been checked.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="c022"></span>C022</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -243,7 +288,7 @@ Next: <a href="C023.html">C023</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Data at 50325</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Data at 50325. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Data at 50325" />
+<meta property="og:description" content="Trashman: Data at 50325. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/50325.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/50325.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Data at 50325",
+"name": "Trashman: Data at 50325",
+"description": "Trashman: Data at 50325. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50325.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 50325"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50325.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50311.html">50311</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50325">Map</a></td>
+<td class="next">
+Next: <a href="50517.html">50517</a>
+</td>
+</tr>
+</table>
+<div class="description">50325: Table: Trashman Animation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The sprites for each direction that Trashman can face. <a href="46884.html#47270">Character_UpdateSprite</a> uses the direction and flags to find the entry.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50325"></span>
+<div class="comments">
+<div class="paragraph">
+Facing right, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Trashman_AnimationTable</td>
+<td class="address-1"><span id="50325"></span>50325</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50326"></span>50326</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50327"></span>50327</td>
+<td class="instruction">DEFW <a href="50581.html#50933">50933</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50329"></span>50329</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50331"></span>50331</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50333"></span>
+<div class="comments">
+<div class="paragraph">
+Facing down, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50333"></span>50333</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50334"></span>50334</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50335"></span>50335</td>
+<td class="instruction">DEFW <a href="50581.html#51317">51317</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50337"></span>50337</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50339"></span>50339</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50341"></span>
+<div class="comments">
+<div class="paragraph">
+Facing left, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50341"></span>50341</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50342"></span>50342</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50343"></span>50343</td>
+<td class="instruction">DEFW <a href="50581.html#51173">51173</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50345"></span>50345</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50347"></span>50347</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50349"></span>
+<div class="comments">
+<div class="paragraph">
+Facing up, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50349"></span>50349</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50350"></span>50350</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50351"></span>50351</td>
+<td class="instruction">DEFW <a href="50581.html#51077">51077</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50353"></span>50353</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50355"></span>50355</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50357"></span>
+<div class="comments">
+<div class="paragraph">
+Facing right, mid-stride, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50357"></span>50357</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50358"></span>50358</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50359"></span>50359</td>
+<td class="instruction">DEFW <a href="50581.html#50981">50981</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50361"></span>50361</td>
+<td class="instruction">DEFW 65503</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50363"></span>50363</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50365"></span>
+<div class="comments">
+<div class="paragraph">
+Facing down, mid-stride, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50365"></span>50365</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50366"></span>50366</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50367"></span>50367</td>
+<td class="instruction">DEFW <a href="50581.html#51365">51365</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50369"></span>50369</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50371"></span>50371</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50373"></span>
+<div class="comments">
+<div class="paragraph">
+Facing left, mid-stride, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50373"></span>50373</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50374"></span>50374</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50375"></span>50375</td>
+<td class="instruction">DEFW <a href="50581.html#51221">51221</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50377"></span>50377</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50379"></span>50379</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50381"></span>
+<div class="comments">
+<div class="paragraph">
+Facing up, mid-stride, carrying a bin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50381"></span>50381</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50382"></span>50382</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50383"></span>50383</td>
+<td class="instruction">DEFW <a href="50581.html#51125">51125</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50385"></span>50385</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50387"></span>50387</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50389"></span>
+<div class="comments">
+<div class="paragraph">
+Facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50389"></span>50389</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50390"></span>50390</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50391"></span>50391</td>
+<td class="instruction">DEFW <a href="50581.html">Graphics_Trashman</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50393"></span>50393</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50395"></span>50395</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50397"></span>
+<div class="comments">
+<div class="paragraph">
+Facing down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50397"></span>50397</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50398"></span>50398</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50399"></span>50399</td>
+<td class="instruction">DEFW <a href="50581.html#50677">50677</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50401"></span>50401</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50403"></span>50403</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50405"></span>
+<div class="comments">
+<div class="paragraph">
+Facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50405"></span>50405</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50406"></span>50406</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50407"></span>50407</td>
+<td class="instruction">DEFW <a href="50581.html#50757">50757</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50409"></span>50409</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50411"></span>50411</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50413"></span>
+<div class="comments">
+<div class="paragraph">
+Facing up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50413"></span>50413</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50414"></span>50414</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50415"></span>50415</td>
+<td class="instruction">DEFW <a href="50581.html#50853">50853</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50417"></span>50417</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50419"></span>50419</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50421"></span>
+<div class="comments">
+<div class="paragraph">
+Facing right, mid-stride.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50421"></span>50421</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50422"></span>50422</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50423"></span>50423</td>
+<td class="instruction">DEFW <a href="50581.html#50613">50613</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50425"></span>50425</td>
+<td class="instruction">DEFW 65535</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50427"></span>50427</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50429"></span>
+<div class="comments">
+<div class="paragraph">
+Facing down, mid-stride.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50429"></span>50429</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50430"></span>50430</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50431"></span>50431</td>
+<td class="instruction">DEFW <a href="50581.html#50709">50709</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50433"></span>50433</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50435"></span>50435</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50437"></span>
+<div class="comments">
+<div class="paragraph">
+Facing left, mid-stride.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50437"></span>50437</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50438"></span>50438</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50439"></span>50439</td>
+<td class="instruction">DEFW <a href="50581.html#50789">50789</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50441"></span>50441</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50443"></span>50443</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50445"></span>
+<div class="comments">
+<div class="paragraph">
+Facing up, mid-stride.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50445"></span>50445</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50446"></span>50446</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50447"></span>50447</td>
+<td class="instruction">DEFW <a href="50581.html#50885">50885</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50449"></span>50449</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50451"></span>50451</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50453"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50453"></span>50453</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50461"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50461"></span>50461</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50469"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50469"></span>50469</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50477"></span>
+<div class="comments">
+<div class="paragraph">
+Tipping a bin into the dustcart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50477"></span>50477</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50478"></span>50478</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50479"></span>50479</td>
+<td class="instruction">DEFW <a href="50581.html#51413">51413</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50481"></span>50481</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50483"></span>50483</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50485"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50485"></span>50485</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50493"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50493"></span>50493</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50501"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50501"></span>50501</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50509"></span>
+<div class="comments">
+<div class="paragraph">
+Tipping a bin into the dustcart, mid-stride.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50509"></span>50509</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Height: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50510"></span>50510</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50511"></span>50511</td>
+<td class="instruction">DEFW <a href="50581.html#51461">51461</a></td>
+<td class="comment-1" rowspan="1">Graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50513"></span>50513</td>
+<td class="instruction">DEFW <a href="65368.html#65504">65504</a></td>
+<td class="comment-1" rowspan="1">Offset from the character's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50515"></span>50515</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50311.html">50311</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50325">Map</a></td>
+<td class="next">
+Next: <a href="50517.html">50517</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../../asm/C495.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

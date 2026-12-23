@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Data at 50581</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Data at 50581. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Data at 50581" />
+<meta property="og:description" content="Trashman: Data at 50581. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/50581.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/50581.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Data at 50581",
+"name": "Trashman: Data at 50581",
+"description": "Trashman: Data at 50581. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50581.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 50581"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50581.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50517.html">50517</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50581">Map</a></td>
+<td class="next">
+Next: <a href="51509.html">51509</a>
+</td>
+</tr>
+</table>
+<div class="description">50581: Graphics: Trashman</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+These are used by <a href="50325.html">Trashman_AnimationTable</a>. Each byte of the picture is stored as a mask followed by the graphic, and the columns are stored one after another.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Trashman</td>
+<td class="address-1"><span id="50581"></span>50581</td>
+<td class="instruction">DEFB 195,24,129,60,129,60,131,24,129,60,128,62,0,127,0,123</td>
+<td class="comment-1" rowspan="2"><img alt="trashman-right" src="../../images/udgs/trashman-right.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50597"></span>50597</td>
+<td class="instruction">DEFB 128,56,129,60,1,124,1,236,1,204,209,12,243,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50613"></span>50613</td>
+<td class="instruction">DEFB 252,1,248,3,248,3,252,1,248,3,240,7,224,15,224,15</td>
+<td class="comment-1" rowspan="4"><img alt="trashman-right-stride" src="../../images/udgs/trashman-right-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50629"></span>50629</td>
+<td class="instruction">DEFB 240,3,240,7,240,6,240,14,225,12,225,12,243,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50645"></span>50645</td>
+<td class="instruction">DEFB 63,128,31,192,31,192,63,128,63,128,63,128,63,128,31,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50661"></span>50661</td>
+<td class="instruction">DEFB 31,192,31,192,15,224,15,96,15,96,159,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50677"></span>50677</td>
+<td class="instruction">DEFB 195,24,129,36,129,36,129,24,0,126,0,126,0,90,128,26</td>
+<td class="comment-1" rowspan="2"><img alt="trashman-down" src="../../images/udgs/trashman-down.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50693"></span>50693</td>
+<td class="instruction">DEFB 128,62,129,60,129,60,129,60,131,48,135,48,135,48,207,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50709"></span>50709</td>
+<td class="instruction">DEFB 255,0,255,0,255,0,231,0,195,24,129,36,129,36,129,24</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-down-stride" src="../../images/udgs/trashman-down-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50725"></span>50725</td>
+<td class="instruction">DEFB 0,126,0,126,0,90,1,88,1,124,129,60,129,60,129,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50741"></span>50741</td>
+<td class="instruction">DEFB 225,12,225,12,225,12,243,0,255,0,255,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50757"></span>50757</td>
+<td class="instruction">DEFB 195,24,129,60,129,60,193,24,129,60,1,124,0,254,0,222</td>
+<td class="comment-1" rowspan="2"><img alt="trashman-left" src="../../images/udgs/trashman-left.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50773"></span>50773</td>
+<td class="instruction">DEFB 1,28,129,60,128,62,128,55,128,51,132,48,207,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50789"></span>50789</td>
+<td class="instruction">DEFB 252,1,248,3,248,3,252,1,252,1,252,1,252,1,248,3</td>
+<td class="comment-1" rowspan="4"><img alt="trashman-left-stride" src="../../images/udgs/trashman-left-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50805"></span>50805</td>
+<td class="instruction">DEFB 248,3,248,3,240,7,240,6,240,6,249,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50821"></span>50821</td>
+<td class="instruction">DEFB 63,128,31,192,31,192,63,128,31,192,15,224,7,240,7,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50837"></span>50837</td>
+<td class="instruction">DEFB 15,192,15,224,15,96,7,112,119,48,119,48,207,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50853"></span>50853</td>
+<td class="instruction">DEFB 195,24,129,60,129,60,129,24,0,126,0,126,0,90,1,88</td>
+<td class="comment-1" rowspan="2"><img alt="trashman-up" src="../../images/udgs/trashman-up.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50869"></span>50869</td>
+<td class="instruction">DEFB 1,124,129,60,129,60,129,60,193,12,225,12,225,12,243,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50885"></span>50885</td>
+<td class="instruction">DEFB 255,0,255,0,255,0,231,0,195,24,129,60,129,60,129,24</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-up-stride" src="../../images/udgs/trashman-up-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50901"></span>50901</td>
+<td class="instruction">DEFB 0,126,0,126,0,90,128,26,128,62,129,60,129,60,129,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50917"></span>50917</td>
+<td class="instruction">DEFB 135,48,135,48,135,48,207,0,255,0,255,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50933"></span>50933</td>
+<td class="instruction">DEFB 255,0,255,0,200,0,128,62,128,62,128,62,128,62,0,102</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-right-bin" src="../../images/udgs/trashman-right-bin.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50949"></span>50949</td>
+<td class="instruction">DEFB 0,90,1,124,1,124,1,92,1,124,128,62,128,63,128,59</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50965"></span>50965</td>
+<td class="instruction">DEFB 128,56,129,60,1,124,1,236,1,204,33,12,243,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50981"></span>50981</td>
+<td class="instruction">DEFB 255,0,255,0,252,0,248,3,248,3,248,3,248,3,240,6</td>
+<td class="comment-1" rowspan="6"><img alt="trashman-right-bin-stride" src="../../images/udgs/trashman-right-bin-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50997"></span>50997</td>
+<td class="instruction">DEFB 240,5,240,7,240,7,240,5,240,7,248,3,248,3,248,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51013"></span>51013</td>
+<td class="instruction">DEFB 248,3,240,7,240,6,224,14,225,12,225,12,243,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51029"></span>51029</td>
+<td class="instruction">DEFB 255,0,255,0,31,0,15,224,15,224,15,224,15,224,15,96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51045"></span>51045</td>
+<td class="instruction">DEFB 15,160,31,192,31,192,63,128,63,128,63,128,63,128,31,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51061"></span>51061</td>
+<td class="instruction">DEFB 31,192,31,192,15,224,15,96,15,96,159,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51077"></span>51077</td>
+<td class="instruction">DEFB 255,0,255,0,255,0,15,0,7,240,7,240,7,240,1,240</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-up-bin" src="../../images/udgs/trashman-up-bin.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51093"></span>51093</td>
+<td class="instruction">DEFB 0,118,0,175,0,175,0,78,0,126,0,126,128,26,192,26</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51109"></span>51109</td>
+<td class="instruction">DEFB 128,62,129,60,129,60,129,60,19,48,23,48,23,48,207,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51125"></span>51125</td>
+<td class="instruction">DEFB 7,240,7,240,7,240,1,240,0,118,0,175,0,175,0,78</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-up-bin-stride" src="../../images/udgs/trashman-up-bin-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51141"></span>51141</td>
+<td class="instruction">DEFB 0,126,0,126,0,26,192,26,129,60,129,60,129,60,129,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51157"></span>51157</td>
+<td class="instruction">DEFB 193,12,225,12,225,12,243,0,255,0,255,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51173"></span>51173</td>
+<td class="instruction">DEFB 255,0,255,0,225,0,192,30,192,30,192,30,192,28,192,26</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-left-bin" src="../../images/udgs/trashman-left-bin.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51189"></span>51189</td>
+<td class="instruction">DEFB 192,26,128,58,128,38,128,58,128,30,1,124,1,252,1,220</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51205"></span>51205</td>
+<td class="instruction">DEFB 1,28,129,60,128,62,128,55,128,51,132,48,207,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51221"></span>51221</td>
+<td class="instruction">DEFB 255,0,255,0,254,0,252,1,252,1,252,1,252,1,252,1</td>
+<td class="comment-1" rowspan="6"><img alt="trashman-left-bin-stride" src="../../images/udgs/trashman-left-bin-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51237"></span>51237</td>
+<td class="instruction">DEFB 252,1,248,3,248,2,252,1,252,1,252,1,252,1,248,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51253"></span>51253</td>
+<td class="instruction">DEFB 248,3,248,3,240,7,240,6,240,6,249,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51269"></span>51269</td>
+<td class="instruction">DEFB 255,0,255,0,31,0,15,224,15,224,15,224,15,192,15,160</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51285"></span>51285</td>
+<td class="instruction">DEFB 15,160,15,160,15,96,15,160,15,224,31,192,31,192,31,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51301"></span>51301</td>
+<td class="instruction">DEFB 31,192,15,224,15,96,7,112,135,48,135,48,207,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51317"></span>51317</td>
+<td class="instruction">DEFB 255,0,255,0,255,0,240,0,224,15,224,15,224,15,128,15</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-down-bin" src="../../images/udgs/trashman-down-bin.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51333"></span>51333</td>
+<td class="instruction">DEFB 0,110,0,149,0,149,0,114,0,126,0,126,1,88,3,88</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51349"></span>51349</td>
+<td class="instruction">DEFB 1,124,129,60,129,60,129,60,193,12,225,12,225,12,243,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51365"></span>51365</td>
+<td class="instruction">DEFB 224,15,224,15,224,15,128,15,0,110,0,149,0,149,0,114</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-down-bin-stride" src="../../images/udgs/trashman-down-bin-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51381"></span>51381</td>
+<td class="instruction">DEFB 0,126,0,126,0,88,3,88,129,60,129,60,129,60,129,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51397"></span>51397</td>
+<td class="instruction">DEFB 131,48,135,48,135,48,207,0,255,0,255,0,255,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51413"></span>51413</td>
+<td class="instruction">DEFB 255,0,255,0,255,0,255,0,231,0,195,24,129,60,0,122</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-tipping" src="../../images/udgs/trashman-tipping.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51429"></span>51429</td>
+<td class="instruction">DEFB 0,86,0,111,128,47,128,46,128,62,128,62,193,24,193,24</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51445"></span>51445</td>
+<td class="instruction">DEFB 129,60,129,60,129,60,129,60,131,48,135,48,135,48,207,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51461"></span>51461</td>
+<td class="instruction">DEFB 231,0,195,24,24,60,0,122,0,86,0,111,128,47,128,46</td>
+<td class="comment-1" rowspan="3"><img alt="trashman-tipping-stride" src="../../images/udgs/trashman-tipping-stride.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51477"></span>51477</td>
+<td class="instruction">DEFB 128,62,128,62,193,24,193,24,129,60,129,60,129,60,129,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51493"></span>51493</td>
+<td class="instruction">DEFB 193,12,225,12,225,12,243,0,255,0,255,0,255,0,255,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50517.html">50517</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50581">Map</a></td>
+<td class="next">
+Next: <a href="51509.html">51509</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../../asm/C595.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

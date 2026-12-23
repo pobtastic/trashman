@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,45 +94,44 @@ Next: <a href="B6BF.html">B6BF</a>
 </td>
 </tr>
 </table>
-<div class="description">B6BB: Handler: Controls</div>
+<div class="description">B6BB: Read Controls</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A78C.html">Controller_NameSelect</a>, <a href="A7E1.html">Handler_Press_Fire</a>, <a href="A7EB.html">Handler_Debounce_Controls</a>, <a href="A859.html">Controller_Yes_No</a> and <a href="B724.html">B724</a>.
-</div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="b6bb"></span>
-<div class="comments">
-<div class="paragraph">
-Self-modifying code, the target address here is updated from <a href="A675.html#a6c0">GameMenu_WriteControl</a> to set the selected controller routine.
+Used by the routines at <a href="A78C.html">Controller_NameSelect</a>, <a href="A7E1.html">Handler_Press_Fire</a>, <a href="A7EB.html">Handler_Debounce_Controls</a>, <a href="A859.html">Controller_Yes_No</a> and <a href="B724.html">Handler_TrashmanMovement</a>.
 </div>
 <div class="paragraph">
-This will be one of the following: <table class="default">
+Reads whichever controls were picked from the menu. <a href="A675.html#a6c0">GameMenu_WriteControl</a> changes the address which is called here to one of: <table class="default">
 <tr>
-<td class="" colspan="1" rowspan="1"><a href="B6BF.html">Handler_Controls_Keyboard</a></td>
+<td class="" colspan="1" rowspan="1"><a href="B6BF.html">Read_Keyboard</a></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1"><a href="B6E5.html">Handler_Controls_Kempston</a></td>
+<td class="" colspan="1" rowspan="1"><a href="B6E5.html">Read_KempstonJoystick</a></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1"><a href="B703.html">Handler_Controls_Interface2</a></td>
+<td class="" colspan="1" rowspan="1"><a href="B703.html">Read_InterfaceTwoJoystick</a></td>
 </tr>
 </table>
 </div>
 </div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Control response</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Controls</td>
+<td class="asm-label">Read_Controls</td>
 <td class="address-2"><span id="b6bb"></span>B6BB</td>
-<td class="instruction">CALL <a href="B6BF.html">Handler_Controls_Keyboard</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B6BF.html">Handler_Controls_Keyboard</a>.</td>
+<td class="instruction">CALL <a href="B6BF.html">Read_Keyboard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B6BF.html">Read_Keyboard</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -153,7 +152,7 @@ Next: <a href="B6BF.html">B6BF</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

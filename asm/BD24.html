@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,106 +94,158 @@ Next: <a href="BD48.html">BD48</a>
 </td>
 </tr>
 </table>
-<div class="description">BD24: Routine at BD24</div>
+<div class="description">BD24: Update Bike</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="BD0D.html">BD0D</a>.
+Used by the routine at <a href="BD0D.html">Update_Bikes</a>.
+</div>
+<div class="paragraph">
+Moves one of the pavement bikes, and picks its animation frame.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the bike's data</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Update_Bike</td>
 <td class="address-2"><span id="bd24"></span>BD24</td>
-<td class="instruction">CALL <a href="C023.html">$C023</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C023.html">C023</a>.</td>
+<td class="instruction">CALL <a href="C023.html">Move_StreetObject</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C023.html">Move_StreetObject</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="bd27"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="B591.html">B591</a>.
+This entry point is used by the routine at <a href="B591.html">Scroll_StreetForward</a>.
+</div>
+<div class="paragraph">
+The street scrolling code calls this directly, to pick the frame without moving the bike.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Animate_Bike</td>
 <td class="address-2"><span id="bd27"></span>BD27</td>
 <td class="instruction">LD A,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Fetch the bike's position on the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd2a"></span>BD2A</td>
 <td class="instruction">CP $17</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is higher than 17.</td>
+<td class="comment-1" rowspan="2">Return if this is 17 or higher, as it's off the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd2c"></span>BD2C</td>
 <td class="instruction">RET NC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd2d"></span>BD2D</td>
-<td class="instruction">CALL <a href="C13E.html">$C13E</a></td>
-<td class="comment-1" rowspan="1">Call <a href="C13E.html">C13E</a>.</td>
+<td class="instruction">CALL <a href="C13E.html">Find_ObjectTileAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C13E.html">Find_ObjectTileAddress</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd30"></span>BD30</td>
 <td class="instruction">LD DE,$0040</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0040.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=0040 (one row of tile addresses).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd33"></span>BD33</td>
 <td class="instruction">LD B,(IX+$03)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+03.</td>
+<td class="comment-1" rowspan="1">Fetch the height of the bike.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bd36"></span>
+<div class="comments">
+<div class="paragraph">
+There are two animation frames, which are 40 bytes apart. The bike swaps between them on every pixel that it moves.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd36"></span>BD36</td>
 <td class="instruction">BIT 0,(IX+$07)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BD24.html#bd42">BD42</a> if bit 0 of *<span class="register">IX</span>+07 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BD24.html#bd42">Animate_Bike_SecondFrame_Loop</a> if the bike is on an odd pixel.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd3a"></span>BD3A</td>
-<td class="instruction">JR NZ,<a href="BD24.html#bd42">$BD42</a></td>
+<td class="instruction">JR NZ,<a href="BD24.html#bd42">Animate_Bike_SecondFrame_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label">Animate_Bike_FirstFrame_Loop</td>
 <td class="address-2"><span id="bd3c"></span>BD3C</td>
 <td class="instruction">RES 6,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 6 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset bit 6 of the tile address to use the first frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd3e"></span>BD3E</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd3f"></span>BD3F</td>
-<td class="instruction">DJNZ <a href="BD24.html#bd3c">$BD3C</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BD24.html#bd3c">BD3C</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BD24.html#bd3c">Animate_Bike_FirstFrame_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="BD24.html#bd3c">Animate_Bike_FirstFrame_Loop</a> until the whole bike is done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd41"></span>BD41</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bd42"></span>
+<div class="comments">
+<div class="paragraph">
+The bike is on an odd pixel, so use the second frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Bike_SecondFrame_Loop</td>
 <td class="address-2"><span id="bd42"></span>BD42</td>
 <td class="instruction">SET 6,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 6 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set bit 6 of the tile address to use the second frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd44"></span>BD44</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd45"></span>BD45</td>
-<td class="instruction">DJNZ <a href="BD24.html#bd42">$BD42</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BD24.html#bd42">BD42</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BD24.html#bd42">Animate_Bike_SecondFrame_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="BD24.html#bd42">Animate_Bike_SecondFrame_Loop</a> until the whole bike is done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd47"></span>BD47</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -211,7 +263,7 @@ Next: <a href="BD48.html">BD48</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

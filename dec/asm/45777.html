@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,13 +94,16 @@ Next: <a href="45806.html">45806</a>
 </td>
 </tr>
 </table>
-<div class="description">45777: Attributes Copier</div>
+<div class="description">45777: Copy Attributes To Screen</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="46481.html">46481</a>.
+Used by the routine at <a href="46481.html">Scroll_StreetForward</a>.
+</div>
+<div class="paragraph">
+Copies a block of attributes from the shadow buffer to the screen, one column at a time.
 </div>
 </div>
 <table class="input">
@@ -108,31 +111,35 @@ Used by the routine at <a href="46481.html">46481</a>.
 <th colspan="2">Input</th>
 </tr>
 <tr>
+<td class="register">B</td>
+<td class="register-desc">Height</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Width</td>
+</tr>
+<tr>
 <td class="register">HL</td>
-<td class="register-desc">Source pointer</td>
+<td class="register-desc">Source in the shadow buffer</td>
 </tr>
 <tr>
 <td class="register">IX</td>
-<td class="register-desc">Destination pointer</td>
-</tr>
-<tr>
-<td class="register">BC</td>
-<td class="register-desc">Width and height</td>
+<td class="register-desc">Destination in the attribute buffer</td>
 </tr>
 </table>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Attributes_Copier</td>
+<td class="asm-label">Copy_AttributesToScreen</td>
 <td class="address-2"><span id="45777"></span>45777</td>
 <td class="instruction">LD DE,32</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0032.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=0032 (one row of attributes).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45780"></span>45780</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">HL</span>, <span class="register">IX</span> and <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Stash the source, the destination and the size on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -145,46 +152,43 @@ Used by the routine at <a href="46481.html">46481</a>.
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
-<td class="asm-label">Attributes_Copier_0</td>
+<td class="asm-label">Copy_AttributesToScreen_Loop</td>
 <td class="address-2"><span id="45784"></span>45784</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Copy this attribute without bit 7, which marks an obstacle.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45785"></span>45785</td>
 <td class="instruction">AND %01111111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45787"></span>45787</td>
 <td class="instruction">LD (IX+0),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45790"></span>45790</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Move both of the pointers down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45791"></span>45791</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45793"></span>45793</td>
-<td class="instruction">DJNZ <a href="45777.html#45784">Attributes_Copier_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="45777.html#45784">Attributes_Copier_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="45777.html#45784">Copy_AttributesToScreen_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="45777.html#45784">Copy_AttributesToScreen_Loop</a> until the column is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45795"></span>45795</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="3">Restore <span class="register">BC</span>, <span class="register">IX</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="3">Restore the size, the destination and the source from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,25 +204,23 @@ Used by the routine at <a href="46481.html">46481</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="45799"></span>45799</td>
 <td class="instruction">INC IX</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">IX</span> by one.</td>
+<td class="comment-1" rowspan="2">Move both of the pointers right one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45801"></span>45801</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45802"></span>45802</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the column counter by one and jump back to <a href="45777.html">Copy_AttributesToScreen</a> until every column is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45803"></span>45803</td>
-<td class="instruction">JR NZ,<a href="45777.html#45777">Attributes_Copier</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="45777.html">Attributes_Copier</a>.</td>
+<td class="instruction">JR NZ,<a href="45777.html#45777">Copy_AttributesToScreen</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -239,7 +241,7 @@ Next: <a href="45806.html">45806</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

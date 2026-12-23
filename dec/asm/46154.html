@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,7 +94,7 @@ Next: <a href="46185.html">46185</a>
 </td>
 </tr>
 </table>
-<div class="description">46154: Routine at B44A</div>
+<div class="description">46154: Draw Dog</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,58 +102,72 @@ Next: <a href="46185.html">46185</a>
 <div class="paragraph">
 Used by the routine at <a href="45217.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Erases the dog from where it was, then draws it in its new position.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Draw_Dog</td>
 <td class="address-2"><span id="46154"></span>46154</td>
 <td class="instruction">LD IX,50006</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="50006.html">50006</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="50006.html">Dog_PreviousDrawingData</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46158"></span>46158</td>
 <td class="instruction">BIT 3,(IX+23)</td>
-<td class="comment-1" rowspan="2">Return if bit 3 of *<span class="register">IX</span>+23 is not set.</td>
+<td class="comment-1" rowspan="2">Return if the dog isn't awake.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46162"></span>46162</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46163"></span>46163</td>
-<td class="instruction">CALL <a href="45760.html">TrashmanAttributes_Copier</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45760.html">TrashmanAttributes_Copier</a>.</td>
+<td class="instruction">CALL <a href="45760.html">Restore_BackgroundAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45760.html">Restore_BackgroundAttributes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46166"></span>46166</td>
 <td class="instruction">LD IX,50006</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="50006.html">50006</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> back at <a href="50006.html">Dog_PreviousDrawingData</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46170"></span>46170</td>
-<td class="instruction">CALL <a href="45940.html">DrawTrashmanSprite</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45940.html">DrawTrashmanSprite</a>.</td>
+<td class="instruction">CALL <a href="45940.html">Restore_BackgroundTiles</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45940.html">Restore_BackgroundTiles</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46173"></span>46173</td>
 <td class="instruction">BIT 1,(IX+23)</td>
-<td class="comment-1" rowspan="2">Return if bit 1 of *<span class="register">IX</span>+23 is set.</td>
+<td class="comment-1" rowspan="2">Return if the dog is hidden.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46177"></span>46177</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46178"></span>46178</td>
-<td class="instruction">CALL <a href="46264.html">46264</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46264.html">46264</a>.</td>
+<td class="instruction">CALL <a href="46264.html">Colour_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46264.html">Colour_Character</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46181"></span>46181</td>
-<td class="instruction">CALL <a href="46185.html">46185</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46185.html">46185</a>.</td>
+<td class="instruction">CALL <a href="46185.html">Draw_CharacterSprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46185.html">Draw_CharacterSprite</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46184"></span>46184</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -171,7 +185,7 @@ Next: <a href="46185.html">46185</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

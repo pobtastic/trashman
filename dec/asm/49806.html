@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -94,17 +94,27 @@ Next: <a href="49808.html">49808</a>
 </td>
 </tr>
 </table>
-<div class="description">49806: Game status buffer entry at C28E</div>
+<div class="description">49806: Trashman Movement Delay</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Trashman can only move when both of these counters reach zero. The first is made longer while he's slowed down by <a href="49808.html">Injury_SlowdownCounter</a> or <a href="49809.html">Food_SlowdownCounter</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Trashman_MovementDelay</td>
 <td class="address-1"><span id="49806"></span>49806</td>
-<td class="instruction">DEFB 6,1</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49807"></span>49807</td>
+<td class="instruction">DEFB 1</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -120,7 +130,7 @@ Next: <a href="49808.html">49808</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

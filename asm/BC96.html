@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,13 +94,16 @@ Next: <a href="BCB7.html">BCB7</a>
 </td>
 </tr>
 </table>
-<div class="description">BC96: Handler: Bonus Messaging</div>
+<div class="description">BC96: Print Bonus Message</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="BB73.html">BB73</a>.
+Used by the routine at <a href="BB73.html">Handler_FrontDoors</a>.
+</div>
+<div class="paragraph">
+Prints what the householder has to say on the bottom two lines of the screen, and starts the message timer.
 </div>
 </div>
 <table class="input">
@@ -109,7 +112,7 @@ Used by the routine at <a href="BB73.html">BB73</a>.
 </tr>
 <tr>
 <td class="register">HL</td>
-<td class="register-desc">Pointer to bonus messaging</td>
+<td class="register-desc">Pointer to the address of the message</td>
 </tr>
 </table>
 </td>
@@ -119,68 +122,68 @@ Used by the routine at <a href="BB73.html">BB73</a>.
 <span id="bc96"></span>
 <div class="comments">
 <div class="paragraph">
-Fetch the message string from *<span class="register">HL</span>.
+Offers and replies both start with the address of their message.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_BonusMessaging</td>
+<td class="asm-label">Print_BonusMessage</td>
 <td class="address-2"><span id="bc96"></span>BC96</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Fetch the address of the message.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bc97"></span>BC97</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bc98"></span>BC98</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bc99"></span>BC99</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bc9a"></span>BC9A</td>
 <td class="instruction">LD ($C38A),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="C38A.html">BonusMessaging</a>.</td>
+<td class="comment-1" rowspan="1">Keep a pointer to whatever follows it in *<a href="C38A.html">Offer_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bc9d"></span>BC9D</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> register with the shadow <span class="register">HL</span> register.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="bc9e"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="B4B8.html">B4B8</a>, <a href="BB73.html">BB73</a>, <a href="BE59.html">Handler_BittenByDog</a> and <a href="BF8E.html">Handler_HitByBike</a>.
+This entry point is used by the routines at <a href="B56F.html">Check_StreetFinished</a>, <a href="BB73.html">Handler_FrontDoors</a>, <a href="BE59.html">Handler_BittenByDog</a> and <a href="BF8E.html">Handler_HitByBike</a>.
+</div>
+<div class="paragraph">
+Other messages are printed by starting here, with <span class="register">HL</span> already pointing at the text.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Print_BonusMessaging</td>
+<td class="asm-label">Print_BonusMessage_Text</td>
 <td class="address-2"><span id="bc9e"></span>BC9E</td>
 <td class="instruction">LD DE,$50C0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50C0 (screen buffer location).</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=50C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bca1"></span>BCA1</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="C388.html">C388</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="C388.html">Message_Timer</a> to restart the message timer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,63 +200,53 @@ This entry point is used by the routines at <a href="B4B8.html">B4B8</a>, <a hre
 <td class="asm-label"></td>
 <td class="address-1"><span id="bca9"></span>BCA9</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Switch the <span class="register">DE</span> and <span class="register">HL</span> registers back to normal.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the screen position after the message.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="bcaa"></span>
 <div class="comments">
 <div class="paragraph">
-The messaging appears right at the bottom of the screen. This code blanks out the rest of the two lines to overwrite any existing messaging.
+Blank out the rest of the two lines, to remove any previous message.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Print_BonusMessaging_Blank</td>
+<td class="asm-label">Print_BonusMessage_Blank_Loop</td>
 <td class="address-2"><span id="bcaa"></span>BCAA</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (eight lines in a character block).</td>
+<td class="comment-1" rowspan="1">Set a counter for the 08 pixel lines in a character block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bcac"></span>BCAC</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Remember where we are on the screen.</td>
+<td class="comment-1" rowspan="1">Stash the screen position on the stack.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="bcad"></span>
-<div class="comments">
-<div class="paragraph">
-Clearing the character block.
-</div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="asm-label">Print_BonusMessaging_Loop</td>
+<td class="asm-label">Print_BonusMessage_BlankBlock_Loop</td>
 <td class="address-2"><span id="bcad"></span>BCAD</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Blank out this pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bcaf"></span>BCAF</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Move down one line.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bcb0"></span>BCB0</td>
-<td class="instruction">DJNZ <a href="BC96.html#bcad">Print_BonusMessaging_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BC96.html#bcad">Print_BonusMessaging_Loop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BC96.html#bcad">Print_BonusMessage_BlankBlock_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="BC96.html#bcad">Print_BonusMessage_BlankBlock_Loop</a> until the character block is blank.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bcb2"></span>BCB2</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore the screen location where we started for this pass (the top of this character block).</td>
+<td class="comment-1" rowspan="1">Restore the screen position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -262,20 +255,10 @@ Clearing the character block.
 <td class="comment-1" rowspan="1">Move right one character block.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="bcb4"></span>
-<div class="comments">
-<div class="paragraph">
-Keep going until the end of the screen is reached.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bcb4"></span>BCB4</td>
-<td class="instruction">JR NZ,<a href="BC96.html#bcaa">Print_BonusMessaging_Blank</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BC96.html#bcaa">Print_BonusMessaging_Blank</a> if <span class="register">L</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="BC96.html#bcaa">Print_BonusMessage_Blank_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="BC96.html#bcaa">Print_BonusMessage_Blank_Loop</a> until the end of the screen is reached.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -296,7 +279,7 @@ Next: <a href="BCB7.html">BCB7</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

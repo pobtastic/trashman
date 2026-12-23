@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -99,6 +99,9 @@ Next: <a href="43914.html">43914</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Points at the lives for whichever player is active, either <a href="43902.html#43904">1UP_Lives</a> or <a href="43902.html#43909">2UP_Lives</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -106,43 +109,63 @@ Next: <a href="43914.html">43914</a>
 <td class="asm-label">ActivePlayer</td>
 <td class="address-1"><span id="43902"></span>43902</td>
 <td class="instruction">DEFW <a href="43902.html#43904">1UP_Lives</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43904"></span>
+<div class="comments">
+<div class="paragraph">
+Player one. The level goes up in twos, and the score is stored with the lowest digits first.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">1UP_Lives</td>
 <td class="address-1"><span id="43904"></span>43904</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Lives.</td>
 </tr>
 <tr>
 <td class="asm-label">1UP_Level</td>
 <td class="address-1"><span id="43905"></span>43905</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Level.</td>
 </tr>
 <tr>
 <td class="asm-label">1UP_Score</td>
 <td class="address-1"><span id="43906"></span>43906</td>
 <td class="instruction">DEFB 0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Score.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43909"></span>
+<div class="comments">
+<div class="paragraph">
+Player two.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">2UP_Lives</td>
 <td class="address-1"><span id="43909"></span>43909</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Lives.</td>
 </tr>
 <tr>
 <td class="asm-label">2UP_Level</td>
 <td class="address-1"><span id="43910"></span>43910</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Level.</td>
 </tr>
 <tr>
 <td class="asm-label">2UP_Score</td>
 <td class="address-1"><span id="43911"></span>43911</td>
 <td class="instruction">DEFB 0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Score.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -157,7 +180,7 @@ Next: <a href="43914.html">43914</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

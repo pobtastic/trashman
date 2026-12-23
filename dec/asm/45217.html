@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,6 +102,9 @@ Next: <a href="45290.html">45290</a>
 <div class="paragraph">
 Used by the routine at <a href="42384.html">GameEntryPoint</a>.
 </div>
+<div class="paragraph">
+Plays one street. This returns when it's been finished, when the time has run out, or when Trashman has been killed.
+</div>
 </div>
 </td>
 </tr>
@@ -110,7 +113,7 @@ Used by the routine at <a href="42384.html">GameEntryPoint</a>.
 <span id="45217"></span>
 <div class="comments">
 <div class="paragraph">
-Write <a href="50030.html#50037">50037</a> to *<a href="49783.html">49783</a>.
+The first thing to happen is scrolling forward to the first pair of houses, so start one section before <a href="50061.html">Street_Map</a>.
 </div>
 </div>
 </td>
@@ -119,25 +122,22 @@ Write <a href="50030.html#50037">50037</a> to *<a href="49783.html">49783</a>.
 <td class="asm-label">StartGame</td>
 <td class="address-2"><span id="45217"></span>45217</td>
 <td class="instruction">LD HL,50061</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="50061.html">50061</a>.</td>
+<td class="comment-1" rowspan="4">Write the address 24 bytes before <a href="50061.html">Street_Map</a> to *<a href="49783.html">Street_CurrentSection</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45220"></span>45220</td>
 <td class="instruction">LD DE,65512</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=65512.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45223"></span>45223</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45224"></span>45224</td>
 <td class="instruction">LD (49783),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="49783.html">49783</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,66 +148,69 @@ Write <a href="50030.html#50037">50037</a> to *<a href="49783.html">49783</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45230"></span>45230</td>
-<td class="instruction">CALL <a href="47926.html">47926</a></td>
-<td class="comment-1" rowspan="1">Call <a href="47926.html">47926</a>.</td>
+<td class="instruction">CALL <a href="47926.html">Find_TrafficColumns</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47926.html">Find_TrafficColumns</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45233"></span>45233</td>
 <td class="instruction">LD IX,50030</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="50030.html">Player_Data</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="50030.html">Player_Data</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45237"></span>45237</td>
 <td class="instruction">LD B,(IX+19)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+19.</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's direction and flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45240"></span>45240</td>
-<td class="instruction">CALL <a href="46481.html">46481</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46481.html">46481</a>.</td>
+<td class="instruction">CALL <a href="46481.html">Scroll_StreetForward</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46481.html">Scroll_StreetForward</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="45243"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="46481.html">46481</a>.
+This entry point is used by the routine at <a href="46481.html">Scroll_StreetForward</a>.
+</div>
+<div class="paragraph">
+This runs once for every frame, as <a href="52124.html">Play_SoundEffects</a> waits for the next one.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameLoop</td>
+<td class="asm-label">Street_Loop</td>
 <td class="address-2"><span id="45243"></span>45243</td>
-<td class="instruction">CALL <a href="52124.html">52124</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52124.html">52124</a>.</td>
+<td class="instruction">CALL <a href="52124.html">Play_SoundEffects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52124.html">Play_SoundEffects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45246"></span>45246</td>
-<td class="instruction">CALL <a href="46154.html">46154</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46154.html">46154</a>.</td>
+<td class="instruction">CALL <a href="46154.html">Draw_Dog</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46154.html">Draw_Dog</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45249"></span>45249</td>
-<td class="instruction">CALL <a href="48311.html">48311</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48311.html">48311</a>.</td>
+<td class="instruction">CALL <a href="48311.html">Draw_FrontDoors</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48311.html">Draw_FrontDoors</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45252"></span>45252</td>
-<td class="instruction">CALL <a href="46102.html">PlaceTrashman</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46102.html">PlaceTrashman</a>.</td>
+<td class="instruction">CALL <a href="46102.html">Draw_Trashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46102.html">Draw_Trashman</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45255"></span>45255</td>
-<td class="instruction">CALL <a href="46064.html">Handler_StreetObjects</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46064.html">Handler_StreetObjects</a>.</td>
+<td class="instruction">CALL <a href="46064.html">Draw_StreetObjects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46064.html">Draw_StreetObjects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,62 +221,62 @@ This entry point is used by the routine at <a href="46481.html">46481</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45261"></span>45261</td>
-<td class="instruction">CALL <a href="48976.html">48976</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48976.html">48976</a>.</td>
+<td class="instruction">CALL <a href="48976.html">Check_TrashmanHit</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48976.html">Check_TrashmanHit</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45264"></span>45264</td>
-<td class="instruction">CALL <a href="46884.html">46884</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46884.html">46884</a>.</td>
+<td class="instruction">CALL <a href="46884.html">Handler_TrashmanMovement</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46884.html">Handler_TrashmanMovement</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45267"></span>45267</td>
-<td class="instruction">CALL <a href="49132.html">49132</a></td>
-<td class="comment-1" rowspan="1">Call <a href="49132.html">49132</a>.</td>
+<td class="instruction">CALL <a href="49132.html">Update_StreetObjects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49132.html">Update_StreetObjects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45270"></span>45270</td>
-<td class="instruction">CALL <a href="48456.html">48456</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48456.html">48456</a>.</td>
+<td class="instruction">CALL <a href="48456.html">Update_Dustcart</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48456.html">Update_Dustcart</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45273"></span>45273</td>
-<td class="instruction">CALL <a href="48397.html">48397</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48397.html">48397</a>.</td>
+<td class="instruction">CALL <a href="48397.html">Update_Bikes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48397.html">Update_Bikes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45276"></span>45276</td>
-<td class="instruction">CALL <a href="47837.html">47837</a></td>
-<td class="comment-1" rowspan="1">Call <a href="47837.html">47837</a>.</td>
+<td class="instruction">CALL <a href="47837.html">Protect_Trashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47837.html">Protect_Trashman</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45279"></span>45279</td>
-<td class="instruction">CALL <a href="48521.html">48521</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48521.html">48521</a>.</td>
+<td class="instruction">CALL <a href="48521.html">Handler_DogMovement</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48521.html">Handler_DogMovement</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45282"></span>45282</td>
-<td class="instruction">CALL <a href="47987.html">47987</a></td>
-<td class="comment-1" rowspan="1">Call <a href="47987.html">47987</a>.</td>
+<td class="instruction">CALL <a href="47987.html">Handler_FrontDoors</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47987.html">Handler_FrontDoors</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45285"></span>45285</td>
-<td class="instruction">CALL <a href="45355.html">45355</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45355.html">45355</a>.</td>
+<td class="instruction">CALL <a href="45355.html">Update_Time</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45355.html">Update_Time</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45288"></span>45288</td>
-<td class="instruction">JR <a href="45217.html#45243">GameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="45217.html#45243">GameLoop</a>.</td>
+<td class="instruction">JR <a href="45217.html#45243">Street_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45217.html#45243">Street_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -288,7 +291,7 @@ Next: <a href="45290.html">45290</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

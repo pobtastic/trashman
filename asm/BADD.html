@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,7 +94,7 @@ Next: <a href="BB36.html">BB36</a>
 </td>
 </tr>
 </table>
-<div class="description">BADD: Routine at BADD</div>
+<div class="description">BADD: Protect Trashman From Traffic</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,246 +102,307 @@ Next: <a href="BB36.html">BB36</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Marks the character blocks which Trashman is standing in, so that the traffic isn't drawn over the top of him. Only the columns which the traffic can reach need this. <a href="BB36.html">Find_TrafficColumns</a> works out which those are for each street, and writes them into the four comparisons here.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Protect_Trashman</td>
 <td class="address-2"><span id="badd"></span>BADD</td>
 <td class="instruction">LD IX,$C36E</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C36E.html">Player_Data</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="C36E.html">Player_Data</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bae1"></span>BAE1</td>
 <td class="instruction">LD B,(IX+$0A)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+0A.</td>
+<td class="comment-1" rowspan="1">Fetch the height of Trashman's sprite.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bae4"></span>BAE4</td>
 <td class="instruction">LD C,(IX+$0B)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">IX</span>+0B.</td>
+<td class="comment-1" rowspan="1">Fetch the width of Trashman's sprite.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bae7"></span>BAE7</td>
 <td class="instruction">LD DE,$0020</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0020.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=0020 (one row of attributes).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="baea"></span>BAEA</td>
 <td class="instruction">LD L,(IX+$0C)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+0C.</td>
+<td class="comment-1" rowspan="2">Fetch Trashman's attribute buffer address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="baed"></span>BAED</td>
 <td class="instruction">LD H,(IX+$0D)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+0D.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="baf0"></span>BAF0</td>
 <td class="instruction">SET 5,H</td>
-<td class="comment-1" rowspan="1">Set bit 5 of <span class="register">H</span>.</td>
+<td class="comment-1" rowspan="1">Set bit 5 of <span class="register">H</span> to change this to a shadow buffer address.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="baf2"></span>
+<div class="comments">
+<div class="paragraph">
+Mark the attributes, one column at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Protect_Trashman_Attributes_Loop</td>
 <td class="address-2"><span id="baf2"></span>BAF2</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Copy the low byte of the address into <span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="baf3"></span>BAF3</td>
 <td class="instruction">AND %00011111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4 (the column).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="baf5"></span>BAF5</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 00.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BADD.html#bb06">Protect_Trashman_Attributes_Next</a> if this is to the left of the traffic.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="baf7"></span>BAF7</td>
-<td class="instruction">JR C,<a href="BADD.html#bb06">$BB06</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BADD.html#bb06">BB06</a> if {} is lower.</td>
+<td class="instruction">JR C,<a href="BADD.html#bb06">Protect_Trashman_Attributes_Next</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="baf9"></span>BAF9</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 00.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BADD.html#bb06">Protect_Trashman_Attributes_Next</a> if this is to the right of the traffic.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bafb"></span>BAFB</td>
-<td class="instruction">JR NC,<a href="BADD.html#bb06">$BB06</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BADD.html#bb06">BB06</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="BADD.html#bb06">Protect_Trashman_Attributes_Next</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bafd"></span>BAFD</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">HL</span> and <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the address and the sprite size on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bafe"></span>BAFE</td>
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
+<td class="asm-label">Protect_Trashman_AttributeRow_Loop</td>
 <td class="address-2"><span id="baff"></span>BAFF</td>
 <td class="instruction">SET 6,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 6 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set bit 6 to protect this block.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb01"></span>BB01</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb02"></span>BB02</td>
-<td class="instruction">DJNZ <a href="BADD.html#baff">$BAFF</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BADD.html#baff">BAFF</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BADD.html#baff">Protect_Trashman_AttributeRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="BADD.html#baff">Protect_Trashman_AttributeRow_Loop</a> until the whole column is marked.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb04"></span>BB04</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">BC</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the sprite size and the address from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb05"></span>BB05</td>
 <td class="instruction">POP HL</td>
 </tr>
 <tr>
+<td class="asm-label">Protect_Trashman_Attributes_Next</td>
 <td class="address-2"><span id="bb06"></span>BB06</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb07"></span>BB07</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the column counter by one and jump back to <a href="BADD.html#baf2">Protect_Trashman_Attributes_Loop</a> until all of the columns are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb08"></span>BB08</td>
-<td class="instruction">JR NZ,<a href="BADD.html#baf2">$BAF2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BADD.html#baf2">BAF2</a> if {} is not zero.</td>
+<td class="instruction">JR NZ,<a href="BADD.html#baf2">Protect_Trashman_Attributes_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb0a"></span>
+<div class="comments">
+<div class="paragraph">
+Now do the same for the tile addresses. There are two bytes for each tile, so the columns are doubled.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb0a"></span>BB0A</td>
 <td class="instruction">LD C,(IX+$0B)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">IX</span>+0B.</td>
+<td class="comment-1" rowspan="1">Fetch the width of Trashman's sprite.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb0d"></span>BB0D</td>
 <td class="instruction">LD L,(IX+$0C)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+0C.</td>
+<td class="comment-1" rowspan="2">Fetch Trashman's attribute buffer address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb10"></span>BB10</td>
 <td class="instruction">LD A,(IX+$0D)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+0D.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb13"></span>BB13</td>
 <td class="instruction">LD DE,$0040</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0040.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=0040 (one row of tile addresses).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb16"></span>BB16</td>
 <td class="instruction">AND %00000011</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the matching tile address in the shadow buffer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb18"></span>BB18</td>
 <td class="instruction">OR %00111000</td>
-<td class="comment-1" rowspan="1">Set bits 3-5.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb1a"></span>BB1A</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb1b"></span>BB1B</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label">Protect_Trashman_Tiles_Loop</td>
 <td class="address-2"><span id="bb1c"></span>BB1C</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the high byte of the tile address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb1d"></span>BB1D</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Copy the low byte of the pointer into <span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb1e"></span>BB1E</td>
 <td class="instruction">AND %00111111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5 (the column).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb20"></span>BB20</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 00.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BADD.html#bb31">Protect_Trashman_Tiles_Next</a> if this is to the left of the traffic.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb22"></span>BB22</td>
-<td class="instruction">JR C,<a href="BADD.html#bb31">$BB31</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BADD.html#bb31">BB31</a> if {} is lower.</td>
+<td class="instruction">JR C,<a href="BADD.html#bb31">Protect_Trashman_Tiles_Next</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb24"></span>BB24</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 00.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BADD.html#bb31">Protect_Trashman_Tiles_Next</a> if this is to the right of the traffic.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb26"></span>BB26</td>
-<td class="instruction">JR NC,<a href="BADD.html#bb31">$BB31</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BADD.html#bb31">BB31</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="BADD.html#bb31">Protect_Trashman_Tiles_Next</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb28"></span>BB28</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">HL</span> and <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the pointer and the sprite size on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb29"></span>BB29</td>
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
+<td class="asm-label">Protect_Trashman_TileRow_Loop</td>
 <td class="address-2"><span id="bb2a"></span>BB2A</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset bit 7 to protect this block.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb2c"></span>BB2C</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb2d"></span>BB2D</td>
-<td class="instruction">DJNZ <a href="BADD.html#bb2a">$BB2A</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BADD.html#bb2a">BB2A</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BADD.html#bb2a">Protect_Trashman_TileRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="BADD.html#bb2a">Protect_Trashman_TileRow_Loop</a> until the whole column is marked.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb2f"></span>BB2F</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">BC</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the sprite size and the pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb30"></span>BB30</td>
 <td class="instruction">POP HL</td>
 </tr>
 <tr>
+<td class="asm-label">Protect_Trashman_Tiles_Next</td>
 <td class="address-2"><span id="bb31"></span>BB31</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next tile address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb32"></span>BB32</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the column counter by one and jump back to <a href="BADD.html#bb1c">Protect_Trashman_Tiles_Loop</a> until all of the columns are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb33"></span>BB33</td>
-<td class="instruction">JR NZ,<a href="BADD.html#bb1c">$BB1C</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BADD.html#bb1c">BB1C</a> if {} is not zero.</td>
+<td class="instruction">JR NZ,<a href="BADD.html#bb1c">Protect_Trashman_Tiles_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb35"></span>BB35</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -359,7 +420,7 @@ Next: <a href="BB36.html">BB36</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

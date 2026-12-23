@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -100,7 +100,10 @@ Next: <a href="49055.html">49055</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="48976.html">48976</a>.
+Used by the routine at <a href="48976.html">Check_TrashmanHit</a>.
+</div>
+<div class="paragraph">
+Trigger the sound effect and display the message when Trashman is hit by a bike.
 </div>
 </div>
 </td>
@@ -109,7 +112,7 @@ Used by the routine at <a href="48976.html">48976</a>.
 <td class="asm-label">Handler_HitByBike</td>
 <td class="address-2"><span id="49038"></span>49038</td>
 <td class="instruction">LD HL,49808</td>
-<td class="comment-1" rowspan="2">Write 80 to *<a href="49808.html">49808</a>.</td>
+<td class="comment-1" rowspan="2">Write 80 to *<a href="49808.html">Injury_SlowdownCounter</a> to slow Trashman down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -120,25 +123,30 @@ Used by the routine at <a href="48976.html">48976</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="49043"></span>49043</td>
 <td class="instruction">LD HL,52285</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="52124.html#52285">52285</a>.</td>
+<td class="comment-1" rowspan="2">Update <a href="52285.html">SoundEffect</a> to enable the "hit by bike" sound effect.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49046"></span>49046</td>
 <td class="instruction">SET 5,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 5 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49048"></span>49048</td>
 <td class="instruction">LD HL,49738</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49738.html">Messaging_Brat</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print: <table class="default">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="brat-1" src="../../images/font/brat-1.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="brat-2" src="../../images/font/brat-2.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49051"></span>49051</td>
-<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessaging</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48278.html#48286">Print_BonusMessaging</a>.</td>
+<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessage_Text</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,7 +167,7 @@ Next: <a href="49055.html">49055</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,6 +102,9 @@ Next: <a href="42542.html">42542</a>
 <div class="paragraph">
 Used by the routine at <a href="42384.html">GameEntryPoint</a>.
 </div>
+<div class="paragraph">
+Running out of time is the only way to lose a life. The player is fired once they've lost all of them.
+</div>
 </div>
 </td>
 </tr>
@@ -110,7 +113,7 @@ Used by the routine at <a href="42384.html">GameEntryPoint</a>.
 <span id="42525"></span>
 <div class="comments">
 <div class="paragraph">
-Fetch the active player.
+See <a href="../reference/pokes.html#infinite_lives">Infinite Lives</a>.
 </div>
 </div>
 </td>
@@ -119,49 +122,25 @@ Fetch the active player.
 <td class="asm-label">Handler_TimeOut</td>
 <td class="address-2"><span id="42525"></span>42525</td>
 <td class="instruction">LD HL,(43902)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="43902.html">ActivePlayer</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="42528"></span>
-<div class="comments">
-<div class="paragraph">
-Action, decrease the active players lives by one.
-</div>
-<div class="paragraph">
-See <a href="../reference/pokes.html#infinite_lives">Infinite Lives</a>.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="2">Decrease the active player's lives by one, using *<a href="43902.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42528"></span>42528</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="42529"></span>
-<div class="comments">
-<div class="paragraph">
-Is the player out of lives?
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42529"></span>42529</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the number of lives left.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="42530"></span>
 <div class="comments">
 <div class="paragraph">
-This is why <a href="43386.html#43389">43389</a> can't be altered on its own to set higher staring lives.
+This is why <a href="43386.html#43389">43389</a> can't be altered on its own to set higher starting lives.
 </div>
 </div>
 </td>
@@ -176,19 +155,19 @@ This is why <a href="43386.html#43389">43389</a> can't be altered on its own to 
 <td class="asm-label"></td>
 <td class="address-1"><span id="42532"></span>42532</td>
 <td class="instruction">JR Z,<a href="42542.html">Handler_Fired</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="42542.html">Handler_Fired</a> if is zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42542.html">Handler_Fired</a> if there are no lives left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42534"></span>42534</td>
-<td class="instruction">CALL <a href="43503.html">Print_YoureFired</a></td>
-<td class="comment-1" rowspan="1">Call <a href="43503.html">Print_YoureFired</a>.</td>
+<td class="instruction">CALL <a href="43503.html">Print_SlowWarning</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43503.html">Print_SlowWarning</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42537"></span>42537</td>
-<td class="instruction">CALL <a href="42997.html">PressAnyKey</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42997.html">PressAnyKey</a>.</td>
+<td class="instruction">CALL <a href="42997.html">Press_Fire</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42997.html">Press_Fire</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,7 +188,7 @@ Next: <a href="42542.html">42542</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

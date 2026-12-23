@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -100,26 +100,7 @@ Next: <a href="C274.html">C274</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Time Remaining equates to how much bonus the player receives when the level is completed. Stored as e.g.
-</div>
-<div class="paragraph">
-<table class="default">
-<tr>
-<th colspan="1" rowspan="1">Location</th>
-<th colspan="1" rowspan="1">Value</th>
-</tr>
-<tr>
-<td class="centre" colspan="1" rowspan="1"><a href="C272.html">C272</a></td>
-<td class="centre" colspan="1" rowspan="1">50</td>
-</tr>
-<tr>
-<td class="centre" colspan="1" rowspan="1"><a href="C272.html#c273">C273</a></td>
-<td class="centre" colspan="1" rowspan="1">02</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-For "250" seconds/ bonus points remaining.
+The time left, which is also the bonus for finishing the street. This is stored in BCD with the lowest digits first, so for "250" the first byte is 50 and the second is 02.
 </div>
 </div>
 </td>
@@ -129,7 +110,7 @@ For "250" seconds/ bonus points remaining.
 <span id="c272"></span>
 <div class="comments">
 <div class="paragraph">
-See <a href="../reference/pokes.html#timeLeft">Time left for current level (00-99)</a>.
+See <a href="../reference/pokes.html#timeLeft">Time Left</a>.
 </div>
 </div>
 </td>
@@ -159,7 +140,7 @@ Next: <a href="C274.html">C274</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

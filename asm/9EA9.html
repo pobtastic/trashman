@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Unused RAM at 9EA9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Unused RAM at 9EA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Unused RAM at 9EA9" />
+<meta property="og:description" content="Trashman: Unused RAM at 9EA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/9EA9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/9EA9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Unused RAM at 9EA9",
+"name": "Trashman: Unused RAM at 9EA9",
+"description": "Trashman: Unused RAM at 9EA9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/9EA9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Unused RAM at 9EA9"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/9EA9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-u">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Unused</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9E9E.html">9E9E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9ea9">Map</a></td>
+<td class="next">
+Next: <a href="9F00.html">9F00</a>
+</td>
+</tr>
+</table>
+<div class="description">9EA9: Leftover Source Code</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+More of the same as <a href="9E76.html">9E76</a>. The interrupt routine was placed over the middle of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ea9"></span>9EA9</td>
+<td class="instruction">DEFM "R NZ,BEH3",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9eb3"></span>9EB3</td>
+<td class="instruction">DEFM "POP IX",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9eba"></span>9EBA</td>
+<td class="instruction">DEFM "BIT 1,(IX+23)",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ec8"></span>9EC8</td>
+<td class="instruction">DEFM "RET NZ",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ecf"></span>9ECF</td>
+<td class="instruction">DEFM "LD A,C",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ed6"></span>9ED6</td>
+<td class="instruction">DEFM "CP 5",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9edb"></span>9EDB</td>
+<td class="instruction">DEFM "JR NC,BEH4",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ee6"></span>9EE6</td>
+<td class="instruction">DEFM "SET 0,(IX+23)",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ef4"></span>9EF4</td>
+<td class="instruction">DEFM "RET",$0D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ef8"></span>9EF8</td>
+<td class="instruction">DEFM "BEH4:SET"</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9E9E.html">9E9E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9ea9">Map</a></td>
+<td class="next">
+Next: <a href="9F00.html">9F00</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../dec/asm/40617.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

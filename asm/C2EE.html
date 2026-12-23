@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -94,11 +94,14 @@ Next: <a href="C356.html">C356</a>
 </td>
 </tr>
 </table>
-<div class="description">C2EE: Table:</div>
+<div class="description">C2EE: Table: Parked Cars</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The cars which are parked along the street. These have the same layout as the objects in <a href="C293.html">Table_StreetObjects</a>, but they never move.
+</div>
 </div>
 </td>
 </tr>
@@ -113,7 +116,7 @@ Object 01.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Table_</td>
+<td class="asm-label">Table_ParkedCars</td>
 <td class="address-1"><span id="c2ee"></span>C2EE</td>
 <td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
 <td class="comment-0" rowspan="1"></td>
@@ -291,7 +294,7 @@ Next: <a href="C356.html">C356</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

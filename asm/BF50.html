@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,7 +94,7 @@ Next: <a href="BF8E.html">BF8E</a>
 </td>
 </tr>
 </table>
-<div class="description">BF50: Routine at BF50</div>
+<div class="description">BF50: Check Trashman Hit</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,162 +102,214 @@ Next: <a href="BF8E.html">BF8E</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Checks whether any traffic has run into Trashman. Being hit on the road ends the game for the active player, but the bikes on the pavement only injure him.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Check_TrashmanHit</td>
 <td class="address-2"><span id="bf50"></span>BF50</td>
 <td class="instruction">LD IX,$C36E</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C36E.html">Player_Data</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="C36E.html">Player_Data</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="bf54"></span>
 <div class="comments">
 <div class="paragraph">
-Check for Game Over "reasons" (see <a href="../reference/pokes.html#immunity">Immunity</a>).
+Trashman can't be hit while any of him is out of sight (see <a href="../reference/pokes.html#immunity">Immunity</a>).
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf54"></span>BF54</td>
 <td class="instruction">LD A,(IX+$17)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+17.</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf57"></span>BF57</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 (the visibility flags).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf59"></span>BF59</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if <span class="register">A</span> is not zero.</td>
+<td class="comment-1" rowspan="1">Return if any of these are set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf5a"></span>BF5A</td>
 <td class="instruction">LD L,(IX+$10)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+10.</td>
+<td class="comment-1" rowspan="2">Fetch Trashman's position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf5d"></span>BF5D</td>
 <td class="instruction">LD H,(IX+$11)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+11.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bf60"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman can't walk into an obstacle, so if there's one where he already is then it must have run into him. When he's mid-stride to the left or right, he's also partly over the column which he's coming from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf60"></span>BF60</td>
 <td class="instruction">LD A,(IX+$13)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+13.</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's direction and flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf63"></span>BF63</td>
 <td class="instruction">BIT 5,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf76">BF76</a> if bit 5 of <span class="register">A</span> is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf76">Check_TrashmanHit_TestObstacle</a> if he isn't mid-stride.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf65"></span>BF65</td>
-<td class="instruction">JR Z,<a href="BF50.html#bf76">$BF76</a></td>
+<td class="instruction">JR Z,<a href="BF50.html#bf76">Check_TrashmanHit_TestObstacle</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf67"></span>BF67</td>
 <td class="instruction">BIT 3,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf76">BF76</a> if bit 3 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf76">Check_TrashmanHit_TestObstacle</a> if he's facing up or down.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf69"></span>BF69</td>
-<td class="instruction">JR NZ,<a href="BF50.html#bf76">$BF76</a></td>
+<td class="instruction">JR NZ,<a href="BF50.html#bf76">Check_TrashmanHit_TestObstacle</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf6b"></span>BF6B</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf79">BF79</a> if bit 7 of *<span class="register">HL</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf79">Check_TrashmanHit_TestRoad</a> if there's an obstacle at his position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf6d"></span>BF6D</td>
-<td class="instruction">JR NZ,<a href="BF50.html#bf79">$BF79</a></td>
+<td class="instruction">JR NZ,<a href="BF50.html#bf79">Check_TrashmanHit_TestRoad</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf6f"></span>BF6F</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move left one column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf70"></span>BF70</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf76">BF76</a> if bit 4 of <span class="register">A</span> is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BF50.html#bf76">Check_TrashmanHit_TestObstacle</a> if he's facing right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf72"></span>BF72</td>
-<td class="instruction">JR Z,<a href="BF50.html#bf76">$BF76</a></td>
+<td class="instruction">JR Z,<a href="BF50.html#bf76">Check_TrashmanHit_TestObstacle</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf74"></span>BF74</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">L</span> by two.</td>
+<td class="comment-1" rowspan="2">Move to the column on his right instead, as he's facing left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf75"></span>BF75</td>
 <td class="instruction">INC L</td>
 </tr>
 <tr>
+<td class="asm-label">Check_TrashmanHit_TestObstacle</td>
 <td class="address-2"><span id="bf76"></span>BF76</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Return if bit 7 of *<span class="register">HL</span> is not set.</td>
+<td class="comment-1" rowspan="2">Return if there's no obstacle here.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf78"></span>BF78</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bf79"></span>
+<div class="comments">
+<div class="paragraph">
+Something has hit Trashman. The column shows whether he's on the road.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_TrashmanHit_TestRoad</td>
 <td class="address-2"><span id="bf79"></span>BF79</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf7a"></span>BF7A</td>
 <td class="instruction">AND %00011111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4 (the column).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf7c"></span>BF7C</td>
 <td class="instruction">CP $0C</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BF8E.html">Handler_HitByBike</a> if <span class="register">A</span> is lower than 0C.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BF8E.html">Handler_HitByBike</a> if this is to the left of the road (column 0C).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf7e"></span>BF7E</td>
 <td class="instruction">JR C,<a href="BF8E.html">Handler_HitByBike</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf80"></span>BF80</td>
 <td class="instruction">CP $14</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BF8E.html">Handler_HitByBike</a> if <span class="register">A</span> is higher than 14.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BF8E.html">Handler_HitByBike</a> if this is to the right of the road (from column 14).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf82"></span>BF82</td>
 <td class="instruction">JR NC,<a href="BF8E.html">Handler_HitByBike</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf84"></span>BF84</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the return address, so that returning leaves the game loop.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf85"></span>BF85</td>
 <td class="instruction">LD HL,$B008</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B008.html">Flag_GameOver</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 0 of *<a href="B008.html">Flag_GameOver</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf88"></span>BF88</td>
 <td class="instruction">SET 0,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 0 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf8a"></span>BF8A</td>
-<td class="instruction">CALL <a href="BF9F.html">$BF9F</a></td>
-<td class="comment-1" rowspan="1">Call <a href="BF9F.html">BF9F</a>.</td>
+<td class="instruction">CALL <a href="BF9F.html">Flash_Trashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BF9F.html">Flash_Trashman</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bf8d"></span>BF8D</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -275,7 +327,7 @@ Next: <a href="BF8E.html">BF8E</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

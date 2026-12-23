@@ -72,21 +72,21 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="45355.html">45355</a>
+Prev: <a href="45382.html">45382</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#45383">Map</a></td>
 <td class="next">
@@ -94,207 +94,264 @@ Next: <a href="45490.html">45490</a>
 </td>
 </tr>
 </table>
-<div class="description">45383: Routine at B147</div>
+<div class="description">45383: Copy House Attributes</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="46481.html">46481</a>.
+Used by the routine at <a href="46481.html">Scroll_StreetForward</a>.
+</div>
+<div class="paragraph">
+Copies the attributes for the houses on screen into the shadow buffer. There are 20 rows: the bottom of the next section of the street, all of this section, then the top of the previous section. Each picture has 384 bytes of tile addresses, followed by 16 attributes for each of its 12 rows.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="45383"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the left side of the street.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_HouseAttributes</td>
 <td class="address-2"><span id="45383"></span>45383</td>
 <td class="instruction">LD IX,(49783)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="49783.html">49783</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current section of the street (*<a href="49783.html">Street_CurrentSection</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45387"></span>45387</td>
 <td class="instruction">LD L,(IX+48)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+48.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the next picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45390"></span>45390</td>
 <td class="instruction">LD H,(IX+49)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+49.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45393"></span>45393</td>
 <td class="instruction">LD DE,512</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=512.</td>
+<td class="comment-1" rowspan="2">Point at the attributes for its last four rows.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45396"></span>45396</td>
 <td class="instruction">ADD HL,DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45397"></span>45397</td>
 <td class="instruction">LD DE,30784</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="30784.html">ShadowBuffer_Attributes</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30784.html">ShadowBuffer_Attributes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45400"></span>45400</td>
 <td class="instruction">LD BC,1040</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1040.</td>
+<td class="comment-1" rowspan="1">Set the size to 4 rows of 16 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45403"></span>45403</td>
-<td class="instruction">CALL <a href="45490.html">45490</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45490.html">45490</a>.</td>
+<td class="instruction">CALL <a href="45490.html">Copy_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45490.html">Copy_Attributes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45406"></span>45406</td>
 <td class="instruction">LD L,(IX+24)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+24.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the current picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45409"></span>45409</td>
 <td class="instruction">LD H,(IX+25)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+25.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45412"></span>45412</td>
 <td class="instruction">LD BC,384</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=384.</td>
+<td class="comment-1" rowspan="2">Point at its attributes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45415"></span>45415</td>
 <td class="instruction">ADD HL,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45416"></span>45416</td>
 <td class="instruction">LD BC,3088</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=3088.</td>
+<td class="comment-1" rowspan="1">Set the size to 12 rows of 16 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45419"></span>45419</td>
-<td class="instruction">CALL <a href="45490.html">45490</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45490.html">45490</a>.</td>
+<td class="instruction">CALL <a href="45490.html">Copy_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45490.html">Copy_Attributes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45422"></span>45422</td>
 <td class="instruction">LD L,(IX+0)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the previous picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45425"></span>45425</td>
 <td class="instruction">LD H,(IX+1)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45428"></span>45428</td>
 <td class="instruction">LD BC,384</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=384.</td>
+<td class="comment-1" rowspan="2">Point at its attributes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45431"></span>45431</td>
 <td class="instruction">ADD HL,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45432"></span>45432</td>
 <td class="instruction">LD BC,1040</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1040.</td>
+<td class="comment-1" rowspan="1">Set the size to 4 rows of 16 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45435"></span>45435</td>
-<td class="instruction">CALL <a href="45490.html">45490</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45490.html">45490</a>.</td>
+<td class="instruction">CALL <a href="45490.html">Copy_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45490.html">Copy_Attributes</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="45438"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the right side of the street, starting from the right-hand edge of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45438"></span>45438</td>
 <td class="instruction">LD L,(IX+60)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+60.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the next picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45441"></span>45441</td>
 <td class="instruction">LD H,(IX+61)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+61.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45444"></span>45444</td>
 <td class="instruction">LD DE,512</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=512.</td>
+<td class="comment-1" rowspan="2">Point at the attributes for its last four rows.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45447"></span>45447</td>
 <td class="instruction">ADD HL,DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45448"></span>45448</td>
 <td class="instruction">LD DE,30815</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="30815.html">30815</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30784.html">30815</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45451"></span>45451</td>
 <td class="instruction">LD BC,1040</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1040.</td>
+<td class="comment-1" rowspan="1">Set the size to 4 rows of 16 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45454"></span>45454</td>
-<td class="instruction">CALL <a href="45507.html">45507</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45507.html">45507</a>.</td>
+<td class="instruction">CALL <a href="45507.html">Copy_MirroredAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45507.html">Copy_MirroredAttributes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45457"></span>45457</td>
 <td class="instruction">LD L,(IX+36)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+36.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the current picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45460"></span>45460</td>
 <td class="instruction">LD H,(IX+37)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+37.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45463"></span>45463</td>
 <td class="instruction">LD BC,384</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=384.</td>
+<td class="comment-1" rowspan="2">Point at its attributes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45466"></span>45466</td>
 <td class="instruction">ADD HL,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45467"></span>45467</td>
 <td class="instruction">LD BC,3088</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=3088.</td>
+<td class="comment-1" rowspan="1">Set the size to 12 rows of 16 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45470"></span>45470</td>
-<td class="instruction">CALL <a href="45507.html">45507</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45507.html">45507</a>.</td>
+<td class="instruction">CALL <a href="45507.html">Copy_MirroredAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45507.html">Copy_MirroredAttributes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45473"></span>45473</td>
 <td class="instruction">LD L,(IX+12)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+12.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the previous picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45476"></span>45476</td>
 <td class="instruction">LD H,(IX+13)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+13.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45479"></span>45479</td>
 <td class="instruction">LD BC,384</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=384.</td>
+<td class="comment-1" rowspan="2">Point at its attributes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45482"></span>45482</td>
 <td class="instruction">ADD HL,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45483"></span>45483</td>
 <td class="instruction">LD BC,1040</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1040.</td>
+<td class="comment-1" rowspan="1">Set the size to 4 rows of 16 columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45486"></span>45486</td>
-<td class="instruction">CALL <a href="45507.html">45507</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45507.html">45507</a>.</td>
+<td class="instruction">CALL <a href="45507.html">Copy_MirroredAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45507.html">Copy_MirroredAttributes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45489"></span>45489</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -303,7 +360,7 @@ Used by the routine at <a href="46481.html">46481</a>.
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="45355.html">45355</a>
+Prev: <a href="45382.html">45382</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#45383">Map</a></td>
 <td class="next">
@@ -312,7 +369,7 @@ Next: <a href="45490.html">45490</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

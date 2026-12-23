@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -100,7 +100,10 @@ Next: <a href="A752.html">A752</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="A99F.html">FinishedStreet</a>, <a href="A9EF.html">Print_YoureFired</a>, <a href="AA33.html">FiredScreen</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Messaging_GameOver</a>.
+Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="A99F.html">FinishedStreet</a>, <a href="A9EF.html">Print_SlowWarning</a>, <a href="AA33.html">FiredScreen</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Print_Diploma</a>.
+</div>
+<div class="paragraph">
+Sets the middle third of the screen to INK:BLACK, PAPER:YELLOW, and the border to match.
 </div>
 </div>
 </td>
@@ -109,42 +112,33 @@ Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A8D4.ht
 <td class="asm-label">BlankMiddleAttributeBuffer</td>
 <td class="address-2"><span id="a740"></span>A740</td>
 <td class="instruction">LD HL,$5900</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5900.</td>
+<td class="comment-1" rowspan="5">Write INK:BLACK, PAPER:YELLOW to 0100 bytes from 5900 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a743"></span>A743</td>
 <td class="instruction">LD DE,$5901</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5901.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a746"></span>A746</td>
 <td class="instruction">LD BC,$00FF</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=00FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a749"></span>A749</td>
 <td class="instruction">LD (HL),$30</td>
-<td class="comment-1" rowspan="1">Write 30 (INK:
-BLACK,
-PAPER:
-YELLOW
-
-) to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a74b"></span>A74B</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy <span class="register">HL</span> to <span class="register">DE</span> 00FF more times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a74d"></span>A74D</td>
 <td class="instruction">LD A,$06</td>
-<td class="comment-1" rowspan="2">Set the border to yellow.</td>
+<td class="comment-1" rowspan="2">Set the border colour to YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -170,7 +164,7 @@ Next: <a href="A752.html">A752</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

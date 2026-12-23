@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,7 +94,7 @@ Next: <a href="BD0D.html">BD0D</a>
 </td>
 </tr>
 </table>
-<div class="description">BCB7: Routine at BCB7</div>
+<div class="description">BCB7: Draw Front Doors</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,182 +102,241 @@ Next: <a href="BD0D.html">BD0D</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Draws the front doors of the current houses on the screen if they've just been opened or closed.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bcb7"></span>
+<div class="comments">
+<div class="paragraph">
+Check the house on the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_FrontDoors</td>
 <td class="address-2"><span id="bcb7"></span>BCB7</td>
 <td class="instruction">LD IX,($C277)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="C277.html">C277</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current section of the street (*<a href="C277.html">Street_CurrentSection</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcbb"></span>BCBB</td>
 <td class="instruction">BIT 2,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Test whether this front door has just been opened.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcbf"></span>BCBF</td>
 <td class="instruction">RES 2,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Clear the "open the front door" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcc3"></span>BCC3</td>
-<td class="instruction">CALL NZ,<a href="BCB7.html#bced">$BCED</a></td>
-<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">BCED</a> if bit 2 of *<span class="register">IX</span>+21 is set.</td>
+<td class="instruction">CALL NZ,<a href="BCB7.html#bced">Draw_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">Draw_FrontDoor</a> if the front door has just been opened.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcc6"></span>BCC6</td>
 <td class="instruction">BIT 3,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Test whether this front door has just been closed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcca"></span>BCCA</td>
 <td class="instruction">RES 3,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Clear the "close the front door" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcce"></span>BCCE</td>
-<td class="instruction">CALL NZ,<a href="BCB7.html#bced">$BCED</a></td>
-<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">BCED</a> if bit 3 of *<span class="register">IX</span>+21 is set.</td>
+<td class="instruction">CALL NZ,<a href="BCB7.html#bced">Draw_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">Draw_FrontDoor</a> if the front door has just been closed.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bcd1"></span>
+<div class="comments">
+<div class="paragraph">
+Check the house on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcd1"></span>BCD1</td>
 <td class="instruction">LD DE,$000C</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=000C.</td>
+<td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the house on the right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcd4"></span>BCD4</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcd6"></span>BCD6</td>
 <td class="instruction">BIT 2,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Test whether this front door has just been opened.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcda"></span>BCDA</td>
 <td class="instruction">RES 2,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Clear the "open the front door" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcde"></span>BCDE</td>
-<td class="instruction">CALL NZ,<a href="BCB7.html#bced">$BCED</a></td>
-<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">BCED</a> if bit 2 of *<span class="register">IX</span>+21 is set.</td>
+<td class="instruction">CALL NZ,<a href="BCB7.html#bced">Draw_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">Draw_FrontDoor</a> if the front door has just been opened.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bce1"></span>BCE1</td>
 <td class="instruction">BIT 3,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Test whether this front door has just been closed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bce5"></span>BCE5</td>
 <td class="instruction">RES 3,(IX+$21)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Clear the "close the front door" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bce9"></span>BCE9</td>
-<td class="instruction">CALL NZ,<a href="BCB7.html#bced">$BCED</a></td>
-<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">BCED</a> if bit 3 of *<span class="register">IX</span>+21 is set.</td>
+<td class="instruction">CALL NZ,<a href="BCB7.html#bced">Draw_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BCB7.html#bced">Draw_FrontDoor</a> if the front door has just been closed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcec"></span>BCEC</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bced"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one front door, which is two character blocks high.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_FrontDoor</td>
 <td class="address-2"><span id="bced"></span>BCED</td>
 <td class="instruction">LD L,(IX+$22)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+22.</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the front door's position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcf0"></span>BCF0</td>
 <td class="instruction">LD E,L</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">This is also the low byte of its screen buffer address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcf1"></span>BCF1</td>
 <td class="instruction">LD A,(IX+$23)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+23.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the front door's position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcf4"></span>BCF4</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is 00.</td>
+<td class="comment-1" rowspan="2">Return if this house doesn't have a front door.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcf6"></span>BCF6</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcf7"></span>BCF7</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep a copy of the high byte in <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcf8"></span>BCF8</td>
 <td class="instruction">AND %00000011</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the matching tile address in the shadow buffer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcfa"></span>BCFA</td>
 <td class="instruction">OR %00111000</td>
-<td class="comment-1" rowspan="1">Set bits 3-5.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcfc"></span>BCFC</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcfd"></span>BCFD</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcfe"></span>BCFE</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the position again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bcff"></span>BCFF</td>
 <td class="instruction">LD BC,$0102</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0102.</td>
+<td class="comment-1" rowspan="1">Set the size to one column by two rows.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd02"></span>BD02</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="6">Work out the high byte of the screen buffer address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd03"></span>BD03</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd04"></span>BD04</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd05"></span>BD05</td>
 <td class="instruction">AND %00111000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-5.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd07"></span>BD07</td>
 <td class="instruction">OR %01000000</td>
-<td class="comment-1" rowspan="1">Set bit 6.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd09"></span>BD09</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd0a"></span>BD0A</td>
-<td class="instruction">JP <a href="B38C.html">Copier_Pixels</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B38C.html">Copier_Pixels</a>.</td>
+<td class="instruction">JP <a href="B38C.html">Copy_TilesToScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B38C.html">Copy_TilesToScreen</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -292,7 +351,7 @@ Next: <a href="BD0D.html">BD0D</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

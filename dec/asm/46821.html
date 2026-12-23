@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,15 +94,18 @@ Next: <a href="46851.html">46851</a>
 </td>
 </tr>
 </table>
-<div class="description">46821: Handler: Controls Kempston Joystick</div>
+<div class="description">46821: Read Kempston Joystick</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Reads a Kempston joystick. The responses are the same as for <a href="46783.html">Read_Keyboard</a>.
 </div>
-<table class="input">
-<tr class="asm-input-header">
-<th colspan="2">Input</th>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
 </tr>
 <tr>
 <td class="register">E</td>
@@ -112,32 +115,22 @@ Next: <a href="46851.html">46851</a>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Controls_Kempston</td>
+<td class="asm-label">Read_KempstonJoystick</td>
 <td class="address-2"><span id="46821"></span>46821</td>
 <td class="instruction">IN A,(31)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=controls.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46823"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "left" action.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Read from the joystick port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46823"></span>46823</td>
 <td class="instruction">LD E,16</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=16.</td>
+<td class="comment-1" rowspan="1">Set the response to 16 ("left").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46825"></span>46825</td>
 <td class="instruction">BIT 1,A</td>
-<td class="comment-1" rowspan="2">Return if "left" was pressed.</td>
+<td class="comment-1" rowspan="2">Return if the joystick is being pushed left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -145,26 +138,16 @@ Handles "left" action.
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46828"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "right" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46828"></span>46828</td>
 <td class="instruction">LD E,0</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=0.</td>
+<td class="comment-1" rowspan="1">Set the response to 0 ("right").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46830"></span>46830</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Return if "right" was pressed.</td>
+<td class="comment-1" rowspan="2">Return if the joystick is being pushed right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,26 +155,16 @@ Handles "right" action.
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46833"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "down" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46833"></span>46833</td>
 <td class="instruction">LD E,8</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=8.</td>
+<td class="comment-1" rowspan="1">Set the response to 8 ("down").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46835"></span>46835</td>
 <td class="instruction">BIT 2,A</td>
-<td class="comment-1" rowspan="2">Return if "down" was pressed.</td>
+<td class="comment-1" rowspan="2">Return if the joystick is being pulled down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,26 +172,16 @@ Handles "down" action.
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46838"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "up" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46838"></span>46838</td>
 <td class="instruction">LD E,24</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=24.</td>
+<td class="comment-1" rowspan="1">Set the response to 24 ("up").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46840"></span>46840</td>
 <td class="instruction">BIT 3,A</td>
-<td class="comment-1" rowspan="2">Return if "up" was pressed.</td>
+<td class="comment-1" rowspan="2">Return if the joystick is being pushed up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -226,26 +189,16 @@ Handles "up" action.
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46843"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "fire" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46843"></span>46843</td>
 <td class="instruction">LD E,128</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=128.</td>
+<td class="comment-1" rowspan="1">Set the response to 128 ("fire").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46845"></span>46845</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="2">Return if "fire" was pressed.</td>
+<td class="comment-1" rowspan="2">Return if the fire button is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -253,20 +206,10 @@ Handles "fire" action.
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46848"></span>
-<div class="comments">
-<div class="paragraph">
-Handle no action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46848"></span>46848</td>
 <td class="instruction">LD E,192</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=192.</td>
+<td class="comment-1" rowspan="1">Set the response to 192 ("no action").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -287,7 +230,7 @@ Next: <a href="46851.html">46851</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

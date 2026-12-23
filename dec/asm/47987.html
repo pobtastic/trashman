@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,7 +94,7 @@ Next: <a href="48278.html">48278</a>
 </td>
 </tr>
 </table>
-<div class="description">47987: Routine at BB73</div>
+<div class="description">47987: Handle Front Doors</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,612 +102,848 @@ Next: <a href="48278.html">48278</a>
 <div class="paragraph">
 Used by the routine at <a href="45217.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Opens and closes the front doors, and handles what the householders have to say. When a door opens, one of four offers is picked at random for that house. If Trashman goes in, the door closes and he stays there for a while. When he comes back out he gets the bonus, along with a reply.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="47987"></span>
+<div class="comments">
+<div class="paragraph">
+Check the house on the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_FrontDoors</td>
 <td class="address-2"><span id="47987"></span>47987</td>
 <td class="instruction">LD IX,(49783)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="49783.html">49783</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current section of the street (*<a href="49783.html">Street_CurrentSection</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="47991"></span>47991</td>
 <td class="instruction">BIT 2,(IX+33)</td>
-<td class="comment-1" rowspan="2">Call <a href="47987.html#48132">48132</a> if bit 2 of *<span class="register">IX</span>+33 is set.</td>
+<td class="comment-1" rowspan="2">Call <a href="47987.html#48132">Open_FrontDoor</a> if this front door needs opening.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="47995"></span>47995</td>
-<td class="instruction">CALL NZ,<a href="47987.html#48132">48132</a></td>
+<td class="instruction">CALL NZ,<a href="47987.html#48132">Open_FrontDoor</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="47998"></span>47998</td>
 <td class="instruction">BIT 3,(IX+33)</td>
-<td class="comment-1" rowspan="2">Call <a href="47987.html#48078">48078</a> if bit 3 of *<span class="register">IX</span>+33 is set.</td>
+<td class="comment-1" rowspan="2">Call <a href="47987.html#48078">Close_FrontDoor</a> if this front door needs closing.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48002"></span>48002</td>
-<td class="instruction">CALL NZ,<a href="47987.html#48078">48078</a></td>
+<td class="instruction">CALL NZ,<a href="47987.html#48078">Close_FrontDoor</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48005"></span>
+<div class="comments">
+<div class="paragraph">
+Check the house on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48005"></span>48005</td>
 <td class="instruction">LD DE,12</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0012.</td>
+<td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the house on the right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48008"></span>48008</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48010"></span>48010</td>
 <td class="instruction">BIT 2,(IX+33)</td>
-<td class="comment-1" rowspan="2">Call <a href="47987.html#48132">48132</a> if bit 2 of *<span class="register">IX</span>+33 is set.</td>
+<td class="comment-1" rowspan="2">Call <a href="47987.html#48132">Open_FrontDoor</a> if this front door needs opening.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48014"></span>48014</td>
-<td class="instruction">CALL NZ,<a href="47987.html#48132">48132</a></td>
+<td class="instruction">CALL NZ,<a href="47987.html#48132">Open_FrontDoor</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48017"></span>48017</td>
 <td class="instruction">BIT 3,(IX+33)</td>
-<td class="comment-1" rowspan="2">Call <a href="47987.html#48078">48078</a> if bit 3 of *<span class="register">IX</span>+33 is set.</td>
+<td class="comment-1" rowspan="2">Call <a href="47987.html#48078">Close_FrontDoor</a> if this front door needs closing.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48021"></span>48021</td>
-<td class="instruction">CALL NZ,<a href="47987.html#48078">48078</a></td>
+<td class="instruction">CALL NZ,<a href="47987.html#48078">Close_FrontDoor</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48024"></span>
+<div class="comments">
+<div class="paragraph">
+The message timer only counts down on every other call.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48024"></span>48024</td>
 <td class="instruction">LD A,(50057)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="50057.html">50057</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="50057.html">Offer_Flags</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48027"></span>48027</td>
 <td class="instruction">XOR %00000010</td>
 <td class="comment-1" rowspan="1">Flip bit 1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48029"></span>48029</td>
 <td class="instruction">BIT 1,A</td>
-<td class="comment-1" rowspan="1">Test bit 1 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Test bit 1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48031"></span>48031</td>
 <td class="instruction">LD (50057),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="50057.html">50057</a>.</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="50057.html">Offer_Flags</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48034"></span>48034</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if bit 1 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="1">Return if bit 1 is set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48035"></span>48035</td>
 <td class="instruction">LD HL,50056</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=50056.</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="50056.html">Message_Timer</a> by one and jump to <a href="47987.html#48075">FrontDoors_NoMessage</a> if it's now zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48038"></span>48038</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48039"></span>48039</td>
-<td class="instruction">JR Z,<a href="47987.html#48075">48075</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="47987.html#48075">48075</a> if *<span class="register">HL</span> is not set.</td>
+<td class="instruction">JR Z,<a href="47987.html#48075">FrontDoors_NoMessage</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48041"></span>48041</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=1.</td>
+<td class="comment-1" rowspan="3">Return if it hasn't reached 1 yet.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48043"></span>48043</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is not equal to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48044"></span>48044</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48045"></span>
+<div class="comments">
+<div class="paragraph">
+The message has been shown for long enough, so clear it and close both of the front doors.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48045"></span>48045</td>
 <td class="instruction">LD HL,55313</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="55313.html">55313</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print a space, from <a href="55313.html">Messaging_Blank</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48048"></span>48048</td>
-<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessaging</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48278.html#48286">Print_BonusMessaging</a>.</td>
+<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessage_Text</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48051"></span>48051</td>
 <td class="instruction">LD IX,(49783)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="49783.html">49783</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current section of the street (*<a href="49783.html">Street_CurrentSection</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48055"></span>48055</td>
 <td class="instruction">SET 3,(IX+33)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<span class="register">IX</span>+33.</td>
+<td class="comment-1" rowspan="1">Set bit 3 of the house flags, so that the closed door is drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48059"></span>48059</td>
-<td class="instruction">CALL <a href="47987.html#48078">48078</a></td>
-<td class="comment-1" rowspan="1">Call <a href="47987.html#48078">48078</a>.</td>
+<td class="instruction">CALL <a href="47987.html#48078">Close_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47987.html#48078">Close_FrontDoor</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48062"></span>48062</td>
 <td class="instruction">LD DE,12</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0012.</td>
+<td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the house on the right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48065"></span>48065</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48067"></span>48067</td>
 <td class="instruction">SET 3,(IX+33)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<span class="register">IX</span>+33.</td>
+<td class="comment-1" rowspan="1">Set bit 3 of the house flags, so that the closed door is drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48071"></span>48071</td>
-<td class="instruction">CALL <a href="47987.html#48078">48078</a></td>
-<td class="comment-1" rowspan="1">Call <a href="47987.html#48078">48078</a>.</td>
+<td class="instruction">CALL <a href="47987.html#48078">Close_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47987.html#48078">Close_FrontDoor</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48074"></span>48074</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="address-2"><span id="48075"></span>48075</td>
-<td class="instruction">LD (HL),1</td>
-<td class="comment-1" rowspan="1">Write 1 to *<span class="register">HL</span>.</td>
+<td class="routine-comment" colspan="5">
+<span id="48075"></span>
+<div class="comments">
+<div class="paragraph">
+There's no message being shown, so leave the timer ready to be ignored again next time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">FrontDoors_NoMessage</td>
+<td class="address-2"><span id="48075"></span>48075</td>
+<td class="instruction">LD (HL),1</td>
+<td class="comment-1" rowspan="1">Write 1 to *<a href="50056.html">Message_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48077"></span>48077</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="address-2"><span id="48078"></span>48078</td>
-<td class="instruction">BIT 4,(IX+33)</td>
-<td class="comment-1" rowspan="2">Return if bit 4 of *<span class="register">IX</span>+33 is not set.</td>
+<td class="routine-comment" colspan="5">
+<span id="48078"></span>
+<div class="comments">
+<div class="paragraph">
+Close a front door. <span class="register">IX</span> points at the house.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">Close_FrontDoor</td>
+<td class="address-2"><span id="48078"></span>48078</td>
+<td class="instruction">BIT 4,(IX+33)</td>
+<td class="comment-1" rowspan="2">Return if this door is already closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48082"></span>48082</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48083"></span>48083</td>
 <td class="instruction">RES 4,(IX+33)</td>
-<td class="comment-1" rowspan="1">Reset bit 4 of *<span class="register">IX</span>+33.</td>
+<td class="comment-1" rowspan="1">Clear the "front door is open" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48087"></span>48087</td>
 <td class="instruction">RES 1,(IX+33)</td>
-<td class="comment-1" rowspan="1">Reset bit 1 of *<span class="register">IX</span>+33.</td>
+<td class="comment-1" rowspan="1">Clear the "bonus is available" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48091"></span>48091</td>
 <td class="instruction">LD HL,50057</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="50057.html">50057</a>.</td>
+<td class="comment-1" rowspan="2">Reset bit 0 of *<a href="50057.html">Offer_Flags</a>, as the offer has finished.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48094"></span>48094</td>
 <td class="instruction">RES 0,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 0 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48096"></span>48096</td>
 <td class="instruction">LD L,(IX+34)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+34.</td>
+<td class="comment-1" rowspan="2">Fetch the position of the front door.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48099"></span>48099</td>
 <td class="instruction">LD H,(IX+35)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+35.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48102"></span>48102</td>
-<td class="instruction">CALL <a href="49470.html#49476">49476</a></td>
-<td class="comment-1" rowspan="1">Call <a href="49470.html#49476">49476</a>.</td>
+<td class="instruction">CALL <a href="49470.html#49476">Find_TileAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49470.html#49476">Find_TileAddress</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48105"></span>48105</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the high byte of the tile address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48106"></span>48106</td>
 <td class="instruction">RES 3,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 3 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset bit 3 to use the closed version of the top half.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48108"></span>48108</td>
 <td class="instruction">LD DE,64</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0064.</td>
+<td class="comment-1" rowspan="2">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48111"></span>48111</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48112"></span>48112</td>
 <td class="instruction">RES 3,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 3 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset bit 3 to use the closed version of the bottom half.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48114"></span>48114</td>
 <td class="instruction">LD HL,50054</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="50030.html#50054">Player_</a>.</td>
+<td class="comment-1" rowspan="3">Return if Trashman isn't inside the house (bit 0 of *<a href="50030.html#50054">Player_HouseFlags</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48117"></span>48117</td>
 <td class="instruction">BIT 0,(HL)</td>
-<td class="comment-1" rowspan="2">Return if bit 0 of *<span class="register">HL</span> is not set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48119"></span>48119</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48120"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman went in, so keep him there for as long as this offer lasts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48120"></span>48120</td>
 <td class="instruction">LD HL,(50058)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*50058.</td>
+<td class="comment-1" rowspan="1">Fetch the offer pointer from *<a href="50058.html">Offer_Pointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48123"></span>48123</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Copy the time spent in the house to *<a href="49806.html#49807">49807</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48124"></span>48124</td>
 <td class="instruction">LD (49807),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *49807.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48127"></span>48127</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="2">Move the offer pointer on to the bonus and store it.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48128"></span>48128</td>
 <td class="instruction">LD (50058),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *50058.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48131"></span>48131</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48132"></span>
+<div class="comments">
+<div class="paragraph">
+Open a front door. <span class="register">IX</span> points at the house.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Open_FrontDoor</td>
 <td class="address-2"><span id="48132"></span>48132</td>
 <td class="instruction">LD L,(IX+34)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+34.</td>
+<td class="comment-1" rowspan="2">Fetch the position of the front door.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48135"></span>48135</td>
 <td class="instruction">LD H,(IX+35)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+35.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48138"></span>48138</td>
-<td class="instruction">CALL <a href="49470.html#49476">49476</a></td>
-<td class="comment-1" rowspan="1">Call <a href="49470.html#49476">49476</a>.</td>
+<td class="instruction">CALL <a href="49470.html#49476">Find_TileAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49470.html#49476">Find_TileAddress</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48141"></span>48141</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the high byte of the tile address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48142"></span>48142</td>
 <td class="instruction">SET 3,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set bit 3 to use the open version of the top half.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48144"></span>48144</td>
 <td class="instruction">LD DE,64</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0064.</td>
+<td class="comment-1" rowspan="2">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48147"></span>48147</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48148"></span>48148</td>
 <td class="instruction">SET 3,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set bit 3 to use the open version of the bottom half.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48150"></span>48150</td>
 <td class="instruction">SET 4,(IX+33)</td>
-<td class="comment-1" rowspan="1">Set bit 4 of *<span class="register">IX</span>+33.</td>
+<td class="comment-1" rowspan="1">Set the "front door is open" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48154"></span>48154</td>
 <td class="instruction">LD A,(50054)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="50030.html#50054">Player_</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="50030.html#50054">Player_HouseFlags</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48157"></span>48157</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="47987.html#48201">48201</a> if bit 0 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47987.html#48201">FrontDoor_LeaveHouse</a> if Trashman is inside, so is on his way out.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48159"></span>48159</td>
-<td class="instruction">JR NZ,<a href="47987.html#48201">48201</a></td>
+<td class="instruction">JR NZ,<a href="47987.html#48201">FrontDoor_LeaveHouse</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48161"></span>48161</td>
 <td class="instruction">LD HL,50057</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="50057.html">50057</a>.</td>
+<td class="comment-1" rowspan="3">Return if an offer has already been made (bit 0 of *<a href="50057.html">Offer_Flags</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48164"></span>48164</td>
 <td class="instruction">BIT 0,(HL)</td>
-<td class="comment-1" rowspan="2">Return if bit 0 of *<span class="register">HL</span> is set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48166"></span>48166</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48167"></span>48167</td>
 <td class="instruction">SET 0,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 0 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set bit 0 of *<a href="50057.html">Offer_Flags</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48169"></span>
+<div class="comments">
+<div class="paragraph">
+The picture of the house is followed by a pointer to its four offers in <a href="52286.html">Table_HouseholderOffers</a>. Pick one of these at random; each of them is eight bytes long.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48169"></span>48169</td>
 <td class="instruction">LD L,(IX+24)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+24.</td>
+<td class="comment-1" rowspan="2">Fetch the address of this house's picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48172"></span>48172</td>
 <td class="instruction">LD H,(IX+25)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+25.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48175"></span>48175</td>
 <td class="instruction">LD DE,576</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0576.</td>
+<td class="comment-1" rowspan="2">Add 0576 to point at the offers pointer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48178"></span>48178</td>
 <td class="instruction">ADD HL,DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48179"></span>48179</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Fetch the address of the offers for this house.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48180"></span>48180</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48181"></span>48181</td>
 <td class="instruction">LD H,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48182"></span>48182</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48183"></span>48183</td>
 <td class="instruction">LD A,(49637)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="49484.html#49637">49637</a>.</td>
+<td class="comment-1" rowspan="1">Fetch a random number from *<a href="49637.html">Random_Number</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48186"></span>48186</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (0, 8, 16 or 24).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48188"></span>48188</td>
 <td class="instruction">LD D,0</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=0.</td>
+<td class="comment-1" rowspan="3">Add this to the address of the offers.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48190"></span>48190</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48191"></span>48191</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48192"></span>48192</td>
-<td class="instruction">CALL <a href="48278.html">Handler_BonusMessaging</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48278.html">Handler_BonusMessaging</a>.</td>
+<td class="instruction">CALL <a href="48278.html">Print_BonusMessage</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48278.html">Print_BonusMessage</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48195"></span>48195</td>
 <td class="instruction">LD HL,52285</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="52124.html#52285">52285</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 2 of *<a href="52285.html">SoundEffect</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48198"></span>48198</td>
 <td class="instruction">SET 2,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 2 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48200"></span>48200</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48201"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman is coming out of the house.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FrontDoor_LeaveHouse</td>
 <td class="address-2"><span id="48201"></span>48201</td>
 <td class="instruction">RES 0,A</td>
-<td class="comment-1" rowspan="1">Reset bit 0 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "inside a house" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48203"></span>48203</td>
 <td class="instruction">LD (50054),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="50030.html#50054">Player_</a>.</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="50030.html#50054">Player_HouseFlags</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48206"></span>
+<div class="comments">
+<div class="paragraph">
+The pub and the cafe are recognised by the addresses of their pictures.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48206"></span>48206</td>
 <td class="instruction">LD L,(IX+24)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+24.</td>
+<td class="comment-1" rowspan="2">Fetch the address of this house's picture.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48209"></span>48209</td>
 <td class="instruction">LD H,(IX+25)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+25.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48212"></span>48212</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash this on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48213"></span>48213</td>
 <td class="instruction">LD DE,39988</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=39988.</td>
+<td class="comment-1" rowspan="3">Compare this with <a href="39988.html">Graphics_Pub</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48216"></span>48216</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48217"></span>48217</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48219"></span>48219</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the picture address from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48220"></span>48220</td>
-<td class="instruction">JR Z,<a href="47987.html#48259">48259</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="47987.html#48259">48259</a> if {} is zero.</td>
+<td class="instruction">JR Z,<a href="47987.html#48259">FrontDoor_LeavePub</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47987.html#48259">FrontDoor_LeavePub</a> if this is the pub.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48222"></span>48222</td>
 <td class="instruction">LD DE,37678</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=37678.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="47987.html#48240">FrontDoor_LeaveCafe</a> if this is the cafe (<a href="37678.html">Graphics_Cafe</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48225"></span>48225</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48226"></span>48226</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48228"></span>48228</td>
-<td class="instruction">JR Z,<a href="47987.html#48240">48240</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="47987.html#48240">48240</a> if {} is zero.</td>
+<td class="instruction">JR Z,<a href="47987.html#48240">FrontDoor_LeaveCafe</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48230"></span>
+<div class="comments">
+<div class="paragraph">
+Give Trashman his bonus. <a href="52069.html">Add_BonusCounter</a> leaves <span class="register">HL</span> pointing just past the bonus, which is where the pointer to the householder's reply is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FrontDoor_AwardBonus</td>
 <td class="address-2"><span id="48230"></span>48230</td>
 <td class="instruction">LD HL,(50058)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*50058.</td>
+<td class="comment-1" rowspan="1">Fetch the offer pointer from *<a href="50058.html">Offer_Pointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48233"></span>48233</td>
-<td class="instruction">CALL <a href="52069.html">52069</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52069.html">52069</a>.</td>
+<td class="instruction">CALL <a href="52069.html">Add_BonusCounter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52069.html">Add_BonusCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48236"></span>48236</td>
-<td class="instruction">CALL <a href="48278.html">Handler_BonusMessaging</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48278.html">Handler_BonusMessaging</a>.</td>
+<td class="instruction">CALL <a href="48278.html">Print_BonusMessage</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48278.html">Print_BonusMessage</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48239"></span>48239</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48240"></span>
+<div class="comments">
+<div class="paragraph">
+There's an even chance that Trashman ate too quickly. If he did, then he's slowed down for a while and doesn't get a bonus.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FrontDoor_LeaveCafe</td>
 <td class="address-2"><span id="48240"></span>48240</td>
 <td class="instruction">LD A,(49637)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="49484.html#49637">49637</a>.</td>
+<td class="comment-1" rowspan="1">Fetch a random number from *<a href="49637.html">Random_Number</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48243"></span>48243</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="47987.html#48230">48230</a> if bit 0 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47987.html#48230">FrontDoor_AwardBonus</a> if bit 0 of this is set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48245"></span>48245</td>
-<td class="instruction">JR NZ,<a href="47987.html#48230">48230</a></td>
+<td class="instruction">JR NZ,<a href="47987.html#48230">FrontDoor_AwardBonus</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48247"></span>48247</td>
 <td class="instruction">LD A,100</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=100.</td>
+<td class="comment-1" rowspan="2">Write 100 to *<a href="49809.html">Food_SlowdownCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48249"></span>48249</td>
 <td class="instruction">LD (49809),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="49809.html">49809</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48252"></span>48252</td>
 <td class="instruction">LD HL,53023</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="53023.html">Messaging_WolfingThatLotDown</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print <a href="53023.html">Messaging_WolfingThatLotDown</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48255"></span>48255</td>
-<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessaging</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48278.html#48286">Print_BonusMessaging</a>.</td>
+<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessage_Text</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48258"></span>48258</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48259"></span>
+<div class="comments">
+<div class="paragraph">
+There's an even chance that Trashman had too much to drink. If he did, then he's drunk for a while and doesn't get a bonus.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FrontDoor_LeavePub</td>
 <td class="address-2"><span id="48259"></span>48259</td>
 <td class="instruction">LD A,(49637)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="49484.html#49637">49637</a>.</td>
+<td class="comment-1" rowspan="1">Fetch a random number from *<a href="49637.html">Random_Number</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48262"></span>48262</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="47987.html#48230">48230</a> if bit 0 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47987.html#48230">FrontDoor_AwardBonus</a> if bit 0 of this is set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48264"></span>48264</td>
-<td class="instruction">JR NZ,<a href="47987.html#48230">48230</a></td>
+<td class="instruction">JR NZ,<a href="47987.html#48230">FrontDoor_AwardBonus</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48266"></span>48266</td>
 <td class="instruction">LD A,255</td>
-<td class="comment-1" rowspan="2">Write 255 to *<a href="49810.html">49810</a>.</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="49810.html">Drunk_Counter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48268"></span>48268</td>
 <td class="instruction">LD (49810),A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48271"></span>48271</td>
 <td class="instruction">LD HL,52759</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="52759.html">Messaging_HicHic</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print <a href="52759.html">Messaging_HicHic</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48274"></span>48274</td>
-<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessaging</a></td>
-<td class="comment-1" rowspan="1">Call <a href="48278.html#48286">Print_BonusMessaging</a>.</td>
+<td class="instruction">CALL <a href="48278.html#48286">Print_BonusMessage_Text</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48277"></span>48277</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -725,7 +961,7 @@ Next: <a href="48278.html">48278</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

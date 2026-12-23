@@ -72,21 +72,21 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="41472.html">41472</a>
+Prev: <a href="42382.html">42382</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#42384">Map</a></td>
 <td class="next">
@@ -99,6 +99,9 @@ Next: <a href="42525.html">42525</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Sets up the interrupts, then runs everything outside of the streets themselves: the menus, starting each street, and what happens when it's over.
+</div>
 </div>
 </td>
 </tr>
@@ -106,7 +109,7 @@ Next: <a href="42525.html">42525</a>
 <td class="asm-label">GameEntryPoint</td>
 <td class="address-2"><span id="42384"></span>42384</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Write 0 to *<a href="52124.html#52285">52285</a>.</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="52285.html">SoundEffect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -117,7 +120,7 @@ Next: <a href="42525.html">42525</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42389"></span>42389</td>
 <td class="instruction">LD A,159</td>
-<td class="comment-1" rowspan="2"><span class="register">I</span>=159.</td>
+<td class="comment-1" rowspan="2">Set the interrupt vector page to 159 (see <a href="40704.html">Table_InterruptVectors</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -137,29 +140,42 @@ Next: <a href="42525.html">42525</a>
 <td class="comment-1" rowspan="1">Enable interrupts.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="42396"></span>
+<div class="comments">
+<div class="paragraph">
+Set a random number to start from, which can't be zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42396"></span>42396</td>
 <td class="instruction">LD A,R</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">R</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the contents of the memory refresh register.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42398"></span>42398</td>
 <td class="instruction">OR %10000000</td>
-<td class="comment-1" rowspan="1">Set bit 7.</td>
+<td class="comment-1" rowspan="1">Set bit 7, so that the random number is between 128 and 255.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42400"></span>42400</td>
 <td class="instruction">LD (49637),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to <a href="49484.html#49637">49637</a>.</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="49637.html">Random_Number</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="42403"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="42542.html">Handler_Fired</a> and <a href="42695.html">Handler_DebounceSpace</a>.
+This entry point is used by the routines at <a href="42542.html">Handler_Fired</a> and <a href="42695.html">Quit_NameEntry</a>.
+</div>
+<div class="paragraph">
+Start a new game from the control selection menu.
 </div>
 </div>
 </td>
@@ -219,6 +235,9 @@ This entry point is used by the routines at <a href="42542.html">Handler_Fired</
 <div class="paragraph">
 This entry point is used by the routine at <a href="42542.html">Handler_Fired</a>.
 </div>
+<div class="paragraph">
+Play a street with the active player.
+</div>
 </div>
 </td>
 </tr>
@@ -237,8 +256,8 @@ This entry point is used by the routine at <a href="42542.html">Handler_Fired</a
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42433"></span>42433</td>
-<td class="instruction">CALL <a href="42997.html">PressAnyKey</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42997.html">PressAnyKey</a>.</td>
+<td class="instruction">CALL <a href="42997.html">Press_Fire</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42997.html">Press_Fire</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -251,7 +270,7 @@ This entry point is used by the routine at <a href="42542.html">Handler_Fired</a
 <span id="42439"></span>
 <div class="comments">
 <div class="paragraph">
-The game has ended ... check why.
+The street has ended, so check why.
 </div>
 </div>
 </td>
@@ -260,13 +279,13 @@ The game has ended ... check why.
 <td class="asm-label"></td>
 <td class="address-1"><span id="42439"></span>42439</td>
 <td class="instruction">LD A,(45064)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="45064.html">Flag_GameOver</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="45064.html">Flag_GameOver</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42442"></span>42442</td>
 <td class="instruction">BIT 2,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42525.html">Handler_TimeOut</a> if the bonus/ time counter reached zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42525.html">Handler_TimeOut</a> if the time ran out.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,20 +296,19 @@ The game has ended ... check why.
 <td class="asm-label"></td>
 <td class="address-1"><span id="42446"></span>42446</td>
 <td class="instruction">LD HL,49778</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49778.html">Time_Remaining</a>.</td>
+<td class="comment-1" rowspan="2">Add the time left to the score, by calling <a href="52002.html">AddPointsToScore</a> with <a href="49778.html">Time_Remaining</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42449"></span>42449</td>
 <td class="instruction">CALL <a href="52002.html">AddPointsToScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52002.html">AddPointsToScore</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="42452"></span>
 <div class="comments">
 <div class="paragraph">
-Check other reasons why the game ended (see <a href="../reference/pokes.html#immunity">Immunity</a>).
+Was Trashman killed (see <a href="../reference/pokes.html#immunity">Immunity</a>)?
 </div>
 </div>
 </td>
@@ -299,13 +317,13 @@ Check other reasons why the game ended (see <a href="../reference/pokes.html#imm
 <td class="asm-label"></td>
 <td class="address-1"><span id="42452"></span>42452</td>
 <td class="instruction">LD A,(45064)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="45064.html">Flag_GameOver</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="45064.html">Flag_GameOver</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42455"></span>42455</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42542.html#42599">GameOver_Dead</a> if bit 0 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42542.html#42599">GameOver_Dead</a> if Trashman was killed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -313,42 +331,31 @@ Check other reasons why the game ended (see <a href="../reference/pokes.html#imm
 <td class="instruction">JP NZ,<a href="42542.html#42599">GameOver_Dead</a></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="42460"></span>42460</td>
-<td class="instruction">LD HL,(43902)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="43902.html">ActivePlayer</a>.</td>
-</tr>
-<tr>
 <td class="routine-comment" colspan="5">
-<span id="42463"></span>
+<span id="42460"></span>
 <div class="comments">
 <div class="paragraph">
-Point to the current players level.
+The street is finished, so has the player completed the game?
 </div>
 </div>
 </td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42460"></span>42460</td>
+<td class="instruction">LD HL,(43902)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the active player's level, using *<a href="43902.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42463"></span>42463</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="42464"></span>
-<div class="comments">
-<div class="paragraph">
-Has the player completed the game?
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42464"></span>42464</td>
 <td class="instruction">LD A,12</td>
-<td class="comment-1" rowspan="3">Jump to <a href="42384.html#42487">Game_Complete</a> if the current players level is 12.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42384.html#42487">Game_Complete</a> if this was the last street (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -364,7 +371,7 @@ Has the player completed the game?
 <td class="asm-label"></td>
 <td class="address-1"><span id="42469"></span>42469</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="2">Increment *<span class="register">HL</span> by two.</td>
+<td class="comment-1" rowspan="2">Move on to the next street. Each level counts as two, as this is the offset into <a href="45171.html">Table_Levels</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -380,8 +387,8 @@ Has the player completed the game?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42474"></span>42474</td>
-<td class="instruction">CALL <a href="42997.html">PressAnyKey</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42997.html">PressAnyKey</a>.</td>
+<td class="instruction">CALL <a href="42997.html">Press_Fire</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42997.html">Press_Fire</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -389,6 +396,9 @@ Has the player completed the game?
 <div class="comments">
 <div class="paragraph">
 This entry point is used by the routine at <a href="42525.html">Handler_TimeOut</a>.
+</div>
+<div class="paragraph">
+Give the other player a turn, if there is one. Otherwise, switch back again and keep going.
 </div>
 </div>
 </td>
@@ -403,7 +413,7 @@ This entry point is used by the routine at <a href="42525.html">Handler_TimeOut<
 <td class="asm-label"></td>
 <td class="address-1"><span id="42480"></span>42480</td>
 <td class="instruction">JR C,<a href="42384.html#42427">NewLevel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="42384.html#42427">NewLevel</a> if 2UP is active.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42384.html#42427">NewLevel</a> if the other player is still in play.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -422,7 +432,7 @@ This entry point is used by the routine at <a href="42525.html">Handler_TimeOut<
 <span id="42487"></span>
 <div class="comments">
 <div class="paragraph">
-Who is in play, is it 1UP or 2UP?
+The game is complete, so take this player out of play.
 </div>
 </div>
 </td>
@@ -431,39 +441,49 @@ Who is in play, is it 1UP or 2UP?
 <td class="asm-label">Game_Complete</td>
 <td class="address-2"><span id="42487"></span>42487</td>
 <td class="instruction">LD HL,43914</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="43914.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="43914.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42490"></span>42490</td>
 <td class="instruction">BIT 4,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42384.html#42498">NewLevel_2UP_CopyScore</a> if this is player two.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42384.html#42498">Game_Complete_2UP</a> if player two is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42492"></span>42492</td>
-<td class="instruction">JR NZ,<a href="42384.html#42498">NewLevel_2UP_CopyScore</a></td>
+<td class="instruction">JR NZ,<a href="42384.html#42498">Game_Complete_2UP</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42494"></span>42494</td>
 <td class="instruction">RES 6,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 6 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "1UP in play" flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42496"></span>42496</td>
-<td class="instruction">JR <a href="42384.html#42500">NewLevel_CopyScore</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="42384.html#42500">NewLevel_CopyScore</a>.</td>
+<td class="instruction">JR <a href="42384.html#42500">Game_Complete_Diploma</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="42384.html#42500">Game_Complete_Diploma</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">NewLevel_2UP_CopyScore</td>
+<td class="routine-comment" colspan="5">
+<span id="42498"></span>
+<div class="comments">
+<div class="paragraph">
+Player two completed the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Complete_2UP</td>
 <td class="address-2"><span id="42498"></span>42498</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the "2UP in play" flag.</td>
 </tr>
 <tr>
-<td class="asm-label">NewLevel_CopyScore</td>
+<td class="asm-label">Game_Complete_Diploma</td>
 <td class="address-2"><span id="42500"></span>42500</td>
 <td class="instruction">CALL <a href="43423.html#43461">CopyScore_ActiveScore</a></td>
 <td class="comment-1" rowspan="1">Call <a href="43423.html#43461">CopyScore_ActiveScore</a>.</td>
@@ -477,14 +497,14 @@ Who is in play, is it 1UP or 2UP?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42506"></span>42506</td>
-<td class="instruction">CALL <a href="43794.html">Messaging_GameOver</a></td>
-<td class="comment-1" rowspan="1">Call <a href="43794.html">Messaging_GameOver</a>.</td>
+<td class="instruction">CALL <a href="43794.html">Print_Diploma</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43794.html">Print_Diploma</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42509"></span>42509</td>
-<td class="instruction">CALL <a href="42997.html">PressAnyKey</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42997.html">PressAnyKey</a>.</td>
+<td class="instruction">CALL <a href="42997.html">Press_Fire</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42997.html">Press_Fire</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -495,8 +515,8 @@ Who is in play, is it 1UP or 2UP?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42515"></span>42515</td>
-<td class="instruction">CALL <a href="42997.html">PressAnyKey</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42997.html">PressAnyKey</a>.</td>
+<td class="instruction">CALL <a href="42997.html">Press_Fire</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42997.html">Press_Fire</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -508,7 +528,7 @@ Who is in play, is it 1UP or 2UP?
 <td class="asm-label"></td>
 <td class="address-1"><span id="42521"></span>42521</td>
 <td class="instruction">JR C,<a href="42384.html#42427">NewLevel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="42384.html#42427">NewLevel</a> if 2UP is active.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42384.html#42427">NewLevel</a> if the other player is still in play.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -520,7 +540,7 @@ Who is in play, is it 1UP or 2UP?
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="41472.html">41472</a>
+Prev: <a href="42382.html">42382</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#42384">Map</a></td>
 <td class="next">
@@ -529,7 +549,7 @@ Next: <a href="42525.html">42525</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

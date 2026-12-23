@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,7 +94,7 @@ Next: <a href="43571.html">43571</a>
 </td>
 </tr>
 </table>
-<div class="description">43503: Print The "You're Fired" Screen</div>
+<div class="description">43503: Print Slow Warning</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,11 +102,14 @@ Next: <a href="43571.html">43571</a>
 <div class="paragraph">
 Used by the routine at <a href="42525.html">Handler_TimeOut</a>.
 </div>
+<div class="paragraph">
+Warns the active player that they're too slow, and how many more times this can happen before they're fired.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Print_YoureFired</td>
+<td class="asm-label">Print_SlowWarning</td>
 <td class="address-2"><span id="43503"></span>43503</td>
 <td class="instruction">CALL <a href="42878.html">BlankMiddleScreenBuffer</a></td>
 <td class="comment-1" rowspan="1">Call <a href="42878.html">BlankMiddleScreenBuffer</a>.</td>
@@ -131,35 +134,23 @@ Print "Trashman ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43509"></span>43509</td>
 <td class="instruction">LD HL,44282</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44282.html">Messaging_Trashman</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="45185.html">PrintString</a> print <a href="44282.html">Messaging_Trashman</a> at 18496 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43512"></span>43512</td>
 <td class="instruction">LD DE,18496</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=18496 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43515"></span>43515</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43518"></span>
-<div class="comments">
-<div class="paragraph">
-Who is in play, is it 1UP or 2UP?
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43518"></span>43518</td>
 <td class="instruction">LD HL,43914</td>
-<td class="comment-1" rowspan="2">Test bit 4 of <a href="43914.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="2">Test whether player two is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -167,71 +158,41 @@ Who is in play, is it 1UP or 2UP?
 <td class="instruction">BIT 4,(HL)</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43523"></span>
-<div class="comments">
-<div class="paragraph">
-Default to using the 1UP name.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43523"></span>43523</td>
 <td class="instruction">LD HL,44198</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44198">Name_1UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44198">Name_1UP</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43526"></span>43526</td>
-<td class="instruction">JR Z,<a href="43503.html#43531">Print_YoureFired_Write</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43503.html#43531">Print_YoureFired_Write</a> if this is player one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43528"></span>
-<div class="comments">
-<div class="paragraph">
-Else, use the name for 2UP.
-</div>
-</div>
-</td>
+<td class="instruction">JR Z,<a href="43503.html#43531">Print_SlowWarning_Name</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43503.html#43531">Print_SlowWarning_Name</a> if player one is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43528"></span>43528</td>
 <td class="instruction">LD HL,44231</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44231">Name_2UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44231">Name_2UP</a> instead.</td>
 </tr>
 <tr>
-<td class="asm-label">Print_YoureFired_Write</td>
+<td class="asm-label">Print_SlowWarning_Name</td>
 <td class="address-2"><span id="43531"></span>43531</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
 <td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43534"></span>
-<div class="comments">
-<div class="paragraph">
-Overwrite the ")" from the players name string.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43534"></span>43534</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move back over the ")" from the end of the name.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43535"></span>
 <div class="comments">
 <div class="paragraph">
-Print ", you're  slow." messaging.
+Print ", you're  slow.".
 </div>
 </div>
 </td>
@@ -240,20 +201,19 @@ Print ", you're  slow." messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43535"></span>43535</td>
 <td class="instruction">LD HL,44595</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44595.html">Messaging_Fired_1</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="44595.html">Messaging_SlowWarning_TooSlow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43538"></span>43538</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43541"></span>
 <div class="comments">
 <div class="paragraph">
-Print the road name.
+Print the street name.
 </div>
 </div>
 </td>
@@ -262,59 +222,54 @@ Print the road name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43541"></span>43541</td>
 <td class="instruction">LD HL,49792</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49792.html">Messaging_RoadName</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="49792.html">Messaging_RoadName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43544"></span>43544</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="43547"></span>43547</td>
-<td class="instruction">LD HL,(43902)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="43902.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
-<span id="43550"></span>
+<span id="43547"></span>
 <div class="comments">
 <div class="paragraph">
-This assumes the default number of lives is being used, and displays a string for the number of times Trashman has been fired.
-</div>
-<div class="paragraph">
-As this only tests bit 0, any poke like <a href="../reference/pokes.html#infinite_lives">Infinite Lives</a> will make this behave oddly.
+This assumes that the default number of lives is being used. As it only tests bit 0, any poke like <a href="../reference/pokes.html#infinite_lives">Infinite Lives</a> will make this behave oddly.
 </div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="asm-label"></td>
+<td class="address-1"><span id="43547"></span>43547</td>
+<td class="instruction">LD HL,(43902)</td>
+<td class="comment-1" rowspan="2">Test bit 0 of the active player's lives, using *<a href="43902.html">ActivePlayer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43550"></span>43550</td>
 <td class="instruction">BIT 0,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 0 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43552"></span>43552</td>
 <td class="instruction">LD HL,45065</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="45065.html">Messaging_Once</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="45065.html">Messaging_Once</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43555"></span>43555</td>
-<td class="instruction">JR NZ,<a href="43503.html#43560">Print_YoureFired_WriteTimes</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43503.html#43560">Print_YoureFired_WriteTimes</a> if this isn't the last life.</td>
+<td class="instruction">JR NZ,<a href="43503.html#43560">Print_SlowWarning_Times</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43503.html#43560">Print_SlowWarning_Times</a> if this is the last life.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43557"></span>43557</td>
 <td class="instruction">LD HL,45075</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="45075.html">Messaging_Twice</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="45075.html">Messaging_Twice</a> instead.</td>
 </tr>
 <tr>
-<td class="asm-label">Print_YoureFired_WriteTimes</td>
+<td class="asm-label">Print_SlowWarning_Times</td>
 <td class="address-2"><span id="43560"></span>43560</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
 <td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
@@ -333,19 +288,28 @@ Print " more and you're fired.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43563"></span>43563</td>
 <td class="instruction">LD HL,44657</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44595.html#44657">Messaging_Fired_2</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="44595.html#44657">Messaging_SlowWarning_More</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43566"></span>43566</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43569"></span>43569</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43570"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing reaches this.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -366,7 +330,7 @@ Next: <a href="43571.html">43571</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

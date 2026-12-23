@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,6 +101,9 @@ Next: <a href="AAA9.html">AAA9</a>
 <div class="details">
 <div class="paragraph">
 Used by the routines at <a href="A590.html">GameEntryPoint</a> and <a href="A62E.html">Handler_Fired</a>.
+</div>
+<div class="paragraph">
+Prints the four high scores, along with who got them.
 </div>
 </div>
 </td>
@@ -131,78 +134,64 @@ Print "TRASHMAN OF THE YEAR NOMINATIONS".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa6f"></span>AA6F</td>
 <td class="instruction">LD DE,$4820</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4820 (screen buffer location).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AE07.html">Messaging_Nominations</a> at 4820 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa72"></span>AA72</td>
 <td class="instruction">LD HL,$AE07</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AE07.html">Messaging_Nominations</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa75"></span>AA75</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa78"></span>AA78</td>
 <td class="instruction">LD HL,$4840</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=4840 (screen buffer location).</td>
+<td class="comment-1" rowspan="3">Underline the title, using <a href="A895.html">Draw_Underline</a> for 20 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa7b"></span>AA7B</td>
 <td class="instruction">LD B,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa7d"></span>AA7D</td>
-<td class="instruction">CALL <a href="A895.html">Concealer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A895.html">Concealer</a>.</td>
+<td class="instruction">CALL <a href="A895.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa80"></span>AA80</td>
 <td class="instruction">LD DE,$4865</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4865 (screen buffer location).</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=4865 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa83"></span>AA83</td>
 <td class="instruction">LD HL,$B043</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B043.html">Table_HighScore</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="aa86"></span>
-<div class="comments">
-<div class="paragraph">
-The game holds four high scores.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B043.html">Table_HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa86"></span>AA86</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter for the four high scores.</td>
 </tr>
 <tr>
 <td class="asm-label">Print_HighScoreTable_Loop</td>
 <td class="address-2"><span id="aa88"></span>AA88</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash the counter held in <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the high score counter on the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="aa89"></span>
 <div class="comments">
 <div class="paragraph">
-Print the players name for this position.
+Print the player's name for this position.
 </div>
 </div>
 </td>
@@ -218,7 +207,7 @@ Print the players name for this position.
 <span id="aa8c"></span>
 <div class="comments">
 <div class="paragraph">
-Score are held backwards, so add three to point to the last digit.
+Scores are stored with the lowest digits first, so start at the last byte and work backwards.
 </div>
 </div>
 </td>
@@ -227,76 +216,52 @@ Score are held backwards, so add three to point to the last digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa8c"></span>AA8C</td>
 <td class="instruction">LD BC,$0003</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0003.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the last byte of the score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa8f"></span>AA8F</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="aa90"></span>
-<div class="comments">
-<div class="paragraph">
-Store the pointer for easily moving onto the next entry.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa90"></span>AA90</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash this on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa91"></span>AA91</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> register with the shadow <span class="register">HL</span> register.</td>
+<td class="comment-1" rowspan="3">Move right by three characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa92"></span>AA92</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa93"></span>AA93</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> register with the shadow <span class="register">HL</span> register.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="aa94"></span>
-<div class="comments">
-<div class="paragraph">
-Scores are held using three bytes.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa94"></span>AA94</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03 (counter).</td>
+<td class="comment-1" rowspan="2">Call <a href="CAB3.html">PrintNumber</a> for the 03 bytes of the score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa96"></span>AA96</td>
-<td class="instruction">CALL <a href="CAB3.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CAB3.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="CAB3.html">PrintNumber</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="aa99"></span>
 <div class="comments">
 <div class="paragraph">
-Print the "pts" suffix.
+Print " pts.".
 </div>
 </div>
 </td>
@@ -305,29 +270,18 @@ Print the "pts" suffix.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa99"></span>AA99</td>
 <td class="instruction">LD HL,$AE28</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AE07.html#ae28">Messaging_Pts</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AE07.html#ae28">Messaging_Pts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa9c"></span>AA9C</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="aa9f"></span>
-<div class="comments">
-<div class="paragraph">
-Update the screen buffer address for the next entry.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa9f"></span>AA9F</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3"><span class="register">E</span>+=0A.</td>
+<td class="comment-1" rowspan="3">Move to the start of the next line of the table.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -340,48 +294,27 @@ Update the screen buffer address for the next entry.
 <td class="instruction">LD E,A</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="aaa3"></span>
-<div class="comments">
-<div class="paragraph">
-Restore the stashed pointer, and move onto the next entry.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaa3"></span>AAA3</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the score pointer from the stack, and move on to the next entry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaa4"></span>AAA4</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="aaa5"></span>
-<div class="comments">
-<div class="paragraph">
-Fetch the counter, and loop until all the positions have been displayed.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaa5"></span>AAA5</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore the counter to <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the high score counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaa6"></span>AAA6</td>
 <td class="instruction">DJNZ <a href="AA69.html#aa88">Print_HighScoreTable_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="AA69.html#aa88">Print_HighScoreTable_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the high score counter by one and loop back to <a href="AA69.html#aa88">Print_HighScoreTable_Loop</a> until all four have been printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -402,7 +335,7 @@ Next: <a href="AAA9.html">AAA9</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

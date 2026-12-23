@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Data</td>
 </tr>
 </table>
@@ -99,32 +99,71 @@ Next: <a href="57007.html">57007</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+"Lyncombe Vale". This is copied to <a href="49776.html">String_NumberOfBins</a> when the street starts.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Level4</td>
+<td class="asm-label">Data_LevelFour</td>
 <td class="address-1"><span id="56578"></span>56578</td>
 <td class="instruction">DEFW <a href="45086.html#45101">Messaging_Eight</a></td>
-<td class="comment-1" rowspan="1">Pointer to string for number of bins to collect: <a href="45086.html#45101">Messaging_Eight</a>.</td>
+<td class="comment-1" rowspan="1">Number of bins: <a href="45086.html#45101">Messaging_Eight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56580"></span>56580</td>
 <td class="instruction">DEFB 0,4</td>
-<td class="comment-1" rowspan="1">Time available for this level.</td>
+<td class="comment-1" rowspan="1">Time available.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56582"></span>56582</td>
-<td class="instruction">DEFB 0,4,244,0,0,50,8,194</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 1024</td>
+<td class="comment-1" rowspan="1">Points for each bin.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56590"></span>56590</td>
-<td class="instruction">DEFB 3,0,2,11</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56584"></span>56584</td>
+<td class="instruction">DEFB 244</td>
+<td class="comment-1" rowspan="1">Street scroll position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56585"></span>56585</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Current street section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56587"></span>56587</td>
+<td class="instruction">DEFB 50</td>
+<td class="comment-1" rowspan="1">Street end.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56588"></span>56588</td>
+<td class="instruction">DEFB 8</td>
+<td class="comment-1" rowspan="1">Number of houses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56589"></span>56589</td>
+<td class="instruction">DEFW 962</td>
+<td class="comment-1" rowspan="1">Dustcart waiting time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56591"></span>56591</td>
+<td class="instruction">DEFW 512</td>
+<td class="comment-1" rowspan="1">Dustcart wait counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56593"></span>56593</td>
+<td class="instruction">DEFB 11</td>
+<td class="comment-1" rowspan="1">First stop for the dustcart.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -135,302 +174,1883 @@ Next: <a href="57007.html">57007</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56608"></span>56608</td>
-<td class="instruction">DEFB 6,1,1,1,1,30,48,72</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="2">Trashman's movement delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56609"></span>56609</td>
+<td class="instruction">DEFB 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56610"></span>56610</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="3">Slowdown and drunk counters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56611"></span>56611</td>
+<td class="instruction">DEFB 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56612"></span>56612</td>
+<td class="instruction">DEFB 1</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56613"></span>
+<div class="comments">
+<div class="paragraph">
+Car (see <a href="49811.html">Table_StreetObjects</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56613"></span>56613</td>
+<td class="instruction">DEFB 30</td>
+<td class="comment-1" rowspan="1">Position: row 30.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56614"></span>56614</td>
+<td class="instruction">DEFW 18480</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 16).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56616"></span>56616</td>
-<td class="instruction">DEFB 5,2,48,89,128,1,152,164</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56617"></span>56617</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56618"></span>56618</td>
+<td class="instruction">DEFW 22832</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 16).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56620"></span>56620</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Moving down, pixel offset 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56621"></span>56621</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56622"></span>56622</td>
+<td class="instruction">DEFW <a href="42136.html">Graphics_PurpleCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html">Graphics_PurpleCar</a>: <img alt="object-42136" src="../../images/udgs/object-42136.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56624"></span>56624</td>
-<td class="instruction">DEFB 24,5,252,48,80,5,2,48</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56632"></span>56632</td>
-<td class="instruction">DEFB 90,128,3,16,165,24,5,30</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56625"></span>56625</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56626"></span>
+<div class="comments">
+<div class="paragraph">
+Car (see <a href="49811.html">Table_StreetObjects</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56626"></span>56626</td>
+<td class="instruction">DEFB 252</td>
+<td class="comment-1" rowspan="1">Position: 4 rows below the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56627"></span>56627</td>
+<td class="instruction">DEFW 20528</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 16).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56629"></span>56629</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56630"></span>56630</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56631"></span>56631</td>
+<td class="instruction">DEFW 23088</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 16).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56633"></span>56633</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Moving down, pixel offset 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56634"></span>56634</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Speed: 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56635"></span>56635</td>
+<td class="instruction">DEFW <a href="42136.html#42256">Graphics_CyanCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42256">Graphics_CyanCar</a>: <img alt="object-42256" src="../../images/udgs/object-42256.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56637"></span>56637</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56638"></span>56638</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56639"></span>
+<div class="comments">
+<div class="paragraph">
+Car (see <a href="49811.html">Table_StreetObjects</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56639"></span>56639</td>
+<td class="instruction">DEFB 30</td>
+<td class="comment-1" rowspan="1">Position: row 30.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56640"></span>56640</td>
-<td class="instruction">DEFB 46,79,5,2,46,89,7,1</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 20270</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 14).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56642"></span>56642</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56643"></span>56643</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56644"></span>56644</td>
+<td class="instruction">DEFW 22830</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 14).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56646"></span>56646</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Moving up, pixel offset 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56647"></span>56647</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed: 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56648"></span>56648</td>
-<td class="instruction">DEFB 182,164,24,5,252,46,87,5</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="42136.html#42166">Graphics_YellowCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42166">Graphics_YellowCar</a>: <img alt="object-42166" src="../../images/udgs/object-42166.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56650"></span>56650</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56651"></span>56651</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56652"></span>
+<div class="comments">
+<div class="paragraph">
+Car (see <a href="49811.html">Table_StreetObjects</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56652"></span>56652</td>
+<td class="instruction">DEFB 252</td>
+<td class="comment-1" rowspan="1">Position: 4 rows below the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56653"></span>56653</td>
+<td class="instruction">DEFW 22318</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 14).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56655"></span>56655</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56656"></span>56656</td>
-<td class="instruction">DEFB 2,46,90,7,2,242,164,24</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56657"></span>56657</td>
+<td class="instruction">DEFW 23086</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 14).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56659"></span>56659</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Moving up, pixel offset 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56660"></span>56660</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Speed: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56661"></span>56661</td>
+<td class="instruction">DEFW <a href="42136.html#42226">Graphics_RedCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42226">Graphics_RedCar</a>: <img alt="object-42226" src="../../images/udgs/object-42226.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56663"></span>56663</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56664"></span>56664</td>
-<td class="instruction">DEFB 5,252,44,87,6,2,44,90</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56665"></span>
+<div class="comments">
+<div class="paragraph">
+Dustcart (see <a href="49811.html">Table_StreetObjects</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56665"></span>56665</td>
+<td class="instruction">DEFB 252</td>
+<td class="comment-1" rowspan="1">Position: 4 rows below the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56666"></span>56666</td>
+<td class="instruction">DEFW 22316</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 12).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56668"></span>56668</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Visible height: 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56669"></span>56669</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56670"></span>56670</td>
+<td class="instruction">DEFW 23084</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56672"></span>56672</td>
-<td class="instruction">DEFB 7,1,106,165,25,6,48,52</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Moving up, pixel offset 7.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56680"></span>56680</td>
-<td class="instruction">DEFB 87,4,1,52,90,128,1,104</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56673"></span>56673</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed: 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56688"></span>56688</td>
-<td class="instruction">DEFB 161,23,4,48,42,87,4,1</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56674"></span>56674</td>
+<td class="instruction">DEFW <a href="42346.html">Graphics_Dustcart</a></td>
+<td class="comment-1" rowspan="1"><a href="42346.html">Graphics_Dustcart</a>: <img alt="object-42346" src="../../images/udgs/object-42346.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56676"></span>56676</td>
+<td class="instruction">DEFB 25</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 25.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56677"></span>56677</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Full height: 6.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56678"></span>
+<div class="comments">
+<div class="paragraph">
+Bike (see <a href="49811.html">Table_StreetObjects</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56678"></span>56678</td>
+<td class="instruction">DEFB 48</td>
+<td class="comment-1" rowspan="1">Position: row 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56679"></span>56679</td>
+<td class="instruction">DEFW 22324</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 20).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56681"></span>56681</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Visible height: 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56682"></span>56682</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56683"></span>56683</td>
+<td class="instruction">DEFW 23092</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 20).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56685"></span>56685</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Moving down, pixel offset 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56686"></span>56686</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56687"></span>56687</td>
+<td class="instruction">DEFW <a href="40968.html#41320">Graphics_Bike_DownKerb_SecondFrame</a></td>
+<td class="comment-1" rowspan="1"><a href="40968.html#41320">Graphics_Bike_DownKerb_SecondFrame</a>: <img alt="object-41320" src="../../images/udgs/object-41320.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56689"></span>56689</td>
+<td class="instruction">DEFB 23</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 23.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56690"></span>56690</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Full height: 4.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56691"></span>
+<div class="comments">
+<div class="paragraph">
+Bike (see <a href="49811.html">Table_StreetObjects</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56691"></span>56691</td>
+<td class="instruction">DEFB 48</td>
+<td class="comment-1" rowspan="1">Position: row 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56692"></span>56692</td>
+<td class="instruction">DEFW 22314</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 10).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56694"></span>56694</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Visible height: 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56695"></span>56695</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width: 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56696"></span>56696</td>
-<td class="instruction">DEFB 42,90,7,1,168,160,23,4</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 23082</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 10).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56698"></span>56698</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Moving up, pixel offset 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56699"></span>56699</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56700"></span>56700</td>
+<td class="instruction">DEFW <a href="40968.html#41128">Graphics_Bike_Up_FirstFrame</a></td>
+<td class="comment-1" rowspan="1"><a href="40968.html#41128">Graphics_Bike_Up_FirstFrame</a>: <img alt="object-41128" src="../../images/udgs/object-41128.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56702"></span>56702</td>
+<td class="instruction">DEFB 23</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 23.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56703"></span>56703</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Full height: 4.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56704"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 1 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56704"></span>56704</td>
-<td class="instruction">DEFB 19,18,0,5,2,18,0,128</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 19</td>
+<td class="comment-1" rowspan="1">Position: row 19.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56705"></span>56705</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56707"></span>56707</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56708"></span>56708</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56709"></span>56709</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56711"></span>56711</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56712"></span>56712</td>
-<td class="instruction">DEFB 1,212,164,24,5,32,18,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56713"></span>56713</td>
+<td class="instruction">DEFW <a href="42136.html#42196">Graphics_WhiteCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42196">Graphics_WhiteCar</a>: <img alt="object-42196" src="../../images/udgs/object-42196.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56715"></span>56715</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56716"></span>56716</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56717"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 2 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56717"></span>56717</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="1">Position: row 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56718"></span>56718</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56720"></span>56720</td>
-<td class="instruction">DEFB 5,2,18,0,128,1,152,164</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56721"></span>56721</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56722"></span>56722</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56724"></span>56724</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56725"></span>56725</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56726"></span>56726</td>
+<td class="instruction">DEFW <a href="42136.html">Graphics_PurpleCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html">Graphics_PurpleCar</a>: <img alt="object-42136" src="../../images/udgs/object-42136.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56728"></span>56728</td>
-<td class="instruction">DEFB 24,5,23,18,0,5,2,18</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56736"></span>56736</td>
-<td class="instruction">DEFB 0,128,1,182,164,24,5,56</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56729"></span>56729</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56730"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 3 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56730"></span>56730</td>
+<td class="instruction">DEFB 23</td>
+<td class="comment-1" rowspan="1">Position: row 23.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56731"></span>56731</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56733"></span>56733</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56734"></span>56734</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56735"></span>56735</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56737"></span>56737</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56738"></span>56738</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56739"></span>56739</td>
+<td class="instruction">DEFW <a href="42136.html#42166">Graphics_YellowCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42166">Graphics_YellowCar</a>: <img alt="object-42166" src="../../images/udgs/object-42166.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56741"></span>56741</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56742"></span>56742</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56743"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 4 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56743"></span>56743</td>
+<td class="instruction">DEFB 56</td>
+<td class="comment-1" rowspan="1">Position: row 56.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56744"></span>56744</td>
-<td class="instruction">DEFB 18,0,5,2,18,0,128,1</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56746"></span>56746</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56747"></span>56747</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56748"></span>56748</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56750"></span>56750</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56751"></span>56751</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56752"></span>56752</td>
-<td class="instruction">DEFB 16,165,24,5,37,18,0,5</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="42136.html#42256">Graphics_CyanCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42256">Graphics_CyanCar</a>: <img alt="object-42256" src="../../images/udgs/object-42256.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56754"></span>56754</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56755"></span>56755</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56756"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 5 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56756"></span>56756</td>
+<td class="instruction">DEFB 37</td>
+<td class="comment-1" rowspan="1">Position: row 37.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56757"></span>56757</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56759"></span>56759</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56760"></span>56760</td>
-<td class="instruction">DEFB 2,18,0,128,1,212,164,24</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56761"></span>56761</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56763"></span>56763</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56764"></span>56764</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56765"></span>56765</td>
+<td class="instruction">DEFW <a href="42136.html#42196">Graphics_WhiteCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42196">Graphics_WhiteCar</a>: <img alt="object-42196" src="../../images/udgs/object-42196.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56767"></span>56767</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56768"></span>56768</td>
-<td class="instruction">DEFB 5,61,18,0,5,2,18,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56769"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 6 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56769"></span>56769</td>
+<td class="instruction">DEFB 61</td>
+<td class="comment-1" rowspan="1">Position: row 61.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56770"></span>56770</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56772"></span>56772</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56773"></span>56773</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56774"></span>56774</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56776"></span>56776</td>
-<td class="instruction">DEFB 128,1,16,165,24,5,48,18</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56784"></span>56784</td>
-<td class="instruction">DEFB 0,5,2,18,0,128,1,152</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56777"></span>56777</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56792"></span>56792</td>
-<td class="instruction">DEFB 164,24,5,14,18,0,5,2</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56778"></span>56778</td>
+<td class="instruction">DEFW <a href="42136.html#42256">Graphics_CyanCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html#42256">Graphics_CyanCar</a>: <img alt="object-42256" src="../../images/udgs/object-42256.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56780"></span>56780</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56781"></span>56781</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56782"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 7 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56782"></span>56782</td>
+<td class="instruction">DEFB 48</td>
+<td class="comment-1" rowspan="1">Position: row 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56783"></span>56783</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56785"></span>56785</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56786"></span>56786</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56787"></span>56787</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56789"></span>56789</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56790"></span>56790</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56791"></span>56791</td>
+<td class="instruction">DEFW <a href="42136.html">Graphics_PurpleCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html">Graphics_PurpleCar</a>: <img alt="object-42136" src="../../images/udgs/object-42136.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56793"></span>56793</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56794"></span>56794</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56795"></span>
+<div class="comments">
+<div class="paragraph">
+Parked car 8 (see <a href="49902.html">Table_ParkedCars</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56795"></span>56795</td>
+<td class="instruction">DEFB 14</td>
+<td class="comment-1" rowspan="1">Position: row 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56796"></span>56796</td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Screen buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56798"></span>56798</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Visible height: 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56799"></span>56799</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Width: 2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56800"></span>56800</td>
-<td class="instruction">DEFB 18,0,128,1,152,164,24,5</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 18</td>
+<td class="comment-1" rowspan="1">Attribute buffer address (column 18).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56802"></span>56802</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56803"></span>56803</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56804"></span>56804</td>
+<td class="instruction">DEFW <a href="42136.html">Graphics_PurpleCar</a></td>
+<td class="comment-1" rowspan="1"><a href="42136.html">Graphics_PurpleCar</a>: <img alt="object-42136" src="../../images/udgs/object-42136.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56806"></span>56806</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Off the top of the screen from row 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56807"></span>56807</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Full height: 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56808"></span>
+<div class="comments">
+<div class="paragraph">
+The dog's previous drawing data (see <a href="50006.html">Dog_PreviousDrawingData</a>).
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56808"></span>56808</td>
-<td class="instruction">DEFB 12,65,72,2,1,65,89,11</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 12</td>
+<td class="comment-1" rowspan="1">Row: 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56809"></span>56809</td>
+<td class="instruction">DEFW 18497</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56811"></span>56811</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height of the sprite: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56812"></span>56812</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width of the sprite: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56813"></span>56813</td>
+<td class="instruction">DEFW 22849</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56815"></span>
+<div class="comments">
+<div class="paragraph">
+The dog's current data (see <a href="50013.html">Dog_Data</a>). <a href="46668.html#46711">Place_Dog</a> replaces the row, the position and the flags when the street is first drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56815"></span>56815</td>
+<td class="instruction">DEFB 11</td>
+<td class="comment-1" rowspan="1">Row: 11.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56816"></span>56816</td>
-<td class="instruction">DEFB 65,72,2,1,65,89,53,201</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 18497</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56818"></span>56818</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height of the sprite: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56819"></span>56819</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width of the sprite: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56820"></span>56820</td>
+<td class="instruction">DEFW 22849</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56822"></span>56822</td>
+<td class="instruction">DEFW <a href="51509.html">Graphics_Dog</a></td>
+<td class="comment-1" rowspan="1"><a href="51509.html">Graphics_Dog</a>: <img alt="dog-right" src="../../images/udgs/dog-right.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56824"></span>56824</td>
-<td class="instruction">DEFB 65,121,7,0,85,197,16,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 31041</td>
+<td class="comment-1" rowspan="1">Position: column 1, row 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56826"></span>56826</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Colour: WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56827"></span>56827</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and flags: facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56828"></span>56828</td>
+<td class="instruction">DEFW <a href="50517.html">Dog_AnimationTable</a></td>
+<td class="comment-1" rowspan="1">Animation table: <a href="50517.html">Dog_AnimationTable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56830"></span>56830</td>
+<td class="instruction">DEFB 16</td>
+<td class="comment-1" rowspan="1">Length of each column of the sprite: 16 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56831"></span>56831</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56832"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman's previous drawing data (see <a href="50030.html">Player_Data</a>).
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56832"></span>56832</td>
-<td class="instruction">DEFB 4,42,80,2,1,42,90,4</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Row: 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56833"></span>56833</td>
+<td class="instruction">DEFW 20522</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56835"></span>56835</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height of the sprite: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56836"></span>56836</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width of the sprite: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56837"></span>56837</td>
+<td class="instruction">DEFW 23082</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56839"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman's current data (see <a href="50030.html#50037">Player_Row</a>). <a href="46884.html#47270">Character_UpdateSprite</a> works out the sprite and the two buffer addresses again before he's drawn, so the mistake doesn't matter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56839"></span>56839</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Row: 4.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56840"></span>56840</td>
-<td class="instruction">DEFB 42,80,2,1,42,80,165,198</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 20522</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56842"></span>56842</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Height of the sprite: 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56843"></span>56843</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Width of the sprite: 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56844"></span>56844</td>
+<td class="instruction">DEFW 20522</td>
+<td class="comment-1" rowspan="1">Attribute buffer address. 20522 (screen buffer) is a mistake, and should be 23082 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56846"></span>56846</td>
+<td class="instruction">DEFW <a href="50581.html#50853">50853</a></td>
+<td class="comment-1" rowspan="1"><a href="50581.html#50853">50853</a>: <img alt="trashman-up" src="../../images/udgs/trashman-up.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56848"></span>56848</td>
-<td class="instruction">DEFB 170,120,7,88,149,196,16,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW 30890</td>
+<td class="comment-1" rowspan="1">Position: column 10, row 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56850"></span>56850</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Colour: WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56851"></span>56851</td>
+<td class="instruction">DEFB 88</td>
+<td class="comment-1" rowspan="1">Direction and flags: facing up, not carrying a bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56852"></span>56852</td>
+<td class="instruction">DEFW <a href="50325.html">Trashman_AnimationTable</a></td>
+<td class="comment-1" rowspan="1">Animation table: <a href="50325.html">Trashman_AnimationTable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56854"></span>56854</td>
+<td class="instruction">DEFB 16</td>
+<td class="comment-1" rowspan="1">Length of each column of the sprite: 16 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56855"></span>56855</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56856"></span>56856</td>
-<td class="instruction">DEFB 0,6,1,0,0,0,224,104</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">More flags (see <a href="50030.html#50054">Player_HouseFlags</a>): none.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56857"></span>
+<div class="comments">
+<div class="paragraph">
+The rest of the counters and flags (see <a href="50055.html">Dog_MovementDelay</a> onwards).
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56864"></span>56864</td>
-<td class="instruction">DEFB 140,161,121,80,136,39,121,201</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56857"></span>56857</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Dog movement delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56858"></span>56858</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Message timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56859"></span>56859</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Offer flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56860"></span>56860</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Offer pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56862"></span>56862</td>
+<td class="instruction">DEFB 224</td>
+<td class="comment-1" rowspan="1">Traffic wrap position.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56863"></span>
+<div class="comments">
+<div class="paragraph">
+The houses along the street (see <a href="50061.html">Street_Map</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56863"></span>56863</td>
+<td class="instruction">DEFW <a href="35944.html">Graphics_HouseWithSidePorch</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="35944.html">Graphics_HouseWithSidePorch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56865"></span>56865</td>
+<td class="instruction">DEFW 31137</td>
+<td class="comment-1" rowspan="1">Bin: column 1, row 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56867"></span>56867</td>
+<td class="instruction">DEFW <a href="34888.html#34896">Graphics_Bin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="34888.html#34896">Graphics_Bin_Path</a>: <img alt="udg34896_56x4" src="../../images/udgs/udg34896_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56869"></span>56869</td>
+<td class="instruction">DEFW 31015</td>
+<td class="comment-1" rowspan="1">Gate: column 7, row 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56871"></span>56871</td>
+<td class="instruction">DEFB 201</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 9.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56872"></span>56872</td>
-<td class="instruction">DEFB 0,134,121,178,151,0,0,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56880"></span>56880</td>
-<td class="instruction">DEFB 0,0,0,0,192,0,0,170</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56873"></span>56873</td>
+<td class="instruction">DEFW 31110</td>
+<td class="comment-1" rowspan="1">Front door: column 6, row 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56888"></span>56888</td>
-<td class="instruction">DEFB 142,98,121,80,136,0,0,200</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56875"></span>56875</td>
+<td class="instruction">DEFW <a href="38834.html">Graphics_OpenGround</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="38834.html">Graphics_OpenGround</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56877"></span>56877</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Bin: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56879"></span>56879</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Bin tile: none</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56881"></span>56881</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Gate: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56883"></span>56883</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56884"></span>56884</td>
+<td class="instruction">DEFB 192</td>
+<td class="comment-1" rowspan="1">Flags: no bin to collect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56885"></span>56885</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Front door: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56887"></span>56887</td>
+<td class="instruction">DEFW <a href="36522.html">Graphics_WideHouseWithVerge</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="36522.html">Graphics_WideHouseWithVerge</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56889"></span>56889</td>
+<td class="instruction">DEFW 31074</td>
+<td class="comment-1" rowspan="1">Bin: column 2, row 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56891"></span>56891</td>
+<td class="instruction">DEFW <a href="34888.html#34896">Graphics_Bin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="34888.html#34896">Graphics_Bin_Path</a>: <img alt="udg34896_56x4" src="../../images/udgs/udg34896_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56893"></span>56893</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Gate: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56895"></span>56895</td>
+<td class="instruction">DEFB 200</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56896"></span>56896</td>
-<td class="instruction">DEFB 0,71,121,104,136,253,121,72</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56904"></span>56904</td>
-<td class="instruction">DEFB 140,53,121,201,32,184,121,104</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56897"></span>56897</td>
+<td class="instruction">DEFW 31047</td>
+<td class="comment-1" rowspan="1">Front door: column 7, row 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56912"></span>56912</td>
-<td class="instruction">DEFB 140,193,121,80,136,41,121,201</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56899"></span>56899</td>
+<td class="instruction">DEFW <a href="34920.html">Graphics_LongHouse</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="34920.html">Graphics_LongHouse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56901"></span>56901</td>
+<td class="instruction">DEFW 31229</td>
+<td class="comment-1" rowspan="1">Bin: column 29, row 13.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56903"></span>56903</td>
+<td class="instruction">DEFW <a href="35912.html">Graphics_MirroredBin_PathBottomEdge</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="35912.html">Graphics_MirroredBin_PathBottomEdge</a>: <img alt="udg35912_56x4" src="../../images/udgs/udg35912_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56905"></span>56905</td>
+<td class="instruction">DEFW 31029</td>
+<td class="comment-1" rowspan="1">Gate: column 21, row 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56907"></span>56907</td>
+<td class="instruction">DEFB 201</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56908"></span>56908</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="1">Flags: there's a dog.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56909"></span>56909</td>
+<td class="instruction">DEFW 31160</td>
+<td class="comment-1" rowspan="1">Front door: column 24, row 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56911"></span>56911</td>
+<td class="instruction">DEFW <a href="35944.html">Graphics_HouseWithSidePorch</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="35944.html">Graphics_HouseWithSidePorch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56913"></span>56913</td>
+<td class="instruction">DEFW 31169</td>
+<td class="comment-1" rowspan="1">Bin: column 1, row 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56915"></span>56915</td>
+<td class="instruction">DEFW <a href="34888.html#34896">Graphics_Bin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="34888.html#34896">Graphics_Bin_Path</a>: <img alt="udg34896_56x4" src="../../images/udgs/udg34896_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56917"></span>56917</td>
+<td class="instruction">DEFW 31017</td>
+<td class="comment-1" rowspan="1">Gate: column 9, row 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56919"></span>56919</td>
+<td class="instruction">DEFB 201</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 9.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56920"></span>56920</td>
-<td class="instruction">DEFB 32,134,121,242,153,125,121,80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="1">Flags: there's a dog.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56928"></span>56928</td>
-<td class="instruction">DEFB 140,0,0,200,0,88,121,170</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56921"></span>56921</td>
+<td class="instruction">DEFW 31110</td>
+<td class="comment-1" rowspan="1">Front door: column 6, row 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56936"></span>56936</td>
-<td class="instruction">DEFB 142,162,121,80,136,0,0,200</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56923"></span>56923</td>
+<td class="instruction">DEFW <a href="39410.html">Graphics_WideHouse</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="39410.html">Graphics_WideHouse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56925"></span>56925</td>
+<td class="instruction">DEFW 31101</td>
+<td class="comment-1" rowspan="1">Bin: column 29, row 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56927"></span>56927</td>
+<td class="instruction">DEFW <a href="35912.html#35920">Graphics_MirroredBin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="35912.html#35920">Graphics_MirroredBin_Path</a>: <img alt="udg35920_56x4" src="../../images/udgs/udg35920_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56929"></span>56929</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Gate: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56931"></span>56931</td>
+<td class="instruction">DEFB 200</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56932"></span>56932</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56933"></span>56933</td>
+<td class="instruction">DEFW 31064</td>
+<td class="comment-1" rowspan="1">Front door: column 24, row 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56935"></span>56935</td>
+<td class="instruction">DEFW <a href="36522.html">Graphics_WideHouseWithVerge</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="36522.html">Graphics_WideHouseWithVerge</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56937"></span>56937</td>
+<td class="instruction">DEFW 31138</td>
+<td class="comment-1" rowspan="1">Bin: column 2, row 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56939"></span>56939</td>
+<td class="instruction">DEFW <a href="34888.html#34896">Graphics_Bin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="34888.html#34896">Graphics_Bin_Path</a>: <img alt="udg34896_56x4" src="../../images/udgs/udg34896_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56941"></span>56941</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Gate: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56943"></span>56943</td>
+<td class="instruction">DEFB 200</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56944"></span>56944</td>
-<td class="instruction">DEFB 0,71,121,236,144,221,121,80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56952"></span>56952</td>
-<td class="instruction">DEFB 140,53,121,201,32,88,121,170</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56945"></span>56945</td>
+<td class="instruction">DEFW 31047</td>
+<td class="comment-1" rowspan="1">Front door: column 7, row 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56960"></span>56960</td>
-<td class="instruction">DEFB 142,2,122,80,136,0,0,200</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56947"></span>56947</td>
+<td class="instruction">DEFW <a href="37100.html">Graphics_HouseWithGreenhouse</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="37100.html">Graphics_HouseWithGreenhouse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56949"></span>56949</td>
+<td class="instruction">DEFW 31197</td>
+<td class="comment-1" rowspan="1">Bin: column 29, row 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56951"></span>56951</td>
+<td class="instruction">DEFW <a href="35912.html#35920">Graphics_MirroredBin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="35912.html#35920">Graphics_MirroredBin_Path</a>: <img alt="udg35920_56x4" src="../../images/udgs/udg35920_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56953"></span>56953</td>
+<td class="instruction">DEFW 31029</td>
+<td class="comment-1" rowspan="1">Gate: column 21, row 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56955"></span>56955</td>
+<td class="instruction">DEFB 201</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56956"></span>56956</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="1">Flags: there's a dog.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56957"></span>56957</td>
+<td class="instruction">DEFW 31064</td>
+<td class="comment-1" rowspan="1">Front door: column 24, row 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56959"></span>56959</td>
+<td class="instruction">DEFW <a href="36522.html">Graphics_WideHouseWithVerge</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="36522.html">Graphics_WideHouseWithVerge</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56961"></span>56961</td>
+<td class="instruction">DEFW 31234</td>
+<td class="comment-1" rowspan="1">Bin: column 2, row 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56963"></span>56963</td>
+<td class="instruction">DEFW <a href="34888.html#34896">Graphics_Bin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="34888.html#34896">Graphics_Bin_Path</a>: <img alt="udg34896_56x4" src="../../images/udgs/udg34896_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56965"></span>56965</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Gate: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56967"></span>56967</td>
+<td class="instruction">DEFB 200</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56968"></span>56968</td>
-<td class="instruction">DEFB 32,71,121,242,153,126,121,72</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="1">Flags: there's a dog.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56976"></span>56976</td>
-<td class="instruction">DEFB 140,0,0,200,0,88,121,104</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56969"></span>56969</td>
+<td class="instruction">DEFW 31047</td>
+<td class="comment-1" rowspan="1">Front door: column 7, row 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="56984"></span>56984</td>
-<td class="instruction">DEFB 140,97,121,80,136,41,121,201</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56971"></span>56971</td>
+<td class="instruction">DEFW <a href="39410.html">Graphics_WideHouse</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="39410.html">Graphics_WideHouse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56973"></span>56973</td>
+<td class="instruction">DEFW 31102</td>
+<td class="comment-1" rowspan="1">Bin: column 30, row 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56975"></span>56975</td>
+<td class="instruction">DEFW <a href="35912.html">Graphics_MirroredBin_PathBottomEdge</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="35912.html">Graphics_MirroredBin_PathBottomEdge</a>: <img alt="udg35912_56x4" src="../../images/udgs/udg35912_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56977"></span>56977</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Gate: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56979"></span>56979</td>
+<td class="instruction">DEFB 200</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56980"></span>56980</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56981"></span>56981</td>
+<td class="instruction">DEFW 31064</td>
+<td class="comment-1" rowspan="1">Front door: column 24, row 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56983"></span>56983</td>
+<td class="instruction">DEFW <a href="35944.html">Graphics_HouseWithSidePorch</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="35944.html">Graphics_HouseWithSidePorch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56985"></span>56985</td>
+<td class="instruction">DEFW 31073</td>
+<td class="comment-1" rowspan="1">Bin: column 1, row 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56987"></span>56987</td>
+<td class="instruction">DEFW <a href="34888.html#34896">Graphics_Bin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="34888.html#34896">Graphics_Bin_Path</a>: <img alt="udg34896_56x4" src="../../images/udgs/udg34896_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56989"></span>56989</td>
+<td class="instruction">DEFW 31017</td>
+<td class="comment-1" rowspan="1">Gate: column 9, row 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56991"></span>56991</td>
+<td class="instruction">DEFB 201</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 9.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="56992"></span>56992</td>
-<td class="instruction">DEFB 0,134,121,46,147,126,122,80</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags: none.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="57000"></span>57000</td>
-<td class="instruction">DEFB 136,0,0,0,192,0,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="address-1"><span id="56993"></span>56993</td>
+<td class="instruction">DEFW 31110</td>
+<td class="comment-1" rowspan="1">Front door: column 6, row 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56995"></span>56995</td>
+<td class="instruction">DEFW <a href="37678.html">Graphics_Cafe</a></td>
+<td class="comment-1" rowspan="1">Picture: <a href="37678.html">Graphics_Cafe</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56997"></span>56997</td>
+<td class="instruction">DEFW 31358</td>
+<td class="comment-1" rowspan="1">Bin: column 30, row 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56999"></span>56999</td>
+<td class="instruction">DEFW <a href="34888.html#34896">Graphics_Bin_Path</a></td>
+<td class="comment-1" rowspan="1">Bin tile: <a href="34888.html#34896">Graphics_Bin_Path</a>: <img alt="udg34896_56x4" src="../../images/udgs/udg34896_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57001"></span>57001</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Gate: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57003"></span>57003</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Row of the gap for the dog: 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57004"></span>57004</td>
+<td class="instruction">DEFB 192</td>
+<td class="comment-1" rowspan="1">Flags: no bin to collect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57005"></span>57005</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Front door: none.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -445,7 +2065,7 @@ Next: <a href="57007.html">57007</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,7 +94,7 @@ Next: <a href="B416.html">B416</a>
 </td>
 </tr>
 </table>
-<div class="description">B3F0: Handler: Street Objects</div>
+<div class="description">B3F0: Draw Street Objects</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,50 +102,51 @@ Next: <a href="B416.html">B416</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Draws the traffic, the dustcart and the pavement bikes.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_StreetObjects</td>
+<td class="asm-label">Draw_StreetObjects</td>
 <td class="address-2"><span id="b3f0"></span>B3F0</td>
 <td class="instruction">LD IX,$C293</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C293.html">Table_StreetObjects</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="C293.html">Table_StreetObjects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b3f4"></span>B3F4</td>
 <td class="instruction">LD B,$07</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the number of street objects (07).</td>
+<td class="comment-1" rowspan="1">Set a counter for the 07 street objects.</td>
 </tr>
 <tr>
-<td class="asm-label">StreetObjects_Loop</td>
+<td class="asm-label">Draw_StreetObjects_Loop</td>
 <td class="address-2"><span id="b3f6"></span>B3F6</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash the street objects counter on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the object counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b3f7"></span>B3F7</td>
 <td class="instruction">LD A,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="3">Call <a href="B3F0.html#b409">Draw_StreetObject</a> if this object is on the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b3fa"></span>B3FA</td>
 <td class="instruction">CP (IX+$0B)</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with *<span class="register">IX</span>+0B.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b3fd"></span>B3FD</td>
-<td class="instruction">CALL C,<a href="B3F0.html#b409">StreetObjects_Action</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B3F0.html#b409">StreetObjects_Action</a> is lower.</td>
+<td class="instruction">CALL C,<a href="B3F0.html#b409">Draw_StreetObject</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b400"></span>B400</td>
 <td class="instruction">LD BC,$000D</td>
-<td class="comment-1" rowspan="2">Add 000D to the street objects pointer to move to the next object.</td>
+<td class="comment-1" rowspan="2">Move to the next object (each one is 0D bytes long).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,13 +157,13 @@ Used by the routine at <a href="B0A1.html">StartGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b405"></span>B405</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore the street objects counter from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the object counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b406"></span>B406</td>
-<td class="instruction">DJNZ <a href="B3F0.html#b3f6">StreetObjects_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the street objects counter by one and loop back to <a href="B3F0.html#b3f6">StreetObjects_Loop</a> until all of the street objects have been processed.</td>
+<td class="instruction">DJNZ <a href="B3F0.html#b3f6">Draw_StreetObjects_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="B3F0.html#b3f6">Draw_StreetObjects_Loop</a> until every object has been checked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,40 +176,40 @@ Used by the routine at <a href="B0A1.html">StartGame</a>.
 <span id="b409"></span>
 <div class="comments">
 <div class="paragraph">
-Time for the street object to update.
+Draw one object.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">StreetObjects_Action</td>
+<td class="asm-label">Draw_StreetObject</td>
 <td class="address-2"><span id="b409"></span>B409</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="1">Stash the street objects pointer on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the object pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b40b"></span>B40B</td>
-<td class="instruction">CALL <a href="B2EE.html">$B2EE</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B2EE.html">B2EE</a>.</td>
+<td class="instruction">CALL <a href="B2EE.html">Draw_StreetObjectAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B2EE.html">Draw_StreetObjectAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b40e"></span>B40E</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore the street objects pointer from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b410"></span>B410</td>
-<td class="instruction">CALL <a href="B322.html">$B322</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B322.html">B322</a>.</td>
+<td class="instruction">CALL <a href="B322.html">Draw_StreetObjectTiles</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B322.html">Draw_StreetObjectTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b413"></span>B413</td>
 <td class="instruction">LD A,$17</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=17.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 17, though nothing uses this.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -229,7 +230,7 @@ Next: <a href="B416.html">B416</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

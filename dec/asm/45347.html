@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,6 +102,9 @@ Next: <a href="45355.html">45355</a>
 <div class="paragraph">
 Used by the routine at <a href="45290.html">Play_Window</a>.
 </div>
+<div class="paragraph">
+Paints two whole lines INK:BLACK, PAPER:YELLOW.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -115,43 +118,28 @@ Used by the routine at <a href="45290.html">Play_Window</a>.
 </td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="45347"></span>
-<div class="comments">
-<div class="paragraph">
-Paints two whole lines yellow, from a given attribute buffer address.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label">PaintYellow</td>
 <td class="address-2"><span id="45347"></span>45347</td>
 <td class="instruction">LD B,64</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=64 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter for the 64 character blocks in two lines.</td>
 </tr>
 <tr>
 <td class="asm-label">PaintYellow_Loop</td>
 <td class="address-2"><span id="45349"></span>45349</td>
 <td class="instruction">LD (HL),48</td>
-<td class="comment-1" rowspan="1">Write 48 (INK:
-BLACK,
-PAPER:
-YELLOW
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK:BLACK, PAPER:YELLOW to this character block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45351"></span>45351</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Move onto the next attribute buffer column/ location.</td>
+<td class="comment-1" rowspan="1">Move right one character block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45352"></span>45352</td>
 <td class="instruction">DJNZ <a href="45347.html#45349">PaintYellow_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="45347.html#45349">PaintYellow_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="45347.html#45349">PaintYellow_Loop</a> until both lines are painted.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,7 +160,7 @@ Next: <a href="45355.html">45355</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

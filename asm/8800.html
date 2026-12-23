@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Data at 8800</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Data at 8800. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Data at 8800" />
+<meta property="og:description" content="Trashman: Data at 8800. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/8800.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/8800.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Data at 8800",
+"name": "Trashman: Data at 8800",
+"description": "Trashman: Data at 8800. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/8800.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 8800"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/8800.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8400.html">8400</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8800">Map</a></td>
+<td class="next">
+Next: <a href="8848.html">8848</a>
+</td>
+</tr>
+</table>
+<div class="description">8800: Graphics: Householders</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A householder standing at an open front door is 0800 bytes further on than the closed door which it replaces, and is two tiles high.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Householders</td>
+<td class="address-1"><span id="8800"></span>8800</td>
+<td class="instruction">DEFB $00,$00,$00,$7F,$41,$5D,$5D,$49</td>
+<td class="comment-1" rowspan="1"><img alt="udg34816_56x4" src="../images/udgs/udg34816_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8808"></span>8808</td>
+<td class="instruction">DEFB $7D,$7D,$7D,$5D,$5D,$55,$55,$55</td>
+<td class="comment-1" rowspan="1"><img alt="udg34824_56x4" src="../images/udgs/udg34824_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8810"></span>8810</td>
+<td class="instruction">DEFB $00,$00,$00,$7F,$41,$5D,$5D,$49</td>
+<td class="comment-1" rowspan="1"><img alt="udg34832_56x4" src="../images/udgs/udg34832_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8818"></span>8818</td>
+<td class="instruction">DEFB $7F,$7F,$5D,$7F,$7F,$55,$55,$55</td>
+<td class="comment-1" rowspan="1"><img alt="udg34840_56x4" src="../images/udgs/udg34840_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8820"></span>8820</td>
+<td class="instruction">DEFB $00,$00,$00,$FF,$81,$9D,$9D,$89</td>
+<td class="comment-1" rowspan="1"><img alt="udg34848_56x4" src="../images/udgs/udg34848_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8828"></span>8828</td>
+<td class="instruction">DEFB $BF,$BF,$BF,$BF,$9D,$95,$95,$95</td>
+<td class="comment-1" rowspan="1"><img alt="udg34856_56x4" src="../images/udgs/udg34856_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8830"></span>8830</td>
+<td class="instruction">DEFB $00,$00,$00,$FF,$81,$9D,$9D,$89</td>
+<td class="comment-1" rowspan="1"><img alt="udg34864_56x4" src="../images/udgs/udg34864_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8838"></span>8838</td>
+<td class="instruction">DEFB $9D,$AB,$DD,$BF,$BF,$95,$95,$95</td>
+<td class="comment-1" rowspan="1"><img alt="udg34872_56x4" src="../images/udgs/udg34872_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8840"></span>8840</td>
+<td class="instruction">DEFB $00,$FE,$AA,$AA,$AA,$AA,$AA,$AA</td>
+<td class="comment-1" rowspan="1"><img alt="udg34880_56x4" src="../images/udgs/udg34880_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8400.html">8400</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8800">Map</a></td>
+<td class="next">
+Next: <a href="8848.html">8848</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../dec/asm/34816.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Data at A56A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Data at A56A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Data at A56A" />
+<meta property="og:description" content="Trashman: Data at A56A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/A56A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/A56A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Data at A56A",
+"name": "Trashman: Data at A56A",
+"description": "Trashman: Data at A56A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/A56A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at A56A"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/A56A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A498.html">A498</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a56a">Map</a></td>
+<td class="next">
+Next: <a href="A58E.html">A58E</a>
+</td>
+</tr>
+</table>
+<div class="description">A56A: Graphics: Dustcart</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The addresses of the dustcart's tiles, followed by their attributes. This is one row taller than the cars at <a href="A498.html">Graphics_PurpleCar</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a56a"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="dustcart" src="../images/udgs/dustcart.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Dustcart</td>
+<td class="address-1"><span id="a56a"></span>A56A</td>
+<td class="instruction">DEFW <a href="A200.html#a430">$A430</a>,$A460</td>
+<td class="comment-1" rowspan="6">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56e"></span>A56E</td>
+<td class="instruction">DEFW <a href="A200.html#a438">$A438</a>,$A468</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a572"></span>A572</td>
+<td class="instruction">DEFW <a href="A200.html#a440">$A440</a>,$A470</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a576"></span>A576</td>
+<td class="instruction">DEFW <a href="A200.html#a448">$A448</a>,$A478</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a57a"></span>A57A</td>
+<td class="instruction">DEFW <a href="A200.html#a450">$A450</a>,$A480</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a57e"></span>A57E</td>
+<td class="instruction">DEFW <a href="A200.html#a458">$A458</a>,$A488</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a582"></span>A582</td>
+<td class="instruction">DEFB $85,$85</td>
+<td class="comment-1" rowspan="6">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a584"></span>A584</td>
+<td class="instruction">DEFB $85,$85</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a586"></span>A586</td>
+<td class="instruction">DEFB $85,$85</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a588"></span>A588</td>
+<td class="instruction">DEFB $85,$85</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a58a"></span>A58A</td>
+<td class="instruction">DEFB $05,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a58c"></span>A58C</td>
+<td class="instruction">DEFB $40,$40</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A498.html">A498</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a56a">Map</a></td>
+<td class="next">
+Next: <a href="A58E.html">A58E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../dec/asm/42346.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

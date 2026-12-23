@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Data at 99F2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Data at 99F2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Data at 99F2" />
+<meta property="og:description" content="Trashman: Data at 99F2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/99F2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/99F2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Data at 99F2",
+"name": "Trashman: Data at 99F2",
+"description": "Trashman: Data at 99F2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/99F2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 99F2"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/99F2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="97B2.html">97B2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99f2">Map</a></td>
+<td class="next">
+Next: <a href="9C34.html">9C34</a>
+</td>
+</tr>
+</table>
+<div class="description">99F2: Graphics: Wide House</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A wide house, with a path along the front of the garden.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="99f2"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="wide-house" src="../images/udgs/wide-house.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_WideHouse</td>
+<td class="address-1"><span id="99f2"></span>99F2</td>
+<td class="instruction">DEFW <a href="8000.html#8100">$8100</a>,<a href="8000.html#8100">$8100</a>,<a href="8000.html#8100">$8100</a>,$8500,$8500,<a href="8000.html#8100">$8100</a>,$8500,<a href="8000.html#8100">$8100</a>,<a href="8000.html#8100">$8100</a>,$8500,<a href="8000.html#8100">$8100</a>,$8058,$8068,$8068,$8068,$8068</td>
+<td class="comment-1" rowspan="12">Tile addresses.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a12"></span>9A12</td>
+<td class="instruction">DEFW <a href="8000.html#80b8">$80B8</a>,$80A0,$84F0,$8068,$8108,$8508,$8068,$80F0,$8068,$84B8,<a href="8000.html#80b8">$80B8</a>,$8058,$8068,$8068,$8068,$8068</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a32"></span>9A32</td>
+<td class="instruction">DEFW <a href="8000.html#8068">$8068</a>,$8128,<a href="8000.html#8068">$8068</a>,$8110,$8118,$8518,$8510,$84F0,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8058,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a52"></span>9A52</td>
+<td class="instruction">DEFW <a href="8000.html#8068">$8068</a>,$84F0,<a href="8000.html#8068">$8068</a>,$8120,<a href="8000.html#8068">$8068</a>,$80E8,$8520,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8058,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a72"></span>9A72</td>
+<td class="instruction">DEFW <a href="8000.html#8068">$8068</a>,$8070,$8078,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8010,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8058,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9a92"></span>9A92</td>
+<td class="instruction">DEFW <a href="8000.html#8068">$8068</a>,$8080,$8088,<a href="8000.html#8068">$8068</a>,$84E8,<a href="8000.html#8068">$8068</a>,$80E0,$8018,<a href="8000.html#8068">$8068</a>,$8130,$8130,$8058,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ab2"></span>9AB2</td>
+<td class="instruction">DEFW <a href="8000.html#8048">$8048</a>,<a href="8000.html#8048">$8048</a>,$8050,$8068,$80B0,$84B0,$8068,<a href="8000.html#8048">$8048</a>,<a href="8000.html#8048">$8048</a>,<a href="8000.html#8048">$8048</a>,<a href="8000.html#8048">$8048</a>,$8058,$8068,$8068,$8068,$8068</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ad2"></span>9AD2</td>
+<td class="instruction">DEFW <a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8050,$80B0,$80D0,<a href="8000.html#8068">$8068</a>,$84B0,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8058,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9af2"></span>9AF2</td>
+<td class="instruction">DEFW <a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8050,<a href="8000.html#8068">$8068</a>,$8490,$8090,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,$8058,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a>,<a href="8000.html#8068">$8068</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b12"></span>9B12</td>
+<td class="instruction">DEFW <a href="8000.html#8340">$8340</a>,<a href="8000.html#8340">$8340</a>,$8050,$8068,$8498,$8098,$8068,$8130,$8130,$8130,$8130,$8058,$8068,$8068,$8068,$8068</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b32"></span>9B32</td>
+<td class="instruction">DEFW <a href="8000.html#80f0">$80F0</a>,$8068,$8050,$8050,$8050,$8050,$8050,$8050,$8050,$8050,$8050,$8058,$8068,$8068,$8068,$8068</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b52"></span>9B52</td>
+<td class="instruction">DEFW <a href="8400.html#84d0">$84D0</a>,$8068,$8050,$8050,$8050,$8050,$8050,$8050,$8050,$8050,$8050,$8058,$8068,$8068,$8068,$8068</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b72"></span>9B72</td>
+<td class="instruction">DEFB $A0,$A0,$A0,$A0,$A0,$A0,$A0,$A0,$A0,$A0,$A0,$47,$40,$40,$40,$40</td>
+<td class="comment-1" rowspan="12">Attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b82"></span>9B82</td>
+<td class="instruction">DEFB $A0,$90,$81,$81,$81,$81,$81,$81,$81,$A0,$A0,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b92"></span>9B92</td>
+<td class="instruction">DEFB $60,$90,$81,$81,$81,$81,$81,$81,$81,$60,$60,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba2"></span>9BA2</td>
+<td class="instruction">DEFB $60,$81,$81,$81,$81,$81,$81,$81,$81,$60,$60,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb2"></span>9BB2</td>
+<td class="instruction">DEFB $60,$97,$97,$81,$81,$81,$81,$97,$97,$60,$60,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc2"></span>9BC2</td>
+<td class="instruction">DEFB $60,$17,$17,$81,$81,$81,$81,$17,$17,$67,$67,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd2"></span>9BD2</td>
+<td class="instruction">DEFB $47,$07,$07,$81,$90,$90,$81,$07,$07,$47,$47,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be2"></span>9BE2</td>
+<td class="instruction">DEFB $60,$24,$07,$90,$93,$93,$90,$24,$24,$60,$60,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf2"></span>9BF2</td>
+<td class="instruction">DEFB $60,$24,$07,$97,$97,$97,$97,$24,$24,$60,$60,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c02"></span>9C02</td>
+<td class="instruction">DEFB $A0,$A0,$07,$17,$17,$17,$17,$27,$27,$67,$67,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c12"></span>9C12</td>
+<td class="instruction">DEFB $81,$81,$47,$07,$07,$07,$07,$47,$47,$47,$47,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c22"></span>9C22</td>
+<td class="instruction">DEFB $93,$93,$47,$07,$07,$07,$07,$47,$47,$47,$47,$47,$40,$40,$40,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c32"></span>9C32</td>
+<td class="instruction">DEFW <a href="CC3E.html#cc5e">$CC5E</a></td>
+<td class="comment-1" rowspan="1">Offers: <a href="CC3E.html#cc5e">CC5E</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="97B2.html">97B2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99f2">Map</a></td>
+<td class="next">
+Next: <a href="9C34.html">9C34</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../dec/asm/39410.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,13 +94,16 @@ Next: <a href="A89B.html">A89B</a>
 </td>
 </tr>
 </table>
-<div class="description">A895: Concealer</div>
+<div class="description">A895: Draw Underline</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A6D5.html">Player_Name</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="AA33.html">FiredScreen</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Messaging_GameOver</a>.
+Used by the routines at <a href="A6D5.html">Player_Name</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="AA33.html">FiredScreen</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Print_Diploma</a>.
+</div>
+<div class="paragraph">
+Draws a solid line, which is used for underlining titles.
 </div>
 </div>
 <table class="input">
@@ -109,7 +112,7 @@ Used by the routines at <a href="A6D5.html">Player_Name</a>, <a href="A8D4.html"
 </tr>
 <tr>
 <td class="register">B</td>
-<td class="register-desc">Number of locations to write FF to</td>
+<td class="register-desc">Number of characters to underline</td>
 </tr>
 <tr>
 <td class="register">HL</td>
@@ -119,22 +122,22 @@ Used by the routines at <a href="A6D5.html">Player_Name</a>, <a href="A8D4.html"
 </td>
 </tr>
 <tr>
-<td class="asm-label">Concealer</td>
+<td class="asm-label">Draw_Underline</td>
 <td class="address-2"><span id="a895"></span>A895</td>
 <td class="instruction">LD (HL),$FF</td>
-<td class="comment-1" rowspan="1">Write FF to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Draw the line across this character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a897"></span>A897</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a898"></span>A898</td>
-<td class="instruction">DJNZ <a href="A895.html#a895">Concealer</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="A895.html">Concealer</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="A895.html#a895">Draw_Underline</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="A895.html">Draw_Underline</a> until the line is finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,7 +158,7 @@ Next: <a href="A89B.html">A89B</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

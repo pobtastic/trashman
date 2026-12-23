@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -86,7 +86,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="CAB3.html">CAB3</a>
+Prev: <a href="CAEF.html">CAEF</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#cb0a">Map</a></td>
 <td class="next">
@@ -94,13 +94,16 @@ Next: <a href="CB22.html">CB22</a>
 </td>
 </tr>
 </table>
-<div class="description">CB0A: Print Bonus/ Score</div>
+<div class="description">CB0A: Print Bonus And Score</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Prints the time left, which is also the bonus, and the active player's score.
 </div>
 </div>
 </td>
@@ -119,41 +122,30 @@ Print the current "Bonus" value.
 <td class="asm-label">Print_Bonus</td>
 <td class="address-2"><span id="cb0a"></span>CB0A</td>
 <td class="instruction">LD B,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=02 (number of characters stored for <a href="C272.html">Time_Remaining</a>).</td>
+<td class="comment-1" rowspan="1">The bonus is 02 bytes long.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb0c"></span>CB0C</td>
 <td class="instruction">LD DE,$403B</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=403B (screen buffer location).</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="cb0f"></span>
-<div class="comments">
-<div class="paragraph">
-Work backwards - the data is stored back-to-front e.g. 5002 for outputting "250".
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=403B (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb0f"></span>CB0F</td>
 <td class="instruction">LD HL,$C272</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="C272.html">Time_Remaining</a>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the last byte of <a href="C272.html">Time_Remaining</a>, which has the highest digits.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb12"></span>CB12</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb13"></span>CB13</td>
-<td class="instruction">CALL <a href="CAB3.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CAB3.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="CAB3.html">PrintNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CAB3.html">PrintNumber</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -169,7 +161,7 @@ Print the current score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb16"></span>CB16</td>
 <td class="instruction">LD DE,$4020</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4020 (screen buffer location).</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=4020 (screen buffer).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -178,6 +170,9 @@ Print the current score.
 <div class="paragraph">
 This entry point is used by the routine at <a href="A8D4.html">Handler_NewsFlash</a>.
 </div>
+<div class="paragraph">
+<a href="A8D4.html">Handler_NewsFlash</a> calls this directly, to print the score in the news flash.
+</div>
 </div>
 </td>
 </tr>
@@ -185,19 +180,19 @@ This entry point is used by the routine at <a href="A8D4.html">Handler_NewsFlash
 <td class="asm-label">Print_Score</td>
 <td class="address-2"><span id="cb19"></span>CB19</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03 (number of characters in the players score).</td>
+<td class="comment-1" rowspan="1">The score is 03 bytes long.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb1b"></span>CB1B</td>
 <td class="instruction">LD HL,$CB98</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="CB96.html#cb98">CB98</a> (last digit of <a href="CB96.html">ActivePlayer_Score</a>).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last byte of <a href="CB96.html">ActivePlayer_Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb1e"></span>CB1E</td>
-<td class="instruction">CALL <a href="CAB3.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CAB3.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="CAB3.html">PrintNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CAB3.html">PrintNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,7 +204,7 @@ This entry point is used by the routine at <a href="A8D4.html">Handler_NewsFlash
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="CAB3.html">CAB3</a>
+Prev: <a href="CAEF.html">CAEF</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#cb0a">Map</a></td>
 <td class="next">
@@ -218,7 +213,7 @@ Next: <a href="CB22.html">CB22</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

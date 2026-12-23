@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,58 +102,50 @@ Next: <a href="A9EF.html">A9EF</a>
 <div class="paragraph">
 Used by the routines at <a href="A590.html">GameEntryPoint</a> and <a href="A62E.html">Handler_Fired</a>.
 </div>
+<div class="paragraph">
+Makes the other player active.
 </div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">The carry flag is set if this player is still in play</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
 <td class="asm-label">Handler_SwitchPlayers</td>
 <td class="address-2"><span id="a9d4"></span>A9D4</td>
 <td class="instruction">LD A,($AB8A)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="AB8A.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="AB8A.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9d7"></span>A9D7</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip bit 4.</td>
+<td class="comment-1" rowspan="1">Flip bit 4 (the active player).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9d9"></span>A9D9</td>
 <td class="instruction">LD ($AB8A),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="AB8A.html">Game_Flags</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a9dc"></span>
-<div class="comments">
-<div class="paragraph">
-Default to using 1UP.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Write the result back to *<a href="AB8A.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9dc"></span>A9DC</td>
 <td class="instruction">LD HL,$AB80</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB7E.html#ab80">1UP_Lives</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a9df"></span>
-<div class="comments">
-<div class="paragraph">
-Who is in play, is it 1UP or 2UP?
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AB7E.html#ab80">1UP_Lives</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9df"></span>A9DF</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="A9D4.html#a9e6">Handler_SwitchPlayers_Write</a> if this is player one.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A9D4.html#a9e6">Handler_SwitchPlayers_Write</a> if player one is now active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -161,38 +153,28 @@ Who is in play, is it 1UP or 2UP?
 <td class="instruction">JR Z,<a href="A9D4.html#a9e6">Handler_SwitchPlayers_Write</a></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="a9e3"></span>
-<div class="comments">
-<div class="paragraph">
-Else, use 2UP.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9e3"></span>A9E3</td>
 <td class="instruction">LD HL,$AB85</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB7E.html#ab85">2UP_Lives</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AB7E.html#ab85">2UP_Lives</a> instead.</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_SwitchPlayers_Write</td>
 <td class="address-2"><span id="a9e6"></span>A9E6</td>
 <td class="instruction">LD ($AB7E),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="AB7E.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="AB7E.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9e9"></span>A9E9</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> left (with carry).</td>
+<td class="comment-1" rowspan="1">Move the "2UP in play" flag into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9ea"></span>A9EA</td>
 <td class="instruction">BIT 5,A</td>
-<td class="comment-1" rowspan="2">Return if bit 5 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="2">Return if player two is now active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,7 +185,7 @@ Else, use 2UP.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9ed"></span>A9ED</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> left (with carry).</td>
+<td class="comment-1" rowspan="1">Move the "1UP in play" flag into the carry flag instead.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -224,7 +206,7 @@ Next: <a href="A9EF.html">A9EF</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

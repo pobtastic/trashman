@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,6 +102,9 @@ Next: <a href="43140.html">43140</a>
 <div class="paragraph">
 Used by the routine at <a href="42709.html">Player_Name</a>.
 </div>
+<div class="paragraph">
+Swaps between "NO" and "YES" when up or down is pressed, until "fire" is pressed.
+</div>
 </div>
 </td>
 </tr>
@@ -112,70 +115,40 @@ Used by the routine at <a href="42709.html">Player_Name</a>.
 <td class="comment-1" rowspan="1">Call <a href="42987.html">Handler_Debounce_Controls</a>.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43100"></span>
-<div class="comments">
-<div class="paragraph">
-Produce a short pause.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label">Controller_Yes_No_Loop</td>
 <td class="address-2"><span id="43100"></span>43100</td>
 <td class="instruction">LD B,10</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=10.</td>
+<td class="comment-1" rowspan="1">Set a counter for a pause of 10 frames.</td>
 </tr>
 <tr>
 <td class="asm-label">Controller_Yes_No_Pause</td>
 <td class="address-2"><span id="43102"></span>43102</td>
 <td class="instruction">HALT</td>
-<td class="comment-1" rowspan="1">Halt operation (suspend CPU until the next interrupt).</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43103"></span>43103</td>
 <td class="instruction">DJNZ <a href="43097.html#43102">Controller_Yes_No_Pause</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="43097.html#43102">Controller_Yes_No_Pause</a> until counter is zero.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43105"></span>
-<div class="comments">
-<div class="paragraph">
-Fetch player input.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="43097.html#43102">Controller_Yes_No_Pause</a> until the pause is over.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43105"></span>43105</td>
-<td class="instruction">CALL <a href="46779.html">Handler_Controls</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46779.html">Handler_Controls</a>.</td>
+<td class="instruction">CALL <a href="46779.html">Read_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46779.html">Read_Controls</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43108"></span>43108</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43109"></span>
-<div class="comments">
-<div class="paragraph">
-Was "up" pressed?
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Fetch the control response.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43109"></span>43109</td>
 <td class="instruction">CP 24</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43097.html#43122">Controller_Yes_No_Action</a> if <span class="register">A</span> is 24.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43097.html#43122">Controller_Yes_No_Action</a> if "up" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,20 +156,10 @@ Was "up" pressed?
 <td class="instruction">JR Z,<a href="43097.html#43122">Controller_Yes_No_Action</a></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43113"></span>
-<div class="comments">
-<div class="paragraph">
-Was "down" pressed?
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43113"></span>43113</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43097.html#43122">Controller_Yes_No_Action</a> if <span class="register">A</span> is 8.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43097.html#43122">Controller_Yes_No_Action</a> if "down" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -204,35 +167,15 @@ Was "down" pressed?
 <td class="instruction">JR Z,<a href="43097.html#43122">Controller_Yes_No_Action</a></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43117"></span>
-<div class="comments">
-<div class="paragraph">
-Was "fire" <em>not</em> pressed?
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43117"></span>43117</td>
 <td class="instruction">CP 128</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43097.html#43100">Controller_Yes_No_Loop</a> if <span class="register">A</span> is not 128.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43097.html#43100">Controller_Yes_No_Loop</a> if "fire" wasn't pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43119"></span>43119</td>
 <td class="instruction">JR NZ,<a href="43097.html#43100">Controller_Yes_No_Loop</a></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43121"></span>
-<div class="comments">
-<div class="paragraph">
-Pressing "fire" exits/ sets the value.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,7 +188,7 @@ Pressing "fire" exits/ sets the value.
 <span id="43122"></span>
 <div class="comments">
 <div class="paragraph">
-Flip bit 5 of <span class="register">A</span> (32) using XOR with *<a href="43914.html">Game_Flags</a>.
+Change the answer.
 </div>
 </div>
 </td>
@@ -254,7 +197,7 @@ Flip bit 5 of <span class="register">A</span> (32) using XOR with *<a href="4391
 <td class="asm-label">Controller_Yes_No_Action</td>
 <td class="address-2"><span id="43122"></span>43122</td>
 <td class="instruction">LD HL,43914</td>
-<td class="comment-1" rowspan="4">Flip bit 5 of <a href="43914.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="4">Flip the "two player game" flag in *<a href="43914.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -272,16 +215,6 @@ Flip bit 5 of <span class="register">A</span> (32) using XOR with *<a href="4391
 <td class="instruction">LD (HL),A</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43129"></span>
-<div class="comments">
-<div class="paragraph">
-Update the text on the screen to reflect the players choice.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43129"></span>43129</td>
 <td class="instruction">CALL <a href="43140.html">Handler_Yes_No</a></td>
@@ -291,13 +224,12 @@ Update the text on the screen to reflect the players choice.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43132"></span>43132</td>
 <td class="instruction">LD BC,128</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0128.</td>
+<td class="comment-1" rowspan="2">Call <a href="42997.html#43006">Play_SelectTone_Pitch</a> with a pitch of 0128.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43135"></span>43135</td>
-<td class="instruction">CALL <a href="42997.html#43006">PressAnyKey_1</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42997.html#43006">PressAnyKey_1</a>.</td>
+<td class="instruction">CALL <a href="42997.html#43006">Play_SelectTone_Pitch</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -318,7 +250,7 @@ Next: <a href="43140.html">43140</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

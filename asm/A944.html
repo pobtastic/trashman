@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,6 +102,9 @@ Next: <a href="A97A.html">A97A</a>
 <div class="paragraph">
 Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 </div>
+<div class="paragraph">
+Sets everything up for the active player's next street.
+</div>
 </div>
 </td>
 </tr>
@@ -109,97 +112,71 @@ Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 <td class="asm-label">InitialiseStreet</td>
 <td class="address-2"><span id="a944"></span>A944</td>
 <td class="instruction">LD HL,($AB7E)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="AB7E.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Fetch the active player's level, using *<a href="AB7E.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a947"></span>A947</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a948"></span>
-<div class="comments">
-<div class="paragraph">
-Fetch the active players level.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a948"></span>A948</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a949"></span>
-<div class="comments">
-<div class="paragraph">
-Point to the active players score.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a949"></span>A949</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="4">Copy the active player's score to <a href="CB96.html">ActivePlayer_Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a94a"></span>A94A</td>
+<td class="instruction">LD DE,$CB96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a94d"></span>A94D</td>
+<td class="instruction">LD BC,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a950"></span>A950</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a952"></span>A952</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Copy the level into <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
-<span id="a94a"></span>
+<span id="a953"></span>
 <div class="comments">
 <div class="paragraph">
-Copy the players score to the active players score memory location.
+From level 0A onwards, returning a bin can wake up the dog.
 </div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="a94a"></span>A94A</td>
-<td class="instruction">LD DE,$CB96</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="CB96.html">ActivePlayer_Score</a>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="a94d"></span>A94D</td>
-<td class="instruction">LD BC,$0003</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0003.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="a950"></span>A950</td>
-<td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy <span class="register">HL</span> to <span class="register">DE</span> 0003 times.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="a952"></span>A952</td>
-<td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=current level.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="a953"></span>A953</td>
 <td class="instruction">LD HL,$BA6A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B724.html#ba69">BA6A</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="B724.html#ba69">BA6A</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a956"></span>A956</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a958"></span>A958</td>
 <td class="instruction">CP $0A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="A944.html#a95e">InitialiseStreet_Max</a> if <span class="register">A</span> is lower than 0A.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A944.html#a95e">InitialiseStreet_Max</a> if the level is lower than 0A.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -210,14 +187,14 @@ Copy the players score to the active players score memory location.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a95c"></span>A95C</td>
 <td class="instruction">LD (HL),$08</td>
-<td class="comment-1" rowspan="1">Write 08 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write 08 to *<a href="B724.html#ba69">BA6A</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a95e"></span>
 <div class="comments">
 <div class="paragraph">
-Create an offset in <span class="register">DE</span> for the current level.
+Use the level as an offset into the table of levels.
 </div>
 </div>
 </td>
@@ -226,65 +203,50 @@ Create an offset in <span class="register">DE</span> for the current level.
 <td class="asm-label">InitialiseStreet_Max</td>
 <td class="address-2"><span id="a95e"></span>A95E</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at the entry in <a href="B073.html">Table_Levels</a> for this level.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a960"></span>A960</td>
 <td class="instruction">LD IX,$B073</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="B073.html">Table_Levels</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a964"></span>A964</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a966"></span>
-<div class="comments">
-<div class="paragraph">
-Fetch the pointer to the level data.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a966"></span>A966</td>
 <td class="instruction">LD L,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the level data.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a969"></span>A969</td>
 <td class="instruction">LD H,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a96c"></span>A96C</td>
 <td class="instruction">LD DE,$C270</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C270.html">String_NumberOfBins</a>.</td>
+<td class="comment-1" rowspan="3">Copy 0217 bytes of level data to <a href="C270.html">String_NumberOfBins</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a96f"></span>A96F</td>
 <td class="instruction">LD BC,$0217</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0217.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a972"></span>A972</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy all the level data to the active game, starting from <a href="C270.html">String_NumberOfBins</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a974"></span>A974</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Write 00 to <a href="B008.html">Flag_GameOver</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="B008.html">Flag_GameOver</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -310,7 +272,7 @@ Next: <a href="A97A.html">A97A</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

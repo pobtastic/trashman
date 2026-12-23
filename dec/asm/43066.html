@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,7 +94,7 @@ Next: <a href="43097.html">43097</a>
 </td>
 </tr>
 </table>
-<div class="description">43066: Routine at A83A</div>
+<div class="description">43066: Display Player Name</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,105 +102,107 @@ Next: <a href="43097.html">43097</a>
 <div class="paragraph">
 Used by the routines at <a href="42892.html">Controller_NameSelect</a> and <a href="43020.html">Handler_NameSelect_Up</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43066"></span>
-<div class="comments">
 <div class="paragraph">
-Who is in play, is it 1UP or 2UP?
+Prints the name being entered, and underlines the current letter.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to <a href="43914.html">Game_Flags</a></td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Display_PlayerName</td>
 <td class="address-2"><span id="43066"></span>43066</td>
 <td class="instruction">BIT 4,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 4 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Test whether player two is active.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43068"></span>
-<div class="comments">
-<div class="paragraph">
-Default to using the 1UP name.
-</div>
-</div>
-</td>
-</tr>
-<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43068"></span>43068</td>
 <td class="instruction">LD HL,44198</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44198">Name_1UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44198">Name_1UP</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43071"></span>43071</td>
-<td class="instruction">JR Z,<a href="43066.html#43076">43076</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43066.html#43076">43076</a> if this is player one.</td>
+<td class="instruction">JR Z,<a href="43066.html#43076">Display_PlayerName_Print</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43066.html#43076">Display_PlayerName_Print</a> if player one is active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43073"></span>43073</td>
+<td class="instruction">LD HL,44231</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44231">Name_2UP</a> instead.</td>
+</tr>
+<tr>
+<td class="asm-label">Display_PlayerName_Print</td>
+<td class="address-2"><span id="43076"></span>43076</td>
+<td class="instruction">LD DE,18647</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print the name at 18647 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43079"></span>43079</td>
+<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
-<span id="43073"></span>
+<span id="43082"></span>
 <div class="comments">
 <div class="paragraph">
-Else, use the name for 2UP.
+The letter counter counts down, so take it away from the end of the name.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-1"><span id="43073"></span>43073</td>
-<td class="instruction">LD HL,44231</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44231">Name_2UP</a>.</td>
-</tr>
-<tr>
-<td class="address-2"><span id="43076"></span>43076</td>
-<td class="instruction">LD DE,18647</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=18647 (screen buffer location).</td>
-</tr>
-<tr>
-<td class="address-1"><span id="43079"></span>43079</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
-</tr>
-<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43082"></span>43082</td>
 <td class="instruction">LD A,(43914)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="43914.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="43914.html">Game_Flags</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43085"></span>43085</td>
 <td class="instruction">AND %00001111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3 (the letter counter).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43087"></span>43087</td>
 <td class="instruction">LD HL,20447</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=20447 (screen buffer location).</td>
+<td class="comment-1" rowspan="4">Subtract this from 20447 (screen buffer).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43090"></span>43090</td>
 <td class="instruction">SUB L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43091"></span>43091</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">NEG.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43093"></span>43093</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43094"></span>43094</td>
 <td class="instruction">LD (HL),255</td>
-<td class="comment-1" rowspan="1">Write 255 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Underline the letter.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43096"></span>43096</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -218,7 +220,7 @@ Next: <a href="43097.html">43097</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

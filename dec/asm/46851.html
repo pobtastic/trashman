@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,15 +94,18 @@ Next: <a href="46884.html">46884</a>
 </td>
 </tr>
 </table>
-<div class="description">46851: Handler: Controls Interface 2 Joystick</div>
+<div class="description">46851: Read Interface 2 Joystick</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Reads an Interface 2 joystick, which shows up as key presses. The responses are the same as for <a href="46783.html">Read_Keyboard</a>.
 </div>
-<table class="input">
-<tr class="asm-input-header">
-<th colspan="2">Input</th>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
 </tr>
 <tr>
 <td class="register">E</td>
@@ -112,7 +115,7 @@ Next: <a href="46884.html">46884</a>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Controls_Interface2</td>
+<td class="asm-label">Read_InterfaceTwoJoystick</td>
 <td class="address-2"><span id="46851"></span>46851</td>
 <td class="instruction">LD BC,61438</td>
 <td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
@@ -143,26 +146,16 @@ Next: <a href="46884.html">46884</a>
 <td class="instruction">IN A,(C)</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46856"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "left" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46856"></span>46856</td>
 <td class="instruction">LD E,16</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=16.</td>
+<td class="comment-1" rowspan="1">Set the response to 16 ("left").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46858"></span>46858</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="2">Return if "6" (left) was pressed.</td>
+<td class="comment-1" rowspan="2">Return if "6" (left) is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -170,26 +163,16 @@ Handles "left" action.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46861"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "right" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46861"></span>46861</td>
 <td class="instruction">LD E,0</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=0.</td>
+<td class="comment-1" rowspan="1">Set the response to 0 ("right").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46863"></span>46863</td>
 <td class="instruction">BIT 3,A</td>
-<td class="comment-1" rowspan="2">Return if "7" (right) was pressed.</td>
+<td class="comment-1" rowspan="2">Return if "7" (right) is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,26 +180,16 @@ Handles "right" action.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46866"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "down" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46866"></span>46866</td>
 <td class="instruction">LD E,8</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=8.</td>
+<td class="comment-1" rowspan="1">Set the response to 8 ("down").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46868"></span>46868</td>
 <td class="instruction">BIT 2,A</td>
-<td class="comment-1" rowspan="2">Return if "8" (down) was pressed.</td>
+<td class="comment-1" rowspan="2">Return if "8" (down) is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -224,26 +197,16 @@ Handles "down" action.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46871"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "up" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46871"></span>46871</td>
 <td class="instruction">LD E,24</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=24.</td>
+<td class="comment-1" rowspan="1">Set the response to 24 ("up").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46873"></span>46873</td>
 <td class="instruction">BIT 1,A</td>
-<td class="comment-1" rowspan="2">Return if "9" (up) was pressed.</td>
+<td class="comment-1" rowspan="2">Return if "9" (up) is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -251,26 +214,16 @@ Handles "up" action.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46876"></span>
-<div class="comments">
-<div class="paragraph">
-Handles "fire" action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46876"></span>46876</td>
 <td class="instruction">LD E,128</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=128.</td>
+<td class="comment-1" rowspan="1">Set the response to 128 ("fire").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46878"></span>46878</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Return if "0" (fire) was pressed.</td>
+<td class="comment-1" rowspan="2">Return if "0" (fire) is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -278,20 +231,10 @@ Handles "fire" action.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="46881"></span>
-<div class="comments">
-<div class="paragraph">
-Handle no action.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46881"></span>46881</td>
 <td class="instruction">LD E,192</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=192.</td>
+<td class="comment-1" rowspan="1">Set the response to 192 ("no action").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -312,7 +255,7 @@ Next: <a href="46884.html">46884</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

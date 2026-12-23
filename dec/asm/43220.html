@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,6 +101,9 @@ Next: <a href="43332.html">43332</a>
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="42542.html">Handler_Fired</a>.
+</div>
+<div class="paragraph">
+Reports that Trashman has been killed.
 </div>
 </div>
 </td>
@@ -131,44 +134,40 @@ Print "NEWS FLASH".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43226"></span>43226</td>
 <td class="instruction">LD HL,44320</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44320.html">Messaging_NewsFlash_1</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="45185.html">PrintString</a> print <a href="44320.html">Messaging_NewsFlash_Title</a> at 18475 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43229"></span>43229</td>
 <td class="instruction">LD DE,18475</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=18475 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43232"></span>43232</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43235"></span>43235</td>
 <td class="instruction">LD HL,18507</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=18507 (screen buffer location).</td>
+<td class="comment-1" rowspan="3">Underline the title, using <a href="43157.html">Draw_Underline</a> for 10 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43238"></span>43238</td>
 <td class="instruction">LD B,10</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43240"></span>43240</td>
-<td class="instruction">CALL <a href="43157.html">Concealer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="43157.html">Concealer</a>.</td>
+<td class="instruction">CALL <a href="43157.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43243"></span>
 <div class="comments">
 <div class="paragraph">
-Print "Trashman killed in".
+Print "Trashman killed in ".
 </div>
 </div>
 </td>
@@ -177,26 +176,24 @@ Print "Trashman killed in".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43243"></span>43243</td>
 <td class="instruction">LD HL,44331</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44320.html#44331">Messaging_NewsFlash_2</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="45185.html">PrintString</a> print <a href="44320.html#44331">Messaging_NewsFlash_TrashmanKilled</a> at 18528 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43246"></span>43246</td>
 <td class="instruction">LD DE,18528</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=18528 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43249"></span>43249</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43252"></span>
 <div class="comments">
 <div class="paragraph">
-Prints the current road name.
+Print the current street name.
 </div>
 </div>
 </td>
@@ -205,20 +202,19 @@ Prints the current road name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43252"></span>43252</td>
 <td class="instruction">LD HL,49792</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="49792.html">Messaging_RoadName</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="49792.html">Messaging_RoadName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43255"></span>43255</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43258"></span>
 <div class="comments">
 <div class="paragraph">
-Print "Nominee for TRASHMAN of the YEAR" if the score is on the scoreboard.
+Print "Nominee for TRASHMAN of the YEAR" if the score is on the High Score table.
 </div>
 </div>
 </td>
@@ -227,25 +223,25 @@ Print "Nominee for TRASHMAN of the YEAR" if the score is on the scoreboard.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43258"></span>43258</td>
 <td class="instruction">LD DE,18560</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=18560 (screen buffer location).</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=18560 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43261"></span>43261</td>
 <td class="instruction">LD HL,44351</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44320.html#44351">Messaging_NewsFlash_3</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44320.html#44351">Messaging_NewsFlash_Nominee</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43264"></span>43264</td>
 <td class="instruction">LD A,(43914)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="43914.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="43914.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43267"></span>43267</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Call <a href="45185.html">PrintString</a> if the score is on the scoreboard.</td>
+<td class="comment-1" rowspan="2">Call <a href="45185.html">PrintString</a> if the score is on the High Score table.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,51 +262,30 @@ Print "Fred Scrunge, (".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43272"></span>43272</td>
 <td class="instruction">LD HL,44384</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44320.html#44384">Messaging_NewsFlash_4</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="44320.html#44384">Messaging_NewsFlash_FredScrunge</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43275"></span>43275</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43278"></span>
-<div class="comments">
-<div class="paragraph">
-Default to using the 1UP name.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43278"></span>43278</td>
 <td class="instruction">LD HL,44198</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44198">Name_1UP</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43281"></span>
-<div class="comments">
-<div class="paragraph">
-Who is in play, is it 1UP or 2UP?
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44198">Name_1UP</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43281"></span>43281</td>
 <td class="instruction">LD A,(43914)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="43914.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="43914.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43284"></span>43284</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43220.html#43291">Handler_NewsFlash_Write</a> if this is player one.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43220.html#43291">Handler_NewsFlash_Write</a> if player one is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -318,20 +293,10 @@ Who is in play, is it 1UP or 2UP?
 <td class="instruction">JR Z,<a href="43220.html#43291">Handler_NewsFlash_Write</a></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="43288"></span>
-<div class="comments">
-<div class="paragraph">
-Else, use the name for 2UP.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43288"></span>43288</td>
 <td class="instruction">LD HL,44231</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44175.html#44231">Name_2UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44231">Name_2UP</a> instead.</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_NewsFlash_Write</td>
@@ -353,13 +318,13 @@ Print "), leaves".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43294"></span>43294</td>
 <td class="instruction">LD HL,44400</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44320.html#44400">Messaging_NewsFlash_5</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44320.html#44400">Messaging_NewsFlash_Leaves</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43297"></span>43297</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move back over the ")" from the end of the name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -381,20 +346,19 @@ Print "wife, 3 kids, and        pts.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43301"></span>43301</td>
 <td class="instruction">LD HL,44410</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44320.html#44410">Messaging_NewsFlash_6</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="44320.html#44410">Messaging_NewsFlash_Family</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43304"></span>43304</td>
 <td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43307"></span>
 <div class="comments">
 <div class="paragraph">
-Move <span class="register">DE</span> to the correct screen position to print the points.
+The score goes in the gap which was left in the middle of this.
 </div>
 </div>
 </td>
@@ -403,35 +367,22 @@ Move <span class="register">DE</span> to the correct screen position to print th
 <td class="asm-label"></td>
 <td class="address-1"><span id="43307"></span>43307</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> register with the shadow <span class="register">HL</span> register.</td>
+<td class="comment-1" rowspan="4">Move the screen position back by 11 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43308"></span>43308</td>
 <td class="instruction">LD DE,65525</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=65525.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43311"></span>43311</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43312"></span>43312</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> register with the shadow <span class="register">HL</span> register.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="43313"></span>
-<div class="comments">
-<div class="paragraph">
-Print the players points.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -442,8 +393,18 @@ Print the players points.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43316"></span>43316</td>
-<td class="instruction">CALL <a href="42997.html">PressAnyKey</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42997.html">PressAnyKey</a>.</td>
+<td class="instruction">CALL <a href="42997.html">Press_Fire</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42997.html">Press_Fire</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43319"></span>
+<div class="comments">
+<div class="paragraph">
+Put the colours back to normal.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -455,24 +416,18 @@ Print the players points.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43322"></span>43322</td>
 <td class="instruction">LD A,48</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=48 (INK:
-BLACK,
-PAPER:
-YELLOW
-
-).</td>
+<td class="comment-1" rowspan="2">Call <a href="42834.html#42853">Colour_TopAndBottomLines</a> with INK:BLACK, PAPER:YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43324"></span>43324</td>
-<td class="instruction">CALL <a href="42834.html#42853">PrepareAttributeBuffer_0</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42834.html#42853">PrepareAttributeBuffer_0</a>.</td>
+<td class="instruction">CALL <a href="42834.html#42853">Colour_TopAndBottomLines</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43327"></span>43327</td>
 <td class="instruction">LD A,6</td>
-<td class="comment-1" rowspan="2">Set border colour to YELLOW.</td>
+<td class="comment-1" rowspan="2">Set the border colour to YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -498,7 +453,7 @@ Next: <a href="43332.html">43332</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

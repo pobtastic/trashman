@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Routine at 59619</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Routine at 59619. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Routine at 59619" />
+<meta property="og:description" content="Trashman: Routine at 59619. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/59619.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/59619.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Routine at 59619",
+"name": "Trashman: Routine at 59619",
+"description": "Trashman: Routine at 59619. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/59619.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59619"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/59619.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59456.html">59456</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59619">Map</a></td>
+<td class="next">
+Next: <a href="59653.html">59653</a>
+</td>
+</tr>
+</table>
+<div class="description">59619: Find Tape Edges</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="59456.html">Load_Game</a>.
+</div>
+<div class="paragraph">
+Waits for the tape signal to change, and flips the border colour when it does. This is the same as the ROM's <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/1507.html">LD-EDGE-2</a> routine.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Starting value for the timer</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Previous signal (bit 5) and the border colour (bits 0-2)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Timer value when the edge was found</td>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">The carry flag is set if an edge was found</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59619"></span>
+<div class="comments">
+<div class="paragraph">
+Starting from here finds two edges.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdges</td>
+<td class="address-2"><span id="59619"></span>59619</td>
+<td class="instruction">CALL <a href="59619.html#59623">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="59619.html#59623">Find_TapeEdge</a> and return if there wasn't an edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59622"></span>59622</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59623"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="59456.html">Load_Game</a>.
+</div>
+<div class="paragraph">
+Starting from here finds one edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdge</td>
+<td class="address-2"><span id="59623"></span>59623</td>
+<td class="instruction">LD A,22</td>
+<td class="comment-1" rowspan="1">Set a counter for a short pause.</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdge_Pause</td>
+<td class="address-2"><span id="59625"></span>59625</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the pause counter by one and loop back to <a href="59619.html#59625">Find_TapeEdge_Pause</a> until the pause is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59626"></span>59626</td>
+<td class="instruction">JR NZ,<a href="59619.html#59625">Find_TapeEdge_Pause</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59628"></span>59628</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdge_Loop</td>
+<td class="address-2"><span id="59629"></span>59629</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="2">Increment the timer by one and return if it has run out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59630"></span>59630</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59631"></span>59631</td>
+<td class="instruction">LD A,127</td>
+<td class="comment-1" rowspan="2">Read the tape signal, along with the BREAK key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59633"></span>59633</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59635"></span>59635</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="2">Return if BREAK is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59636"></span>59636</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59637"></span>59637</td>
+<td class="instruction">XOR C</td>
+<td class="comment-1" rowspan="1">Compare the signal with the previous one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59638"></span>59638</td>
+<td class="instruction">AND %00100000</td>
+<td class="comment-1" rowspan="1">Keep only bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59640"></span>59640</td>
+<td class="instruction">JR Z,<a href="59619.html#59629">Find_TapeEdge_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="59619.html#59629">Find_TapeEdge_Loop</a> if the signal hasn't changed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59642"></span>
+<div class="comments">
+<div class="paragraph">
+An edge has been found.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59642"></span>59642</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Flip the signal and the border colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59643"></span>59643</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59644"></span>59644</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59645"></span>59645</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 (the border colour).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59647"></span>59647</td>
+<td class="instruction">OR %00001000</td>
+<td class="comment-1" rowspan="1">Set bit 3 to keep the microphone off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59649"></span>59649</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Set the border colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59651"></span>59651</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag to show that an edge was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59652"></span>59652</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59456.html">59456</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59619">Map</a></td>
+<td class="next">
+Next: <a href="59653.html">59653</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../../asm/E8E3.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

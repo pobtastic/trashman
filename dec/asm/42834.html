@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,7 +94,7 @@ Next: <a href="42878.html">42878</a>
 </td>
 </tr>
 </table>
-<div class="description">42834: Prepare Attribute Buffer</div>
+<div class="description">42834: Prepare News Flash Screen</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,15 +102,8 @@ Next: <a href="42878.html">42878</a>
 <div class="paragraph">
 Used by the routine at <a href="43220.html">Handler_NewsFlash</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="42834"></span>
-<div class="comments">
 <div class="paragraph">
-Todo ...
+Turns the screen black for the news flash.
 </div>
 </div>
 </td>
@@ -119,37 +112,33 @@ Todo ...
 <td class="asm-label">PrepareAttributeBuffer</td>
 <td class="address-2"><span id="42834"></span>42834</td>
 <td class="instruction">LD HL,22784</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22784.</td>
+<td class="comment-1" rowspan="5">Write INK:WHITE, PAPER:BLACK to 256 bytes from 22784 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42837"></span>42837</td>
 <td class="instruction">LD DE,22785</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=22785.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42840"></span>42840</td>
 <td class="instruction">LD BC,255</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0255.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42843"></span>42843</td>
 <td class="instruction">LD (HL),7</td>
-<td class="comment-1" rowspan="1">Write 7 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42845"></span>42845</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy <span class="register">HL</span> to <span class="register">DE</span> 0255 more times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42847"></span>42847</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Set the border to black.</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +149,7 @@ Todo ...
 <td class="asm-label"></td>
 <td class="address-1"><span id="42851"></span>42851</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="1">Use INK:BLACK, PAPER:BLACK for the lines at the top and the bottom.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -169,68 +158,63 @@ Todo ...
 <div class="paragraph">
 This entry point is used by the routine at <a href="43220.html">Handler_NewsFlash</a>.
 </div>
+<div class="paragraph">
+Colour the top two lines and the bottom two lines. <a href="43220.html">Handler_NewsFlash</a> also uses this to put them back to normal.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrepareAttributeBuffer_0</td>
+<td class="asm-label">Colour_TopAndBottomLines</td>
 <td class="address-2"><span id="42853"></span>42853</td>
 <td class="instruction">LD HL,22528</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22528.</td>
+<td class="comment-1" rowspan="5">Write the colour to 64 bytes from 22528 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42856"></span>42856</td>
 <td class="instruction">LD DE,22529</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=22529.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42859"></span>42859</td>
 <td class="instruction">LD BC,63</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0063.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42862"></span>42862</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42863"></span>42863</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy <span class="register">HL</span> to <span class="register">DE</span> 0063 more times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42865"></span>42865</td>
 <td class="instruction">LD HL,23232</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=23232.</td>
+<td class="comment-1" rowspan="5">Write the colour to 64 bytes from 23232 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42868"></span>42868</td>
 <td class="instruction">LD DE,23233</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=23553.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42871"></span>42871</td>
 <td class="instruction">LD BC,63</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0063.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42874"></span>42874</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42875"></span>42875</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy <span class="register">HL</span> to <span class="register">DE</span> 0255 more times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -251,7 +235,7 @@ Next: <a href="42878.html">42878</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

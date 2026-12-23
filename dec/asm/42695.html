@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,7 +94,7 @@ Next: <a href="42709.html">42709</a>
 </td>
 </tr>
 </table>
-<div class="description">42695: Handler: Debounce Space</div>
+<div class="description">42695: Quit Name Entry</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,11 +102,14 @@ Next: <a href="42709.html">42709</a>
 <div class="paragraph">
 Used by the routine at <a href="42892.html">Controller_NameSelect</a>.
 </div>
+<div class="paragraph">
+Goes back to the menu if "SPACE" is pressed while a name is being entered.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_DebounceSpace</td>
+<td class="asm-label">Quit_NameEntry</td>
 <td class="address-2"><span id="42695"></span>42695</td>
 <td class="instruction">LD BC,32766</td>
 <td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
@@ -148,10 +151,20 @@ Used by the routine at <a href="42892.html">Controller_NameSelect</a>.
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="42703"></span>
+<div class="comments">
+<div class="paragraph">
+This misses the return address for <a href="42709.html">Player_Name</a>, so two bytes of the stack are lost each time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="42703"></span>42703</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="3">Clear the call stack.</td>
+<td class="comment-1" rowspan="3">Discard the last three values from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,7 +195,7 @@ Next: <a href="42709.html">42709</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

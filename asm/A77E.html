@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -100,17 +100,10 @@ Next: <a href="A78C.html">A78C</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A89B.html">Handler_StreetIntroduction</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="A99F.html">FinishedStreet</a>, <a href="A9EF.html">Print_YoureFired</a>, <a href="AA33.html">FiredScreen</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Messaging_GameOver</a>.
+Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A89B.html">Handler_StreetIntroduction</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="A99F.html">FinishedStreet</a>, <a href="A9EF.html">Print_SlowWarning</a>, <a href="AA33.html">FiredScreen</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Print_Diploma</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a77e"></span>
-<div class="comments">
 <div class="paragraph">
-Writes 00 to the middle screen area.
+Clears the middle third of the screen.
 </div>
 </div>
 </td>
@@ -119,31 +112,27 @@ Writes 00 to the middle screen area.
 <td class="asm-label">BlankMiddleScreenBuffer</td>
 <td class="address-2"><span id="a77e"></span>A77E</td>
 <td class="instruction">LD HL,$4800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=4800.</td>
+<td class="comment-1" rowspan="5">Write 00 to 0800 bytes from 4800 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a781"></span>A781</td>
 <td class="instruction">LD DE,$4801</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4801.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a784"></span>A784</td>
 <td class="instruction">LD BC,$07FF</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=07FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a787"></span>A787</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a789"></span>A789</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy <span class="register">HL</span> to <span class="register">DE</span> 07FF more times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,7 +153,7 @@ Next: <a href="A78C.html">A78C</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

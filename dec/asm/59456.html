@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Routine at 59456</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Routine at 59456. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Routine at 59456" />
+<meta property="og:description" content="Trashman: Routine at 59456. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/59456.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/59456.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Routine at 59456",
+"name": "Trashman: Routine at 59456",
+"description": "Trashman: Routine at 59456. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/59456.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59456"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/59456.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59136.html">59136</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59456">Map</a></td>
+<td class="next">
+Next: <a href="59619.html">59619</a>
+</td>
+</tr>
+</table>
+<div class="description">59456: Load Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Loads the game from tape. It's an altered copy of the ROM's <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/1366.html">LD-BYTES</a> routine, which has some simple protection added: every byte has bit 7 flipped, and is stored by pushing it onto the stack. This means that the game loads backwards, from <a href="59136.html">59136</a> down to <a href="31424.html#32753">32753</a>.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">The carry flag is set if the game loaded properly</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59456"></span>
+<div class="comments">
+<div class="paragraph">
+These are the usual inputs for the ROM routine. The address in <span class="register">IX</span> isn't used, as the data goes onto the stack instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game</td>
+<td class="address-2"><span id="59456"></span>59456</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">Set the flag byte to 255 (a data block).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59458"></span>59458</td>
+<td class="instruction">LD DE,26384</td>
+<td class="comment-1" rowspan="1">Set the length to 26384 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59461"></span>59461</td>
+<td class="instruction">LD IX,32768</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="32768.html">Graphics_HouseTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59465"></span>59465</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag, to load rather than verify.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59466"></span>59466</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="12">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59467"></span>59467</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59468"></span>59468</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59469"></span>59469</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59470"></span>59470</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59471"></span>59471</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59472"></span>59472</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59473"></span>59473</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59474"></span>59474</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59475"></span>59475</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59476"></span>59476</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59477"></span>59477</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59478"></span>59478</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="3">Reset the zero flag without changing <span class="register">D</span>, and keep the flags in the shadow register.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59479"></span>59479</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59480"></span>59480</td>
+<td class="instruction">DEC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59481"></span>59481</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59482"></span>59482</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="2">Set the border colour to WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59484"></span>59484</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59486"></span>
+<div class="comments">
+<div class="paragraph">
+The ROM routine stacks an address here, to return through its code which handles the BREAK key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59486"></span>59486</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="4">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59487"></span>59487</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59488"></span>59488</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59489"></span>59489</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59490"></span>59490</td>
+<td class="instruction">IN A,(254)</td>
+<td class="comment-1" rowspan="2">Read the tape signal.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59492"></span>59492</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59493"></span>59493</td>
+<td class="instruction">AND %00100000</td>
+<td class="comment-1" rowspan="1">Keep only bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59495"></span>59495</td>
+<td class="instruction">OR %00000010</td>
+<td class="comment-1" rowspan="1">Set bit 1 for a red border.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59497"></span>59497</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep the signal and the border colour in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59498"></span>59498</td>
+<td class="instruction">CP A</td>
+<td class="comment-1" rowspan="1">Set the zero flag.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59499"></span>
+<div class="comments">
+<div class="paragraph">
+Find the start of the pilot tone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_Break</td>
+<td class="address-2"><span id="59499"></span>59499</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if BREAK was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_Start</td>
+<td class="address-2"><span id="59500"></span>59500</td>
+<td class="instruction">CALL <a href="59619.html#59623">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="59619.html#59623">Find_TapeEdge</a> and jump back to <a href="59456.html#59499">Load_Game_Break</a> if there's no signal.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59503"></span>59503</td>
+<td class="instruction">JR NC,<a href="59456.html#59499">Load_Game_Break</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59505"></span>59505</td>
+<td class="instruction">LD HL,1045</td>
+<td class="comment-1" rowspan="1">Set a counter for a pause of about a second.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_Pause</td>
+<td class="address-2"><span id="59508"></span>59508</td>
+<td class="instruction">DJNZ <a href="59456.html#59508">Load_Game_Pause</a></td>
+<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one and loop back to <a href="59456.html#59508">Load_Game_Pause</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59510"></span>59510</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="4">Decrease the pause counter by one and loop back to <a href="59456.html#59508">Load_Game_Pause</a> until the pause is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59511"></span>59511</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59512"></span>59512</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59513"></span>59513</td>
+<td class="instruction">JR NZ,<a href="59456.html#59508">Load_Game_Pause</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59515"></span>59515</td>
+<td class="instruction">CALL <a href="59619.html">Find_TapeEdges</a></td>
+<td class="comment-1" rowspan="2">Call <a href="59619.html">Find_TapeEdges</a> and jump back to <a href="59456.html#59499">Load_Game_Break</a> if the signal has gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59518"></span>59518</td>
+<td class="instruction">JR NC,<a href="59456.html#59499">Load_Game_Break</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59520"></span>
+<div class="comments">
+<div class="paragraph">
+Check that this is a steady pilot tone, by finding 0256 pairs of edges.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_Leader</td>
+<td class="address-2"><span id="59520"></span>59520</td>
+<td class="instruction">LD B,156</td>
+<td class="comment-1" rowspan="1">Set the starting value for the timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59522"></span>59522</td>
+<td class="instruction">CALL <a href="59619.html">Find_TapeEdges</a></td>
+<td class="comment-1" rowspan="2">Call <a href="59619.html">Find_TapeEdges</a> and jump back to <a href="59456.html#59499">Load_Game_Break</a> if there's no signal.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59525"></span>59525</td>
+<td class="instruction">JR NC,<a href="59456.html#59499">Load_Game_Break</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59527"></span>59527</td>
+<td class="instruction">LD A,198</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="59456.html#59500">Load_Game_Start</a> if the edges were too close together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59529"></span>59529</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59530"></span>59530</td>
+<td class="instruction">JR NC,<a href="59456.html#59500">Load_Game_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59532"></span>59532</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="2">Count this pair and loop back to <a href="59456.html#59520">Load_Game_Leader</a> until all of them have been found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59533"></span>59533</td>
+<td class="instruction">JR NZ,<a href="59456.html#59520">Load_Game_Leader</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59535"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the sync pulse, which is much shorter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_Sync</td>
+<td class="address-2"><span id="59535"></span>59535</td>
+<td class="instruction">LD B,201</td>
+<td class="comment-1" rowspan="1">Set the starting value for the timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59537"></span>59537</td>
+<td class="instruction">CALL <a href="59619.html#59623">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="59619.html#59623">Find_TapeEdge</a> and jump back to <a href="59456.html#59499">Load_Game_Break</a> if there's no signal.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59540"></span>59540</td>
+<td class="instruction">JR NC,<a href="59456.html#59499">Load_Game_Break</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59542"></span>59542</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="59456.html#59535">Load_Game_Sync</a> if this is still the pilot tone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59543"></span>59543</td>
+<td class="instruction">CP 212</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59545"></span>59545</td>
+<td class="instruction">JR NC,<a href="59456.html#59535">Load_Game_Sync</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59547"></span>59547</td>
+<td class="instruction">CALL <a href="59619.html#59623">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="59619.html#59623">Find_TapeEdge</a> and return if there's no second edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59550"></span>59550</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59551"></span>59551</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Change the border colours to blue and yellow for the data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59552"></span>59552</td>
+<td class="instruction">XOR %00000011</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59554"></span>59554</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59555"></span>59555</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">Start with a checksum of 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59557"></span>59557</td>
+<td class="instruction">LD B,176</td>
+<td class="comment-1" rowspan="1">Set the starting value for the timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59559"></span>59559</td>
+<td class="instruction">JR <a href="59456.html#59592">Load_Game_Marker</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59456.html#59592">Load_Game_Marker</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59561"></span>
+<div class="comments">
+<div class="paragraph">
+A whole byte has been loaded, so store it. Pushing it with the flags uses two bytes of the stack, so one of them is given back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_StoreByte</td>
+<td class="address-2"><span id="59561"></span>59561</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch to the shadow <span class="register">AF</span> register.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59562"></span>59562</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Fetch the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59563"></span>59563</td>
+<td class="instruction">XOR %10000000</td>
+<td class="comment-1" rowspan="1">Flip bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59565"></span>59565</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="2">Store the byte on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59566"></span>59566</td>
+<td class="instruction">INC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59567"></span>59567</td>
+<td class="instruction">JR <a href="59456.html#59588">Load_Game_NextByte</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59456.html#59588">Load_Game_NextByte</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59569"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing reaches this. It's left from the ROM routine, where it checks the flag byte and handles verifying.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59569"></span>59569</td>
+<td class="instruction">JR <a href="59456.html#59586">Load_Game_NextAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59456.html#59586">Load_Game_NextAddress</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59571"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the byte with the flag byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59571"></span>59571</td>
+<td class="instruction">RR C</td>
+<td class="comment-1" rowspan="3">Return if the byte doesn't match.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59573"></span>59573</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59574"></span>59574</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59575"></span>59575</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Alter the flag in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59576"></span>59576</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59577"></span>59577</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59578"></span>59578</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Don't count this byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59579"></span>59579</td>
+<td class="instruction">JR <a href="59456.html#59588">Load_Game_NextByte</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59456.html#59588">Load_Game_NextByte</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59581"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the byte with the one in memory.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59581"></span>59581</td>
+<td class="instruction">LD A,(IX-2)</td>
+<td class="comment-1" rowspan="3">Return if the byte doesn't match.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59584"></span>59584</td>
+<td class="instruction">AND L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59585"></span>59585</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_NextAddress</td>
+<td class="address-2"><span id="59586"></span>59586</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the next address.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59588"></span>
+<div class="comments">
+<div class="paragraph">
+Load the next byte, one bit at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_NextByte</td>
+<td class="address-2"><span id="59588"></span>59588</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Decrease the number of bytes left by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59589"></span>59589</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch back from the shadow <span class="register">AF</span> register.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59590"></span>59590</td>
+<td class="instruction">LD B,178</td>
+<td class="comment-1" rowspan="1">Set the starting value for the timer.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_Marker</td>
+<td class="address-2"><span id="59592"></span>59592</td>
+<td class="instruction">LD L,1</td>
+<td class="comment-1" rowspan="1">Set a marker bit, which is carried out once 8 bits have been loaded.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_Game_Bit_Loop</td>
+<td class="address-2"><span id="59594"></span>59594</td>
+<td class="instruction">CALL <a href="59619.html">Find_TapeEdges</a></td>
+<td class="comment-1" rowspan="2">Call <a href="59619.html">Find_TapeEdges</a> and return if there's no signal.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59597"></span>59597</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59598"></span>59598</td>
+<td class="instruction">LD A,203</td>
+<td class="comment-1" rowspan="2">Compare the time with 203. A longer time means that the bit is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59600"></span>59600</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59601"></span>59601</td>
+<td class="instruction">RL L</td>
+<td class="comment-1" rowspan="1">Rotate the bit into <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59603"></span>59603</td>
+<td class="instruction">LD B,176</td>
+<td class="comment-1" rowspan="1">Set the starting value for the timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59605"></span>59605</td>
+<td class="instruction">JP NC,<a href="59456.html#59594">Load_Game_Bit_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="59456.html#59594">Load_Game_Bit_Loop</a> until the marker bit is carried out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59608"></span>59608</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Merge the byte into the checksum.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59609"></span>59609</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59610"></span>59610</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59611"></span>59611</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="59456.html#59561">Load_Game_StoreByte</a> until every byte has been loaded.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59612"></span>59612</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59613"></span>59613</td>
+<td class="instruction">JR NZ,<a href="59456.html#59561">Load_Game_StoreByte</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59615"></span>
+<div class="comments">
+<div class="paragraph">
+The last byte makes the checksum come to zero if there weren't any errors.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59615"></span>59615</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="2">Set the carry flag if the checksum is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59616"></span>59616</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59618"></span>59618</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return. The game's last two bytes to load are now at the top of the stack, so this goes to <a href="42384.html">GameEntryPoint</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59136.html">59136</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59456">Map</a></td>
+<td class="next">
+Next: <a href="59619.html">59619</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../../asm/E840.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

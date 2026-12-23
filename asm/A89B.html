@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,6 +102,9 @@ Next: <a href="A8D4.html">A8D4</a>
 <div class="paragraph">
 Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 </div>
+<div class="paragraph">
+Tells the active player which street is next, and how many bins it has.
+</div>
 </div>
 </td>
 </tr>
@@ -125,79 +128,46 @@ Print "Trashman ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a89e"></span>A89E</td>
 <td class="instruction">LD HL,$ACFA</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="ACFA.html">Messaging_Trashman</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="ACFA.html">Messaging_Trashman</a> at 4840 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8a1"></span>A8A1</td>
 <td class="instruction">LD DE,$4840</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4840 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8a4"></span>A8A4</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a8a7"></span>
-<div class="comments">
-<div class="paragraph">
-Who is in play, is it 1UP or 2UP?
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8a7"></span>A8A7</td>
 <td class="instruction">LD HL,$AB8A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8A.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="2">Test whether player two is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8aa"></span>A8AA</td>
 <td class="instruction">BIT 4,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 4 of *<span class="register">HL</span>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a8ac"></span>
-<div class="comments">
-<div class="paragraph">
-Default to using the 1UP name.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8ac"></span>A8AC</td>
 <td class="instruction">LD HL,$ACA6</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC8F.html#aca6">Name_1UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AC8F.html#aca6">Name_1UP</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8af"></span>A8AF</td>
 <td class="instruction">JR Z,<a href="A89B.html#a8b4">StreetIntro_PrintName</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A89B.html#a8b4">StreetIntro_PrintName</a> if this is player one.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a8b1"></span>
-<div class="comments">
-<div class="paragraph">
-Else, use the name for 2UP.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Jump to <a href="A89B.html#a8b4">StreetIntro_PrintName</a> if player one is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8b1"></span>A8B1</td>
 <td class="instruction">LD HL,$ACC7</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC8F.html#acc7">Name_2UP</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AC8F.html#acc7">Name_2UP</a> instead.</td>
 </tr>
 <tr>
 <td class="asm-label">StreetIntro_PrintName</td>
@@ -209,7 +179,7 @@ Else, use the name for 2UP.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8b7"></span>A8B7</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move back over the ")" from the end of the name.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -225,20 +195,19 @@ Print " go and collect".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8b8"></span>A8B8</td>
 <td class="instruction">LD HL,$AD04</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="ACFA.html#ad04">Messaging_GoCollect</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="ACFA.html#ad04">Messaging_GoCollect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8bb"></span>A8BB</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a8be"></span>
 <div class="comments">
 <div class="paragraph">
-Prints the number of bins to collect.
+Print the number of bins to collect.
 </div>
 </div>
 </td>
@@ -247,19 +216,17 @@ Prints the number of bins to collect.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8be"></span>A8BE</td>
 <td class="instruction">LD HL,($C270)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="C270.html">String_NumberOfBins</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print *<a href="C270.html">String_NumberOfBins</a> at 4880 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8c1"></span>A8C1</td>
 <td class="instruction">LD DE,$4880</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4880 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8c4"></span>A8C4</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -275,13 +242,12 @@ Print " bins from ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8c7"></span>A8C7</td>
 <td class="instruction">LD HL,$AD14</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="ACFA.html#ad14">Messaging_BinsFrom</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="ACFA.html#ad14">Messaging_BinsFrom</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8ca"></span>A8CA</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -297,13 +263,12 @@ Print the current street name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8cd"></span>A8CD</td>
 <td class="instruction">LD HL,$C280</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="C280.html">Messaging_RoadName</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="C280.html">Messaging_RoadName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8d0"></span>A8D0</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -324,7 +289,7 @@ Next: <a href="A8D4.html">A8D4</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

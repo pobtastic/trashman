@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -99,6 +99,62 @@ Next: <a href="49902.html">49902</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Four cars, the dustcart and two pavement bikes. Only the column is used from the two buffer addresses, as <a href="49187.html#49239">Place_StreetObject</a> works out the rest of them. The positions in the level data are 12 rows too high, because <a href="46481.html">Scroll_StreetForward</a> scrolls the street by that much when it's first drawn. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Position, in rows up from the bottom of the playarea</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1-2</td>
+<td class="centre" colspan="1" rowspan="1">Screen buffer address</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">Visible height</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Width</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5-6</td>
+<td class="centre" colspan="1" rowspan="1">Attribute buffer address</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7, bits 0-2</td>
+<td class="centre" colspan="1" rowspan="1">Pixel offset</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7, bit 6</td>
+<td class="centre" colspan="1" rowspan="1">Dustcart only: moves on every other call</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7, bit 7</td>
+<td class="centre" colspan="1" rowspan="1">Moving down the screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">Speed, in pixels</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9-10</td>
+<td class="centre" colspan="1" rowspan="1">Address of the graphics</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="centre" colspan="1" rowspan="1">Position where it's gone off the top of the screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">Full height</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
@@ -269,7 +325,7 @@ Next: <a href="49902.html">49902</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

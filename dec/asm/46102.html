@@ -72,14 +72,14 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -94,39 +94,42 @@ Next: <a href="46154.html">46154</a>
 </td>
 </tr>
 </table>
-<div class="description">46102: Place Trashman</div>
+<div class="description">46102: Draw Trashman</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="45217.html">StartGame</a>, <a href="46481.html">46481</a> and <a href="49055.html">49055</a>.
+Used by the routines at <a href="45217.html">StartGame</a>, <a href="46481.html">Scroll_StreetForward</a> and <a href="49055.html">Flash_Trashman</a>.
+</div>
+<div class="paragraph">
+Erases Trashman from where he was, then draws him in his new position. If he's just gone into a house, then he's only erased.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlaceTrashman</td>
+<td class="asm-label">Draw_Trashman</td>
 <td class="address-2"><span id="46102"></span>46102</td>
 <td class="instruction">LD IX,50030</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="50030.html">Player_Data</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="50030.html">Player_Data</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46106"></span>46106</td>
 <td class="instruction">BIT 0,(IX+24)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="46102.html#46117">PlaceTrashman_0</a> if bit 0 of *<span class="register">IX</span>+24 is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46102.html#46117">Draw_Trashman_Erase</a> if Trashman isn't inside a house.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46110"></span>46110</td>
-<td class="instruction">JR Z,<a href="46102.html#46117">PlaceTrashman_0</a></td>
+<td class="instruction">JR Z,<a href="46102.html#46117">Draw_Trashman_Erase</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46112"></span>46112</td>
 <td class="instruction">BIT 7,(IX+24)</td>
-<td class="comment-1" rowspan="2">Return if bit 7 of *<span class="register">IX</span>+24 is set.</td>
+<td class="comment-1" rowspan="2">Return if he's already been erased.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -134,51 +137,51 @@ Used by the routines at <a href="45217.html">StartGame</a>, <a href="46481.html"
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
-<td class="asm-label">PlaceTrashman_0</td>
+<td class="asm-label">Draw_Trashman_Erase</td>
 <td class="address-2"><span id="46117"></span>46117</td>
 <td class="instruction">RES 7,(IX+24)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">IX</span>+24.</td>
+<td class="comment-1" rowspan="1">Clear the "already erased" flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46121"></span>46121</td>
-<td class="instruction">CALL <a href="45760.html">TrashmanAttributes_Copier</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45760.html">TrashmanAttributes_Copier</a>.</td>
+<td class="instruction">CALL <a href="45760.html">Restore_BackgroundAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45760.html">Restore_BackgroundAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46124"></span>46124</td>
 <td class="instruction">LD IX,50030</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="50030.html">Player_Data</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> back at <a href="50030.html">Player_Data</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46128"></span>46128</td>
-<td class="instruction">CALL <a href="45940.html">DrawTrashmanSprite</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45940.html">DrawTrashmanSprite</a>.</td>
+<td class="instruction">CALL <a href="45940.html">Restore_BackgroundTiles</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45940.html">Restore_BackgroundTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46131"></span>46131</td>
 <td class="instruction">BIT 1,(IX+23)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="46102.html#46144">PlaceTrashman_1</a> if bit 1 of *<span class="register">IX</span>+23 is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46102.html#46144">Draw_Trashman_Hidden</a> if Trashman is hidden.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46135"></span>46135</td>
-<td class="instruction">JR NZ,<a href="46102.html#46144">PlaceTrashman_1</a></td>
+<td class="instruction">JR NZ,<a href="46102.html#46144">Draw_Trashman_Hidden</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46137"></span>46137</td>
-<td class="instruction">CALL <a href="46264.html">46264</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46264.html">46264</a>.</td>
+<td class="instruction">CALL <a href="46264.html">Colour_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46264.html">Colour_Character</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46140"></span>46140</td>
-<td class="instruction">CALL <a href="46185.html">46185</a></td>
-<td class="comment-1" rowspan="1">Call <a href="46185.html">46185</a>.</td>
+<td class="instruction">CALL <a href="46185.html">Draw_CharacterSprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46185.html">Draw_CharacterSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -187,10 +190,20 @@ Used by the routines at <a href="45217.html">StartGame</a>, <a href="46481.html"
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">PlaceTrashman_1</td>
+<td class="routine-comment" colspan="5">
+<span id="46144"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman is hidden, so there's nothing to draw. While he's inside a house there's nothing to erase next time either.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Trashman_Hidden</td>
 <td class="address-2"><span id="46144"></span>46144</td>
 <td class="instruction">BIT 0,(IX+24)</td>
-<td class="comment-1" rowspan="2">Return if bit 0 of *<span class="register">IX</span>+24 is not set.</td>
+<td class="comment-1" rowspan="2">Return if Trashman isn't inside a house.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -201,7 +214,7 @@ Used by the routines at <a href="45217.html">StartGame</a>, <a href="46481.html"
 <td class="asm-label"></td>
 <td class="address-1"><span id="46149"></span>46149</td>
 <td class="instruction">SET 7,(IX+24)</td>
-<td class="comment-1" rowspan="1">Set bit 7 of *<span class="register">IX</span>+24.</td>
+<td class="comment-1" rowspan="1">Set the "already erased" flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -222,7 +235,7 @@ Next: <a href="46154.html">46154</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

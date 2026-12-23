@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,6 +102,9 @@ Next: <a href="A740.html">A740</a>
 <div class="paragraph">
 Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 </div>
+<div class="paragraph">
+Prints the job advert and asks for the players' names.
+</div>
 </div>
 </td>
 </tr>
@@ -109,61 +112,55 @@ Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 <td class="asm-label">Player_Name</td>
 <td class="address-2"><span id="a6d5"></span>A6D5</td>
 <td class="instruction">LD HL,$AC0C</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC0C.html">Messaging_SituationVacant</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC0C.html">Messaging_SituationVacant</a> at 4828 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6d8"></span>A6D8</td>
 <td class="instruction">LD DE,$4828</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4828 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6db"></span>A6DB</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6de"></span>A6DE</td>
 <td class="instruction">LD HL,$4848</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=4848 (screen buffer location).</td>
+<td class="comment-1" rowspan="3">Underline the title, using <a href="A895.html">Draw_Underline</a> for 10 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6e1"></span>A6E1</td>
 <td class="instruction">LD B,$10</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6e3"></span>A6E3</td>
-<td class="instruction">CALL <a href="A895.html">Concealer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A895.html">Concealer</a>.</td>
+<td class="instruction">CALL <a href="A895.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6e6"></span>A6E6</td>
 <td class="instruction">LD HL,$AC8F</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC8F.html">Messaging_EnterName1UP</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC8F.html">Messaging_EnterName1UP</a> at 48C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6e9"></span>A6E9</td>
 <td class="instruction">LD DE,$48C0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=48C0 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ec"></span>A6EC</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ef"></span>A6EF</td>
 <td class="instruction">LD A,$FF</td>
-<td class="comment-1" rowspan="2">Write FF to 4FD7.</td>
+<td class="comment-1" rowspan="2">Underline the first letter of the name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -174,61 +171,66 @@ Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6f4"></span>A6F4</td>
 <td class="instruction">LD HL,$AB8A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8A.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="2">Make player one active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6f7"></span>A6F7</td>
 <td class="instruction">RES 4,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 4 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6f9"></span>A6F9</td>
 <td class="instruction">LD HL,$ACA6</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC8F.html#aca6">Name_1UP</a>.</td>
+<td class="comment-1" rowspan="2">Call <a href="A78C.html">Controller_NameSelect</a> for the name at <a href="AC8F.html#aca6">Name_1UP</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6fc"></span>A6FC</td>
 <td class="instruction">CALL <a href="A78C.html">Controller_NameSelect</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A78C.html">Controller_NameSelect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ff"></span>A6FF</td>
-<td class="instruction">CALL <a href="A7F5.html#a7fb">PressAnyKey_0</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">PressAnyKey_0</a>.</td>
+<td class="instruction">CALL <a href="A7F5.html#a7fb">Play_SelectTone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">Play_SelectTone</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a702"></span>
+<div class="comments">
+<div class="paragraph">
+Are there any more applicants?
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a702"></span>A702</td>
 <td class="instruction">LD HL,$ACD1</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC8F.html#acd1">Messaging_AnyMoreApplicants</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC8F.html#acd1">Messaging_AnyMoreApplicants</a> at 48C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a705"></span>A705</td>
 <td class="instruction">LD DE,$48C0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=48C0 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a708"></span>A708</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a70b"></span>A70B</td>
 <td class="instruction">LD A,($AB8A)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="AB8A.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="2">Call <a href="A884.html">Handler_Yes_No</a> with *<a href="AB8A.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a70e"></span>A70E</td>
 <td class="instruction">CALL <a href="A884.html">Handler_Yes_No</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A884.html">Handler_Yes_No</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -239,26 +241,26 @@ Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a714"></span>A714</td>
-<td class="instruction">CALL <a href="A7F5.html#a7fb">PressAnyKey_0</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">PressAnyKey_0</a>.</td>
+<td class="instruction">CALL <a href="A7F5.html#a7fb">Play_SelectTone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">Play_SelectTone</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a717"></span>A717</td>
 <td class="instruction">LD HL,$AB8A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8A.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AB8A.html">Game_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a71a"></span>A71A</td>
 <td class="instruction">SET 6,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 6 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set the "1UP in play" flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a71c"></span>A71C</td>
 <td class="instruction">BIT 5,(HL)</td>
-<td class="comment-1" rowspan="2">Return if bit 5 of *<span class="register">HL</span> is not set.</td>
+<td class="comment-1" rowspan="2">Return if this isn't a two player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,34 +268,42 @@ Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a71f"></span>
+<div class="comments">
+<div class="paragraph">
+There's a second player, so ask for their name too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a71f"></span>A71F</td>
 <td class="instruction">SET 4,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 4 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Make player two active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a721"></span>A721</td>
 <td class="instruction">LD HL,$ACB0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC8F.html#acb0">Messaging_EnterName2UP</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC8F.html#acb0">Messaging_EnterName2UP</a> at 48C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a724"></span>A724</td>
 <td class="instruction">LD DE,$48C0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=48C0 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a727"></span>A727</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a72a"></span>A72A</td>
 <td class="instruction">LD A,$FF</td>
-<td class="comment-1" rowspan="2">Write FF to 4FD7.</td>
+<td class="comment-1" rowspan="2">Underline the first letter of the name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -304,37 +314,35 @@ Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a72f"></span>A72F</td>
 <td class="instruction">LD HL,$ACC7</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AC8F.html#acc7">Name_2UP</a>.</td>
+<td class="comment-1" rowspan="2">Call <a href="A78C.html">Controller_NameSelect</a> for the name at <a href="AC8F.html#acc7">Name_2UP</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a732"></span>A732</td>
 <td class="instruction">CALL <a href="A78C.html">Controller_NameSelect</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A78C.html">Controller_NameSelect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a735"></span>A735</td>
-<td class="instruction">CALL <a href="A7F5.html#a7fb">PressAnyKey_0</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">PressAnyKey_0</a>.</td>
+<td class="instruction">CALL <a href="A7F5.html#a7fb">Play_SelectTone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">Play_SelectTone</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a738"></span>A738</td>
 <td class="instruction">LD HL,$AB8A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8A.html">Game_Flags</a>.</td>
+<td class="comment-1" rowspan="2">Make player one active again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a73b"></span>A73B</td>
 <td class="instruction">RES 4,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 4 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a73d"></span>A73D</td>
 <td class="instruction">SET 7,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set the "2UP in play" flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -355,7 +363,7 @@ Next: <a href="A740.html">A740</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,6 +102,9 @@ Next: <a href="A6C7.html">A6C7</a>
 <div class="paragraph">
 Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 </div>
+<div class="paragraph">
+Prints the control selection menu, and waits for a choice.
+</div>
 </div>
 </td>
 </tr>
@@ -110,7 +113,7 @@ Used by the routine at <a href="A590.html">GameEntryPoint</a>.
 <span id="a675"></span>
 <div class="comments">
 <div class="paragraph">
-Prints "Please select method of control".
+Print "Please select method of control".
 </div>
 </div>
 </td>
@@ -119,26 +122,24 @@ Prints "Please select method of control".
 <td class="asm-label">GameMenu</td>
 <td class="address-2"><span id="a675"></span>A675</td>
 <td class="instruction">LD HL,$AB8B</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8B.html">Messaging_SelectControl</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AB8B.html">Messaging_SelectControl</a> at 4820 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a678"></span>A678</td>
 <td class="instruction">LD DE,$4820</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4820 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a67b"></span>A67B</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a67e"></span>
 <div class="comments">
 <div class="paragraph">
-Prints "1 : Keyboard ( cursor keys )".
+Print "1 : Keyboard ( cursor keys )".
 </div>
 </div>
 </td>
@@ -147,26 +148,24 @@ Prints "1 : Keyboard ( cursor keys )".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a67e"></span>A67E</td>
 <td class="instruction">LD HL,$ABAB</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8B.html#abab">Messaging_SelectKeyboard</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AB8B.html#abab">Messaging_SelectKeyboard</a> at 4861 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a681"></span>A681</td>
 <td class="instruction">LD DE,$4861</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4861 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a684"></span>A684</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a687"></span>
 <div class="comments">
 <div class="paragraph">
-Prints "2 : Kempston joystick".
+Print "2 : Kempston joystick".
 </div>
 </div>
 </td>
@@ -175,26 +174,24 @@ Prints "2 : Kempston joystick".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a687"></span>A687</td>
 <td class="instruction">LD HL,$ABC8</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8B.html#abc8">Messaging_SelectKempston</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AB8B.html#abc8">Messaging_SelectKempston</a> at 4881 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a68a"></span>A68A</td>
 <td class="instruction">LD DE,$4881</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4881 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a68d"></span>A68D</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a690"></span>
 <div class="comments">
 <div class="paragraph">
-Prints "3 : Interface 2".
+Print "3 : Interface 2".
 </div>
 </div>
 </td>
@@ -203,26 +200,24 @@ Prints "3 : Interface 2".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a690"></span>A690</td>
 <td class="instruction">LD HL,$ABDE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8B.html#abde">Messaging_SelectInterface2</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AB8B.html#abde">Messaging_SelectInterface2</a> at 48A1 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a693"></span>A693</td>
 <td class="instruction">LD DE,$48A1</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=48A1 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a696"></span>A696</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a699"></span>
 <div class="comments">
 <div class="paragraph">
-Prints "4 : Cursor key type joysticks".
+Print "4 : Cursor key type joysticks".
 </div>
 </div>
 </td>
@@ -231,26 +226,24 @@ Prints "4 : Cursor key type joysticks".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a699"></span>A699</td>
 <td class="instruction">LD HL,$ABEE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="AB8B.html#abee">Messaging_SelectCursor</a>.</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AB8B.html#abee">Messaging_SelectCursor</a> at 48C1 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a69c"></span>A69C</td>
 <td class="instruction">LD DE,$48C1</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=48C1 (screen buffer location).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a69f"></span>A69F</td>
 <td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a6a2"></span>
 <div class="comments">
 <div class="paragraph">
-Handle retrieving the players input.
+Wait for one of the keys to be pressed. The cursor joysticks use the same routine as the keyboard.
 </div>
 </div>
 </td>
@@ -259,7 +252,13 @@ Handle retrieving the players input.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6a2"></span>A6A2</td>
 <td class="instruction">LD BC,$F7FE</td>
-<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<td class="comment-1" rowspan="1">Set the port to read from.</td>
+</tr>
+<tr>
+<td class="asm-label">GameMenu_Loop</td>
+<td class="address-2"><span id="a6a5"></span>A6A5</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read from the keyboard; <table class="default">
 <tr>
 <th colspan="1" rowspan="2">Port Number</th>
 <th colspan="5" rowspan="1">Bit</th>
@@ -282,31 +281,28 @@ Handle retrieving the players input.
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">GameMenu_Loop</td>
-<td class="address-2"><span id="a6a5"></span>A6A5</td>
-<td class="instruction">IN A,(C)</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6a7"></span>A6A7</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="3">If "1" is pressed, set <span class="register">HL</span> to <a href="B6BF.html">Handler_Controls_Keyboard</a> and jump to <a href="A675.html#a6c0">GameMenu_WriteControl</a>.</td>
+<td class="comment-1" rowspan="1">Test whether "1" is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6a9"></span>A6A9</td>
 <td class="instruction">LD HL,$B6BF</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B6BF.html">Read_Keyboard</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ac"></span>A6AC</td>
 <td class="instruction">JR Z,<a href="A675.html#a6c0">GameMenu_WriteControl</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A675.html#a6c0">GameMenu_WriteControl</a> if "1" is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ae"></span>A6AE</td>
 <td class="instruction">BIT 3,A</td>
-<td class="comment-1" rowspan="2">If "4" is pressed jump to <a href="A675.html#a6c0">GameMenu_WriteControl</a>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A675.html#a6c0">GameMenu_WriteControl</a> if "4" is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -317,12 +313,13 @@ Handle retrieving the players input.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6b2"></span>A6B2</td>
 <td class="instruction">LD HL,$B6E5</td>
-<td class="comment-1" rowspan="3">If "2" is pressed, set <span class="register">HL</span> to <a href="B6E5.html">Handler_Controls_Kempston</a> and jump to <a href="A675.html#a6c0">GameMenu_WriteControl</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B6E5.html">Read_KempstonJoystick</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6b5"></span>A6B5</td>
 <td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A675.html#a6c0">GameMenu_WriteControl</a> if "2" is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -333,12 +330,13 @@ Handle retrieving the players input.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6b9"></span>A6B9</td>
 <td class="instruction">LD HL,$B703</td>
-<td class="comment-1" rowspan="3">If "3" is not pressed, set <span class="register">HL</span> to <a href="B703.html">Handler_Controls_Interface2</a> and jump to <a href="A675.html#a6a5">GameMenu_Loop</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B703.html">Read_InterfaceTwoJoystick</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6bc"></span>A6BC</td>
 <td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="A675.html#a6a5">GameMenu_Loop</a> if "3" isn't being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -350,7 +348,7 @@ Handle retrieving the players input.
 <span id="a6c0"></span>
 <div class="comments">
 <div class="paragraph">
-The controller routine is written as the target address for a <code>CALL</code> operation at <a href="B6BB.html">Handler_Controls</a>.
+The controller routine is written as the target address for a <code>CALL</code> operation at <a href="B6BB.html">Read_Controls</a>.
 </div>
 </div>
 </td>
@@ -359,13 +357,13 @@ The controller routine is written as the target address for a <code>CALL</code> 
 <td class="asm-label">GameMenu_WriteControl</td>
 <td class="address-2"><span id="a6c0"></span>A6C0</td>
 <td class="instruction">LD ($B6BC),HL</td>
-<td class="comment-1" rowspan="1">Write the appropriate controller location from <span class="register">HL</span> into the CALL target at *<a href="B6BB.html">B6BC</a>.</td>
+<td class="comment-1" rowspan="1">Write the controller routine to *<a href="B6BB.html">B6BC</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6c3"></span>A6C3</td>
-<td class="instruction">CALL <a href="A7F5.html#a7fb">PressAnyKey_0</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">PressAnyKey_0</a>.</td>
+<td class="instruction">CALL <a href="A7F5.html#a7fb">Play_SelectTone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A7F5.html#a7fb">Play_SelectTone</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -386,7 +384,7 @@ Next: <a href="A6C7.html">A6C7</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,29 +94,22 @@ Next: <a href="A80C.html">A80C</a>
 </td>
 </tr>
 </table>
-<div class="description">A7F5: Press Any Key</div>
+<div class="description">A7F5: Press Fire</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A61D.html">Handler_TimeOut</a>, <a href="A62E.html">Handler_Fired</a>, <a href="A8D4.html">Handler_NewsFlash</a> and <a href="AB12.html">Messaging_GameOver</a>.
+Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A61D.html">Handler_TimeOut</a>, <a href="A62E.html">Handler_Fired</a>, <a href="A8D4.html">Handler_NewsFlash</a> and <a href="AB12.html">Print_Diploma</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a7f5"></span>
-<div class="comments">
 <div class="paragraph">
-Not technically <em>any key</em> but any control button.
+Waits for "fire" to be pressed, then plays a tone.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PressAnyKey</td>
+<td class="asm-label">Press_Fire</td>
 <td class="address-2"><span id="a7f5"></span>A7F5</td>
 <td class="instruction">CALL <a href="A7EB.html">Handler_Debounce_Controls</a></td>
 <td class="comment-1" rowspan="1">Call <a href="A7EB.html">Handler_Debounce_Controls</a>.</td>
@@ -134,14 +127,17 @@ Not technically <em>any key</em> but any control button.
 <div class="paragraph">
 This entry point is used by the routines at <a href="A675.html">GameMenu</a> and <a href="A6D5.html">Player_Name</a>.
 </div>
+<div class="paragraph">
+Play a tone to show that the player has chosen something.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PressAnyKey_0</td>
+<td class="asm-label">Play_SelectTone</td>
 <td class="address-2"><span id="a7fb"></span>A7FB</td>
 <td class="instruction">LD BC,$0040</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0040.</td>
+<td class="comment-1" rowspan="1">Set the pitch to 0040.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -150,26 +146,29 @@ This entry point is used by the routines at <a href="A675.html">GameMenu</a> and
 <div class="paragraph">
 This entry point is used by the routine at <a href="A859.html">Controller_Yes_No</a>.
 </div>
+<div class="paragraph">
+The pitch is already in <span class="register">BC</span> when starting from here.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PressAnyKey_1</td>
+<td class="asm-label">Play_SelectTone_Pitch</td>
 <td class="address-2"><span id="a7fe"></span>A7FE</td>
 <td class="instruction">LD ($CC3B),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="CB9C.html#cc3b">CC3B</a>.</td>
+<td class="comment-1" rowspan="1">Write the pitch to *<a href="CC3B.html">Sound_Delay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a802"></span>A802</td>
 <td class="instruction">HALT</td>
-<td class="comment-1" rowspan="1">Halt operation (suspend CPU until the next interrupt).</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a803"></span>A803</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="CB9C.html#cc3d">CC3D</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="CC3D.html">SoundEffect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -179,8 +178,8 @@ This entry point is used by the routine at <a href="A859.html">Controller_Yes_No
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a808"></span>A808</td>
-<td class="instruction">CALL <a href="CB9C.html">$CB9C</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CB9C.html">CB9C</a>.</td>
+<td class="instruction">CALL <a href="CB9C.html">Play_SoundEffects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CB9C.html">Play_SoundEffects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -201,7 +200,7 @@ Next: <a href="A80C.html">A80C</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

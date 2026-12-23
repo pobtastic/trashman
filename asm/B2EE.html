@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,147 +94,182 @@ Next: <a href="B322.html">B322</a>
 </td>
 </tr>
 </table>
-<div class="description">B2EE: Routine at B2EE</div>
+<div class="description">B2EE: Draw Street Object Attributes</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="B3F0.html">Handler_StreetObjects</a>.
+Used by the routine at <a href="B3F0.html">Draw_StreetObjects</a>.
+</div>
+<div class="paragraph">
+Colours one of the objects from <a href="C293.html">Table_StreetObjects</a>, leaving out any block which is protected by <a href="BADD.html">Protect_Trashman</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the object's data</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Draw_StreetObjectAttributes</td>
 <td class="address-2"><span id="b2ee"></span>B2EE</td>
 <td class="instruction">LD L,(IX+$05)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+05.</td>
+<td class="comment-1" rowspan="2">Fetch the object's attribute buffer address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2f1"></span>B2F1</td>
 <td class="instruction">LD H,(IX+$06)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+06.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2f4"></span>B2F4</td>
 <td class="instruction">LD C,(IX+$04)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">IX</span>+04.</td>
+<td class="comment-1" rowspan="2">Fetch the object's width and height.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2f7"></span>B2F7</td>
 <td class="instruction">LD B,(IX+$03)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2fa"></span>B2FA</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2"><span class="register">IX</span>=<span class="register">HL</span> (using the stack).</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at the attribute buffer address (using the stack).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2fb"></span>B2FB</td>
 <td class="instruction">POP IX</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b2fd"></span>B2FD</td>
 <td class="instruction">SET 5,H</td>
-<td class="comment-1" rowspan="1">Set bit 5 of <span class="register">H</span>.</td>
+<td class="comment-1" rowspan="1">Set bit 5 of <span class="register">H</span> to change the source to a shadow buffer address.</td>
 </tr>
 <tr>
+<td class="asm-label">Draw_StreetObjectAttributes_Column_Loop</td>
 <td class="address-2"><span id="b2ff"></span>B2FF</td>
 <td class="instruction">LD DE,$0020</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0020.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=0020 (one row of attributes).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b302"></span>B302</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">HL</span>, <span class="register">IX</span> and <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Stash the source, the destination and the size on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b303"></span>B303</td>
 <td class="instruction">PUSH IX</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b305"></span>B305</td>
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
+<td class="asm-label">Draw_StreetObjectAttributes_Row_Loop</td>
 <td class="address-2"><span id="b306"></span>B306</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the attribute.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b307"></span>B307</td>
 <td class="instruction">BIT 6,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="B2EE.html#b312">B312</a> if bit 6 of <span class="register">A</span> is set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B2EE.html#b312">Draw_StreetObjectAttributes_Next</a> if this block is protected.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b309"></span>B309</td>
-<td class="instruction">JR NZ,<a href="B2EE.html#b312">$B312</a></td>
+<td class="instruction">JR NZ,<a href="B2EE.html#b312">Draw_StreetObjectAttributes_Next</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b30b"></span>B30B</td>
 <td class="instruction">AND %00111111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5 (the INK and PAPER).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b30d"></span>B30D</td>
 <td class="instruction">OR %01000000</td>
-<td class="comment-1" rowspan="1">Set bit 6.</td>
+<td class="comment-1" rowspan="1">Set bit 6 to make it BRIGHT.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b30f"></span>B30F</td>
 <td class="instruction">LD (IX+$00),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Write the result to the screen.</td>
 </tr>
 <tr>
+<td class="asm-label">Draw_StreetObjectAttributes_Next</td>
 <td class="address-2"><span id="b312"></span>B312</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Move both of the pointers down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b313"></span>B313</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b315"></span>B315</td>
-<td class="instruction">DJNZ <a href="B2EE.html#b306">$B306</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="B2EE.html#b306">B306</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="B2EE.html#b306">Draw_StreetObjectAttributes_Row_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="B2EE.html#b306">Draw_StreetObjectAttributes_Row_Loop</a> until the column is done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b317"></span>B317</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="3">Restore <span class="register">BC</span>, <span class="register">IX</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="3">Restore the size, the destination and the source from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b318"></span>B318</td>
 <td class="instruction">POP IX</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b31a"></span>B31A</td>
 <td class="instruction">POP HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b31b"></span>B31B</td>
 <td class="instruction">INC IX</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">IX</span> by one.</td>
+<td class="comment-1" rowspan="2">Move both of the pointers right one column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b31d"></span>B31D</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b31e"></span>B31E</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the column counter by one and jump back to <a href="B2EE.html#b2ff">Draw_StreetObjectAttributes_Column_Loop</a> until every column is done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b31f"></span>B31F</td>
-<td class="instruction">JR NZ,<a href="B2EE.html#b2ff">$B2FF</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B2EE.html#b2ff">B2FF</a>.</td>
+<td class="instruction">JR NZ,<a href="B2EE.html#b2ff">Draw_StreetObjectAttributes_Column_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b321"></span>B321</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -252,7 +287,7 @@ Next: <a href="B322.html">B322</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>

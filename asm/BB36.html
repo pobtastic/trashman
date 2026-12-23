@@ -72,9 +72,9 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
-<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -94,7 +94,7 @@ Next: <a href="BB73.html">BB73</a>
 </td>
 </tr>
 </table>
-<div class="description">BB36: Routine at BB36</div>
+<div class="description">BB36: Find Traffic Columns</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,138 +102,186 @@ Next: <a href="BB73.html">BB73</a>
 <div class="paragraph">
 Used by the routine at <a href="B0A1.html">StartGame</a>.
 </div>
+<div class="paragraph">
+Works out which columns the traffic can reach on this street, and writes them into the comparisons at <a href="BADD.html">Protect_Trashman</a>. The pavement bikes are the last two objects in <a href="C293.html">Table_StreetObjects</a>, and they make the range one column wider on a side when they're next to the gardens there.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Find_TrafficColumns</td>
 <td class="address-2"><span id="bb36"></span>BB36</td>
 <td class="instruction">LD IX,$C2D4</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C293.html#c2d4">C2D4</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first bike (<a href="C293.html#c2d4">C2D4</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb3a"></span>BB3A</td>
 <td class="instruction">LD DE,$000D</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=000D.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=000D (the length of each object).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb3d"></span>BB3D</td>
 <td class="instruction">LD B,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=02 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter for both of the bikes.</td>
 </tr>
 <tr>
+<td class="asm-label">Find_TrafficColumns_Left_Loop</td>
 <td class="address-2"><span id="bb3f"></span>BB3F</td>
 <td class="instruction">LD A,$1F</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=1F.</td>
+<td class="comment-1" rowspan="2">Fetch the column which this bike is in.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb41"></span>BB41</td>
 <td class="instruction">AND (IX+$05)</td>
-<td class="comment-1" rowspan="1">Merge the bits of <span class="register">A</span> with *<span class="register">IX</span>+05.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb44"></span>BB44</td>
 <td class="instruction">CP $0A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BB36.html#bb4e">BB4E</a> if <span class="register">A</span> is 0A.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BB36.html#bb4e">Find_TrafficColumns_StoreLeft</a> if it's in column 0A.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb46"></span>BB46</td>
-<td class="instruction">JR Z,<a href="BB36.html#bb4e">$BB4E</a></td>
+<td class="instruction">JR Z,<a href="BB36.html#bb4e">Find_TrafficColumns_StoreLeft</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb48"></span>BB48</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next bike.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb4a"></span>BB4A</td>
-<td class="instruction">DJNZ <a href="BB36.html#bb3f">$BB3F</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BB36.html#bb3f">BB3F</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BB36.html#bb3f">Find_TrafficColumns_Left_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the bike counter by one and loop back to <a href="BB36.html#bb3f">Find_TrafficColumns_Left_Loop</a> until both bikes have been checked.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb4c"></span>
+<div class="comments">
+<div class="paragraph">
+Neither of the bikes is there, so the traffic starts one column further in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb4c"></span>BB4C</td>
 <td class="instruction">LD A,$0B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0B.</td>
+<td class="comment-1" rowspan="1">Set the first column to 0B.</td>
 </tr>
 <tr>
+<td class="asm-label">Find_TrafficColumns_StoreLeft</td>
 <td class="address-2"><span id="bb4e"></span>BB4E</td>
 <td class="instruction">LD ($BAF6),A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a href="BADD.html#baf5">BAF6</a>.</td>
+<td class="comment-1" rowspan="1">Write the first column to *<a href="BADD.html#baf5">BAF6</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb51"></span>BB51</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Double it, as tile addresses are two bytes each.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb52"></span>BB52</td>
 <td class="instruction">LD ($BB21),A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a href="BADD.html#bb20">BB21</a>.</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="BADD.html#bb20">BB21</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb55"></span>
+<div class="comments">
+<div class="paragraph">
+Now check the other side of the street.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb55"></span>BB55</td>
 <td class="instruction">LD B,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=02 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter for both of the bikes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb57"></span>BB57</td>
 <td class="instruction">LD IX,$C2D4</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="C293.html#c2d4">C2D4</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first bike (<a href="C293.html#c2d4">C2D4</a>).</td>
 </tr>
 <tr>
+<td class="asm-label">Find_TrafficColumns_Right_Loop</td>
 <td class="address-2"><span id="bb5b"></span>BB5B</td>
 <td class="instruction">LD A,$1F</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=1F.</td>
+<td class="comment-1" rowspan="2">Fetch the column which this bike is in.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb5d"></span>BB5D</td>
 <td class="instruction">AND (IX+$05)</td>
-<td class="comment-1" rowspan="1">Merge the bits of <span class="register">A</span> with *<span class="register">IX</span>+05.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb60"></span>BB60</td>
 <td class="instruction">CP $15</td>
-<td class="comment-1" rowspan="2">Jump to <a href="BB36.html#bb6a">BB6A</a> if <span class="register">A</span> is 15.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BB36.html#bb6a">Find_TrafficColumns_StoreRight</a> if it's in column 15.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb62"></span>BB62</td>
-<td class="instruction">JR Z,<a href="BB36.html#bb6a">$BB6A</a></td>
+<td class="instruction">JR Z,<a href="BB36.html#bb6a">Find_TrafficColumns_StoreRight</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb64"></span>BB64</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next bike.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb66"></span>BB66</td>
-<td class="instruction">DJNZ <a href="BB36.html#bb5b">$BB5B</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BB36.html#bb5b">BB5B</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BB36.html#bb5b">Find_TrafficColumns_Right_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the bike counter by one and loop back to <a href="BB36.html#bb5b">Find_TrafficColumns_Right_Loop</a> until both bikes have been checked.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb68"></span>BB68</td>
 <td class="instruction">LD A,$14</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=14.</td>
+<td class="comment-1" rowspan="1">Set the last column to 14.</td>
 </tr>
 <tr>
+<td class="asm-label">Find_TrafficColumns_StoreRight</td>
 <td class="address-2"><span id="bb6a"></span>BB6A</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Increment this by one, as the comparison is for the column after.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb6b"></span>BB6B</td>
 <td class="instruction">LD ($BAFA),A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a href="BADD.html#baf9">BAFA</a>.</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="BADD.html#baf9">BAFA</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb6e"></span>BB6E</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Double it, as tile addresses are two bytes each.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb6f"></span>BB6F</td>
 <td class="instruction">LD ($BB25),A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a href="BADD.html#bb24">BB25</a>.</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="BADD.html#bb24">BB25</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb72"></span>BB72</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -251,7 +299,7 @@ Next: <a href="BB73.html">BB73</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
+<div class="release">Trashman RAM disassembly 20261223</div>
 <div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
