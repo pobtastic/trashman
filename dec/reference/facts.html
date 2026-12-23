@@ -119,12 +119,14 @@ Among other things, the random numbers decide:
 <div class="paragraph">
 Small pieces of the game's own source code were left in memory, starting at
 <a href="../asm/40566.html">40566</a>. There's more at <a href="../asm/40617.html">40617</a> and <a href="../asm/40962.html">40962</a>, and in the gaps between the
-<a href="../graphics/graphics.html#bikes">pavement bikes</a>.
+<a href="../graphics/graphics.html#bikes">pavement bikes</a>. They're all shown on the
+<a href="../source-code.html">Source Code Remnants</a> page.
 </div>
 <div class="paragraph">
 The first piece is part of the code which hides Trashman when he goes through a
-front door, or the gap in a garden, and it matches the finished game. It also
-shows some of the original label names:
+front door, or the gap in a garden, and it matches the finished game. The
+other pieces are from the code which follows it. They also show some of the
+original label names:
 <table class="default">
 <tr>
 <th colspan="1" rowspan="1">Original Label</th>
@@ -141,6 +143,22 @@ shows some of the original label names:
 <tr>
 <td class="centre" colspan="1" rowspan="1">BEH4</td>
 <td class="centre" colspan="1" rowspan="1"><a href="../asm/46884.html#47491">Trashman_HideLeftColumn</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">CHB1</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/46884.html#47534">Trashman_TestGrass</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">CHB2</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/46884.html#47606">Trashman_TestBin</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">CHB3</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/46884.html#47602">Trashman_OpenFrontDoor</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">CHG1</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/46884.html#47645">Trashman_CloseGate</a></td>
 </tr>
 </table>
 </div>
@@ -175,7 +193,7 @@ the top of it is ever on the screen, and the bin is further down.
 </div>
 <footer>
 <div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../../reference/facts.html">Switch to hexadecimal</a>.</div>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Text at 9EA9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Text at 9EA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Text at 9EA9" />
+<meta property="og:description" content="Trashman: Text at 9EA9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/reference/source-code/9EA9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/reference/source-code/9EA9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Text at 9EA9",
+"name": "Trashman: Text at 9EA9",
+"description": "Trashman: Text at 9EA9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/reference/source-code/9EA9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at 9EA9"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/reference/source-code/9EA9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="sourcecode-Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9E76.html">9E76</a>
+</td>
+<td class="up">Up: <a href="../../source-code.html#9ea9">Map</a></td>
+<td class="next">
+Next: <a href="A002.html">A002</a>
+</td>
+</tr>
+</table>
+<div class="description">9EA9: Hide Trashman In The Left Garden</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+This matches the code from <a href="../../asm/B724.html#b970">B970</a>, and carries on from <a href="9E76.html">9E76</a>. The label "BEH3" is <a href="../../asm/B724.html#b944">B944</a>, and "BEH4" is <a href="../../asm/B724.html#b983">B983</a>. The rest was overwritten by the interrupt vectors (<a href="../../asm/9F00.html">9F00</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ea9"></span>9EA9</td>
+<td class="instruction">DEFM "R NZ,BEH3"</td>
+<td class="comment-1" rowspan="1">"R NZ,BEH3".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9eb2"></span>9EB2</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9eb3"></span>9EB3</td>
+<td class="instruction">DEFM "POP IX"</td>
+<td class="comment-1" rowspan="1">"POP IX".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9eb9"></span>9EB9</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9eba"></span>9EBA</td>
+<td class="instruction">DEFM "BIT 1,(IX+23)"</td>
+<td class="comment-1" rowspan="1">"BIT 1,(IX+23)".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ec7"></span>9EC7</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ec8"></span>9EC8</td>
+<td class="instruction">DEFM "RET NZ"</td>
+<td class="comment-1" rowspan="1">"RET NZ".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ece"></span>9ECE</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ecf"></span>9ECF</td>
+<td class="instruction">DEFM "LD A,C"</td>
+<td class="comment-1" rowspan="1">"LD A,C".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ed5"></span>9ED5</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ed6"></span>9ED6</td>
+<td class="instruction">DEFM "CP 5"</td>
+<td class="comment-1" rowspan="1">"CP 5".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9eda"></span>9EDA</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9edb"></span>9EDB</td>
+<td class="instruction">DEFM "JR NC,BEH4"</td>
+<td class="comment-1" rowspan="1">"JR NC,BEH4".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ee5"></span>9EE5</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ee6"></span>9EE6</td>
+<td class="instruction">DEFM "SET 0,(IX+23)"</td>
+<td class="comment-1" rowspan="1">"SET 0,(IX+23)".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ef3"></span>9EF3</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ef4"></span>9EF4</td>
+<td class="instruction">DEFM "RET"</td>
+<td class="comment-1" rowspan="1">"RET".</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ef7"></span>9EF7</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Newline.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="9ef8"></span>9EF8</td>
+<td class="instruction">DEFM "BEH4:SET"</td>
+<td class="comment-1" rowspan="1">"BEH4:SET".</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9E76.html">9E76</a>
+</td>
+<td class="up">Up: <a href="../../source-code.html#9ea9">Map</a></td>
+<td class="next">
+Next: <a href="A002.html">A002</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../../dec/reference/source-code/40617.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>
