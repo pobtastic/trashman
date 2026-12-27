@@ -48,7 +48,8 @@ W <007>,$02 Current street section.
 W <00B>,$02 Dustcart waiting time.
 W <00D>,$02 Dustcart wait counter.
   <00F>,$01 First stop for the dustcart.
-T <010>,$0E,$0D:$01 Street name: "#STR<010>,$08($b==$80)".
+T <010>,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0({text})({image})
   <01E>,$02,$01 Trashman's movement delay.
   <020>,$03,$01 Slowdown and drunk counters.
 N <023> #MAP((#PC-<023>)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -152,11 +153,11 @@ HOUSE_NOTES = {
 
 # The title, label and image name for each message.
 MESSAGES = {
-    0xCD3E: ('One For The Road?',
+    0xCD3E: ('One for the road?',
              'OneForTheRoad', 'one-for-the-road'),
-    0xCD56: ("You're Supposed To Empty The Bin",
+    0xCD56: ("You're supposed to empty the bin",
              'SupposedToEmptyTheBin', 'empty-the-bin'),
-    0xCD86: ('Come In For A Quick Pint',
+    0xCD86: ('Come in for a quick pint',
              'QuickPint', 'quick-pint'),
     0xCDA6: ("Well, milk's better for you",
              'BetterForYou', 'milk'),
@@ -297,6 +298,8 @@ class Trashman:
                 'number': number,
                 'word': LEVEL_WORDS[number - 1],
                 'name': name.strip(),
+                'text': name,
+                'image': name.strip().lower().replace(' ', '-'),
                 'drawn_note': '.',
                 'address_note': '',
                 'houses': houses,
@@ -315,7 +318,7 @@ class Trashman:
                         address, attributes)
                 )
             if spare:
-                fields['spare'] = '\n  ${:04X},${:02X}'.format(
+                fields['spare'] = '\n  ${:04X},${:02X} Unused.'.format(
                     end - spare, spare)
             blocks.append(re.sub(
                 '<([0-9A-F]{3})>',

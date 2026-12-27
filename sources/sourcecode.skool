@@ -10,6 +10,7 @@
 ; #R$B96C@main. The last line carries on at #R$9EA9, but the interrupt routine
 ; (#R$9E9E@main) was placed over the #N$0B characters in between. From the
 ; finished game, these would have been "P (IX+32)", a newline and "J".
+@label=SourceCode_Hide_FrontDoor_LeftGarden
 t$9E76 DEFM ",(IX+23)"      ; "#STR(#PC,$04,$08)".
  $9E7E DEFB $0D             ; Newline.
  $9E7F DEFM "SET 0,(IX+24)" ; "#STR(#PC,$04,$0D)".
@@ -27,6 +28,7 @@ i$9E9E
 ; This matches the code from #R$B970@main, and carries on from
 ; #R$9E76. The label "BEH3" is #R$B944@main, and "BEH4" is #R$B983@main. The
 ; rest was overwritten by the interrupt vectors (#R$9F00@main).
+@label=SourceCode_Hide_LeftGarden
 t$9EA9 DEFM "R NZ,BEH3"     ; "#STR(#PC,$04,$09)".
  $9EB2 DEFB $0D             ; Newline.
  $9EB3 DEFM "POP IX"        ; "#STR(#PC,$04,$06)".
@@ -53,6 +55,7 @@ i$9F00
 ;
 ; This matches the end of the instruction at #R$B9A7@main. The label
 ; "CHB1" is #R$B9AE@main.
+@label=SourceCode_Check_StreetSide
 t$A002 DEFM "Z,CHB1" ; "#STR(#PC,$04,$06)".
 
 i$A008
@@ -61,6 +64,7 @@ i$A008
 ;
 ; This matches the code from #R$B9C4@main, which is used when Trashman is
 ; walking on the grass.
+@label=SourceCode_Check_Gate
 t$A03C DEFM "HL,DE"  ; "#STR(#PC,$04,$05)".
  $A041 DEFB $0D      ; Newline.
  $A042 DEFM "JR Z,C" ; "#STR(#PC,$04,$06)".
@@ -71,6 +75,7 @@ i$A048
 ;
 ; This matches the code from #R$B9D3@main, which makes the time run down
 ; faster.
+@label=SourceCode_Trodden_Grass
 t$A07C DEFM "L)"     ; "#STR(#PC,$04,$02)".
  $A07E DEFB $0D      ; Newline.
  $A07F DEFM "J"      ; "#STR(#PC,$04,$01)".
@@ -81,6 +86,7 @@ i$A080
 ;
 ; This matches the code from #R$B9E0@main. The label "CHB2" is
 ; #R$B9F6@main.
+@label=SourceCode_Check_Bonus
 t$A0B4 DEFM "Z,CHB2" ; "#STR(#PC,$04,$06)".
  $A0BA DEFB $0D      ; Newline.
  $A0BB DEFM "BIT 0"  ; "#STR(#PC,$04,$05)".
@@ -91,6 +97,7 @@ i$A0C0
 ;
 ; This matches the code from #R$B9F0@main. The label "CHB3" is
 ; #R$B9F2@main.
+@label=SourceCode_Open_FrontDoor
 t$A0F4 DEFM "NZ,CHB2" ; "#STR(#PC,$04,$07)".
  $A0FB DEFB $0D       ; Newline.
  $A0FC DEFM "CHB3"    ; "#STR(#PC,$04,$04)".
@@ -101,6 +108,7 @@ i$A100
 ;
 ; This matches the code from #R$B9FB@main. The start of the label is
 ; missing, but it's #R$BA04@main.
+@label=SourceCode_Check_Bin
 t$A134 DEFM "HBIN2"  ; "#STR(#PC,$04,$05)".
  $A139 DEFB $0D      ; Newline.
  $A13A DEFM "LD A,H" ; "#STR(#PC,$04,$06)".
@@ -111,6 +119,7 @@ i$A140
 ;
 ; This matches the code from #R$BA07@main. The label "CHG1" is
 ; #R$BA1D@main.
+@label=SourceCode_Check_Gate_Again
 t$A174 DEFM "NZ,CHG1" ; "#STR(#PC,$04,$07)".
  $A17B DEFB $0D       ; Newline.
  $A17C DEFM "LD A"    ; "#STR(#PC,$04,$04)".
@@ -120,6 +129,7 @@ i$A180
 ; Open The Gate
 ;
 ; This matches the code from #R$BA15@main.
+@label=SourceCode_Open_Gate
 t$A1B4 DEFM " 3,(HL)" ; "#STR(#PC,$04,$07)".
  $A1BB DEFB $0D       ; Newline.
  $A1BC DEFM "LD H"    ; "#STR(#PC,$04,$04)".
@@ -129,6 +139,7 @@ i$A1C0
 ; Close The Gate
 ;
 ; This matches the code from #R$BA20@main.
+@label=SourceCode_Close_Gate
 t$A1F4 DEFM "1)"     ; "#STR(#PC,$04,$02)".
  $A1F6 DEFB $0D      ; Newline.
  $A1F7 DEFM "POP IX" ; "#STR(#PC,$04,$06)".

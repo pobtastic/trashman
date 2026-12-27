@@ -1,6 +1,6 @@
 ; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
-; The pictures are drawn by the HtmlWriter in trashman.py.
+; The pictures are drawn by the HtmlWriter in tm.py.
 
 [Location:street-1:Montague Road]
 The data is at #R$D813. There are five bins to collect, and the bonus starts at

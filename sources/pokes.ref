@@ -20,7 +20,7 @@ This removes the code which subtracts one unit from the time.
 <div>POKE #R$A620,#N$00</div>
 </code>
 
-This simply removes the following command, which would otherwise decrease the players lives.
+This simply removes the following command, which would otherwise decrease the player's lives.
 <table>
   <tbody>
     <tr>
@@ -76,19 +76,30 @@ To the following (which is overwritten immediately, so just never actions the ju
   </tbody>
 </table>
 
-[Poke:timeLeft:Time left for current level (#N$00-#N$99)]
+The first change is enough by itself. #R$BF50 is the only place where Trashman
+can be killed, and it now always returns before it looks for anything hitting
+him. This also protects him from the bikes on the pavement, but the dog can
+still bite him (see #R$BE59).
+
+Without the first change, the second would treat being killed as finishing the
+street, so the player would move on to the next one.
+
+[Poke:time_left:Time left for current level (#N$00-#N$99)]
 <code>
 <div>POKE #R$C272(#N$C272),<em>nn</em></div>
 <div>POKE #R$C273(#N$C273),<em>nn</em></div>
 </code>
 
-For example, to set 2000 seconds:
+This sets the time left on the current street. Each value can be from #N$00 to
+#N$99, as the time is stored in BCD with the lowest digits first.
+
+For example, to set 2000 units:
 <code>
 <div>POKE #R$C272(#N$C272),#N$00</div>
 <div>POKE #R$C273(#N$C273),#N$20</div>
 </code>
 
-Or, to set 750 seconds:
+Or, to set 750 units:
 <code>
 <div>POKE #R$C272(#N$C272),#N$50</div>
 <div>POKE #R$C273(#N$C273),#N$07</div>

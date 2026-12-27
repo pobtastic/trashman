@@ -5,15 +5,15 @@
 ;
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @trashman.t2s
-;   sna2skool.py -H --ini ListRefs=2 -c sources/trashman.ctl Trashman.z80 > sources/trashman.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/tm.ctl Trashman.z80 > sources/tm.skool
 ;   sna2skool.py -H -c sources/source_code.ctl Trashman.z80 > sources/sourcecode.skool
-;   skool2html.py -H sources/trashman.skool -T dark -T wide -toOa
+;   skool2html.py -H sources/tm.skool -T dark -T wide -toOa
 
 [Config]
 Expand=#INCLUDE(Expand)
 RefFiles=bases.ref;analytics.ref;changelog.ref;facts.ref;graphics.ref;locations.ref;pokes.ref
 GameDir=trashman
-HtmlWriterClass=:trashman.TrashmanHtmlWriter
+HtmlWriterClass=:tm.TrashmanHtmlWriter
 
 [Game]
 Game=Trashman
@@ -36,8 +36,11 @@ Locations=Streets
 StreetMap=Street Map
 
 [Titles+]
+GameStatusBuffer=Game Status Buffer
 Locations=Streets
+MemoryMap=Memory Map
 StreetMap=Street Map
+UnusedMap=Unused Addresses
 sourcecode-Index=Source Code Remnants
 
 [Paths+]
@@ -68,6 +71,16 @@ Graphics
 DataTables
 OtherCode
 Reference
+
+[Index:DataTables:Data Tables And Buffers]
+GameStatusBuffer
+
+[Index:MemoryMaps:Memory Maps]
+MemoryMap
+RoutinesMap
+DataMap
+MessagesMap
+UnusedMap
 
 [Index:Graphics:Graphics]
 Graphics

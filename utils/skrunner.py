@@ -4,7 +4,7 @@ import sys
 import os
 
 TRASHMAN_HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TRASHMAN_SKOOL = '{}/sources/trashman.skool'.format(TRASHMAN_HOME)
+TM_SKOOL = '{}/sources/tm.skool'.format(TRASHMAN_HOME)
 
 SKOOLKIT_HOME = os.environ.get('SKOOLKIT_HOME')
 SKOOLKIT_TOOLS = "{}/tools".format(SKOOLKIT_HOME)
@@ -24,12 +24,12 @@ else:
 sys.stderr.write("Found SkoolKit in {}\n".format(skool2html.PACKAGE_DIR))
 
 def run_skool2asm():
-    skool2asm.main(['-H'] + sys.argv[1:] + [TRASHMAN_SKOOL])
+    skool2asm.main(['-H'] + sys.argv[1:] + [TM_SKOOL])
 
 def run_skool2html():
     options = "-c Config/InitModule={}:publish -d {}/build/html".format(SKOOLKIT_TOOLS, TRASHMAN_HOME)
     art.tprint("Trashman")
     hex = '-H --ini ListRefs=2 -c Config/GameDir=trashman --var pub=2'
     dec = '-D --ini ListRefs=2 -c Config/GameDir=trashman/dec --var pub=4'
-    skool2html.main(options.split() + hex.split() + sys.argv[1:] + [TRASHMAN_SKOOL])
-    skool2html.main(options.split() + dec.split() + sys.argv[1:] + [TRASHMAN_SKOOL])
+    skool2html.main(options.split() + hex.split() + sys.argv[1:] + [TM_SKOOL])
+    skool2html.main(options.split() + dec.split() + sys.argv[1:] + [TM_SKOOL])

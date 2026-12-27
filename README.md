@@ -14,13 +14,13 @@ to browse the latest release:
 To build the current development version of the disassembly, first obtain
 [SkoolKit](https://github.com/skoolkid/skoolkit). Then:
 
-    $ skool2html.py -H sources/trashman.skool
+    $ skool2html.py -H sources/tm.skool
 
 This builds the hexadecimal version. For decimal, use `-D` instead of `-H`.
 
 To build an assembly language source file that can be fed to an assembler:
 
-    $ skool2asm.py -H sources/trashman.skool > trashman.asm
+    $ skool2asm.py -H sources/tm.skool > tm.asm
 
 Disclaimer
 ----------

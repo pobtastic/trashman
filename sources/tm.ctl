@@ -16,10 +16,14 @@
 > $4000 @expand=#DEF(#OBJECT(addr)#PICTURE(#EVAL(#PEEK($addr)+#PEEK($addr+1)*256),#EVAL(#PEEK($addr-5)),#EVAL(#PEEK($addr+3)))(object-#EVAL(#PEEK($addr)+#PEEK($addr+1)*256)))
 > $4000 @expand=#DEF(#BIN(addr)#LET(bin=#PEEK($addr)+#PEEK($addr+1)*256)#IF({bin}==0)(none)#IF({bin}>0&&{bin}<$9000)(#R(#PEEK($addr)+#PEEK($addr+1)*256): )#IF({bin}>0)(#UDG({bin})))
 b $4000 Loading Screen
-D $4000 #UDGTABLE { =h Trashman Loading Screen } { #SCR$02(loading) } UDGTABLE#
 @ $4000 label=Loading
-  $4000,$1800,$20 Pixels
-  $5800,$0300,$20 Attributes
+D $4000 The picture which is shown while the game loads.
+N $4000 #UDGTABLE
+. { =h Trashman Loading Screen }
+. { #SCR$02(loading) }
+. UDGTABLE#
+  $4000,$1800,$20 Pixels.
+  $5800,$0300,$20 Attributes.
 
 i $5B00
 
@@ -46,6 +50,7 @@ D $7840 The attributes to go with #R$7080. Everything which moves around the
   $7840,$0280,$20
 
 b $7AC0 Stack Space
+@ $7AC0 label=Stack_Space
 D $7AC0 The stack starts at #R$7FF3 and grows down from there. The rest of this
 . is blank.
 S $7AC0,$052D
@@ -225,9 +230,8 @@ T $9EF8,$08
 
 b $9F00 Table: Interrupt Vectors
 @ $9F00 label=Table_InterruptVectors
-D $9F00 The game uses interrupt mode 2 with #REGi set to #N$9F. Every byte here
-. is
-. #N($9E), so the address is always #R$9E9E.
+D $9F00 The game uses interrupt mode 2 with #REGi set to #N$9F. Every byte in
+. this table is #N($9E), so the address is always #R$9E9E.
   $9F00,$0102,$10
 
 u $A002 Leftover Source Code
@@ -250,6 +254,7 @@ N $A008 #UDGTABLE(default,centre,centre)
 . { #PICTURE($A1A8,$01,$04)(bike-down-1)
 . | #PICTURE($A1E8,$01,$04)(bike-down-2) }
 . UDGTABLE#
+N $A008 Going up the street, beside the kerb (first frame).
   $A008,$08 #UDG(#PC)
 L $A008,$08,$05,$02
 @ $A030 label=Graphics_Bike_UpKerb_FirstFrame
@@ -389,7 +394,7 @@ N $A5A3 Start a new game from the control selection menu.
   $A5B5,$03 Call #R$A6D5.
   $A5B8,$03 Call #R$A77E.
 N $A5BB Play a street with the active player.
-@ $A5BB label=NewLevel
+@ $A5BB label=New_Level
   $A5BB,$03 Call #R$A944.
   $A5BE,$03 Call #R$A89B.
   $A5C1,$03 Call #R$A7F5.
@@ -410,7 +415,7 @@ N $A5DC The street is finished, so has the player completed the game?
   $A5EA,$03 Call #R$A7F5.
 N $A5ED Give the other player a turn, if there is one. Otherwise, switch back
 . again and keep going.
-@ $A5ED label=SwitchPlayers
+@ $A5ED label=Switch_Players
   $A5ED,$03 Call #R$A9D4.
   $A5F0,$02 Jump to #R$A5BB if the other player is still in play.
   $A5F2,$03 Call #R$A9D4.
@@ -483,17 +488,17 @@ N $A659 There's a new high score, so show the table before the other player has
   $A665,$02 Jump to #R$A672.
 N $A667 Trashman is killed in action. This ends the game for the active player,
 . however many lives they have left.
-@ $A667 label=GameOver_Dead
+@ $A667 label=Game_Over_Dead
   $A667,$03 Call #R$A9C5.
   $A66A,$03 Call #R$AAA9.
   $A66D,$03 Call #R$A8D4.
   $A670,$02 Jump to #R$A63A.
 N $A672 Nobody is left in play, so start again from the menu.
-@ $A672 label=Alias_JumpGameLoop
+@ $A672 label=Game_Over_Restart
   $A672,$03 Jump back to #R$A5A3.
 
-c $A675 Game Selection Menu
-@ $A675 label=GameMenu
+c $A675 Select Controls
+@ $A675 label=Select_Controls
 D $A675 Prints the control selection menu, and waits for a choice.
 N $A675 Print "Please select method of control".
   $A675,$09 Using #R$B081 print #R$AB8B at #N$4820 (screen buffer).
@@ -508,7 +513,7 @@ N $A699 Print "4 : Cursor key type joysticks".
 N $A6A2 Wait for one of the keys to be pressed. The cursor joysticks use the
 . same routine as the keyboard.
   $A6A2,$03 Set the port to read from.
-@ $A6A5 label=GameMenu_Loop
+@ $A6A5 label=Select_Controls_Loop
   $A6A5,$02 Read from the keyboard;
 . #TABLE(default,centre,centre,centre,centre,centre,centre)
 . { =h,r2 Port Number | =h,c5 Bit }
@@ -525,7 +530,7 @@ N $A6A2 Wait for one of the keys to be pressed. The cursor joysticks use the
   $A6BC,$04 Jump back to #R$A6A5 if "3" isn't being pressed.
 N $A6C0 #HTML(The controller routine is written as the target address for a
 . <code>CALL</code> operation at #R$B6BB.)
-@ $A6C0 label=GameMenu_WriteControl
+@ $A6C0 label=Select_Controls_WriteControl
   $A6C0,$03 Write the controller routine to *#R$B6BB(#N$B6BC).
   $A6C3,$03 Call #R$A7FB.
   $A6C6,$01 Return.
@@ -546,7 +551,7 @@ N $A6CF This misses the return address for #R$A6D5, so two bytes of the stack
   $A6CF,$03 Discard the last three values from the stack.
   $A6D2,$03 Jump to #R$A5A3.
 
-c $A6D5 Get Players Name
+c $A6D5 Get Players' Names
 @ $A6D5 label=Player_Name
 D $A6D5 Prints the job advert and asks for the players' names.
   $A6D5,$09 Using #R$B081 print #R$AC0C at #N$4828 (screen buffer).
@@ -575,7 +580,7 @@ N $A71F There's a second player, so ask for their name too.
   $A73F,$01 Return.
 
 c $A740 Blank The Middle Of The Attribute Buffer
-@ $A740 label=BlankMiddleAttributeBuffer
+@ $A740 label=Blank_MiddleAttributeBuffer
 D $A740 Sets the middle third of the screen to #COLOUR($30), and the border to
 . match.
   $A740,$0D Write #COLOUR$30 to #N$0100 bytes from #N$5900 (attribute buffer).
@@ -583,8 +588,9 @@ D $A740 Sets the middle third of the screen to #COLOUR($30), and the border to
   $A751,$01 Return.
 
 c $A752 Prepare News Flash Screen
-@ $A752 label=PrepareAttributeBuffer
-D $A752 Turns the screen black for the news flash.
+@ $A752 label=Prepare_AttributeBuffer
+D $A752 Sets the middle third of the screen to #COLOUR($07), and the border to
+. #INK($00), for the news flash.
   $A752,$0D Write #COLOUR$07 to #N$0100 bytes from #N$5900 (attribute buffer).
   $A75F,$04 Set the border colour to #INK$00.
   $A763,$02 Use #COLOUR$00 for the lines at the top and the bottom.
@@ -596,7 +602,7 @@ N $A765 Colour the top two lines and the bottom two lines. #R$A8D4 also uses
   $A77D,$01 Return.
 
 c $A77E Blank The Middle Of The Screen
-@ $A77E label=BlankMiddleScreenBuffer
+@ $A77E label=Blank_MiddleScreenBuffer
 D $A77E Clears the middle third of the screen.
   $A77E,$0D Write #N$00 to #N$0800 bytes from #N$4800 (screen buffer).
   $A78B,$01 Return.
@@ -702,15 +708,15 @@ N $A818 The player pressed "down".
   $A821,$01 Move down to the previous letter.
   $A822,$02 Jump to #R$A82E.
 N $A824 Going up from a space starts again from "A".
-@ $A824 label=NameSelect_BackTo_A
+@ $A824 label=Handler_NameSelect_BackTo_A
   $A824,$02,c$01 Set the letter to #N$41 (ASCII "A").
   $A826,$02 Jump to #R$A82E.
 N $A828 The space comes after "Z" going up, and after "A" going down.
-@ $A828 label=NameSelect_Space
+@ $A828 label=Handler_NameSelect_Space
   $A828,$02,c$01 Set the letter to #N$20 (ASCII "space").
   $A82A,$02 Jump to #R$A82E.
 N $A82C Going down from a space carries on from "Z".
-@ $A82C label=NameSelect_BackTo_Z
+@ $A82C label=Handler_NameSelect_BackTo_Z
   $A82C,$02,c$01 Set the letter to #N$5A (ASCII "Z").
 @ $A82E label=Handler_NameSelect_Write
   $A82E,$01 Store the letter in the name.
@@ -737,7 +743,7 @@ N $A84A The letter counter counts down, so take it away from the end of the
   $A856,$02 Underline the letter.
   $A858,$01 Return.
 
-c $A859 Controller: Yes/ No
+c $A859 Controller: Yes/No
 @ $A859 label=Controller_Yes_No
 D $A859 Swaps between "NO" and "YES" when up or down is pressed, until "fire" is
 . pressed.
@@ -764,7 +770,7 @@ M $A872,$07 Flip the "two player game" flag in *#R$AB8A.
   $A87C,$06 Call #R$A7FE with a pitch of #N($0080,$04,$04).
   $A882,$02 Jump to #R$A859.
 
-c $A884 Handler: Print Yes/ No
+c $A884 Handler: Print Yes/No
 @ $A884 label=Handler_Yes_No
 D $A884 Prints the current answer to whether there are any more applicants.
 R $A884 A The game flags (see #R$AB8A)
@@ -797,7 +803,7 @@ N $A89E Print "Trashman ".
   $A8AC,$03 Point #REGhl at #R$ACA6.
   $A8AF,$02 Jump to #R$A8B4 if player one is active.
   $A8B1,$03 Point #REGhl at #R$ACC7 instead.
-@ $A8B4 label=StreetIntro_PrintName
+@ $A8B4 label=Handler_StreetIntroduction_PrintName
   $A8B4,$03 Call #R$B081.
   $A8B7,$01 Move back over the ")" from the end of the name.
 N $A8B8 Print " go and collect".
@@ -853,7 +859,7 @@ N $A937 Put the colours back to normal.
   $A943,$01 Return.
 
 c $A944 Initialise Street
-@ $A944 label=InitialiseStreet
+@ $A944 label=Initialise_Street
 D $A944 Sets everything up for the active player's next street.
   $A944,$05 Fetch the active player's level, using *#R$AB7E.
   $A949,$09 Copy the active player's score to #R$CB96.
@@ -863,7 +869,7 @@ N $A953 From level #N$0A onwards, returning a bin can wake up the dog.
   $A958,$04 Jump to #R$A95E if the level is lower than #N$0A.
   $A95C,$02 Write #N$08 to *#R$BA69(#N$BA6A).
 N $A95E Use the level as an offset into the table of levels.
-@ $A95E label=InitialiseStreet_Max
+@ $A95E label=Initialise_Street_FindLevel
   $A95E,$08 Point #REGix at the entry in #R$B073 for this level.
   $A966,$06 Fetch the address of the level data.
   $A96C,$08 Copy #N$0217 bytes of level data to #R$C270.
@@ -871,7 +877,7 @@ N $A95E Use the level as an offset into the table of levels.
   $A979,$01 Return.
 
 c $A97A Initialise New Game
-@ $A97A label=InitialiseNewGame
+@ $A97A label=Initialise_NewGame
 D $A97A Resets both of the players.
   $A97A,$03 Point #REGhl at #R$AB80.
   $A97D,$03 Set the starting lives to #N$03.
@@ -883,8 +889,8 @@ D $A97A Resets both of the players.
   $A999,$05 Write #N$00 to *#R$AB8A.
   $A99E,$01 Return.
 
-c $A99F Finished Street
-@ $A99F label=FinishedStreet
+c $A99F Print Street Finished
+@ $A99F label=Print_StreetFinished
 D $A99F Congratulates the active player on finishing a street.
   $A99F,$03 Call #R$A77E.
   $A9A2,$03 Call #R$A740.
@@ -894,13 +900,13 @@ N $A9A5 Print " Good days work  there, Trashman".
   $A9B3,$03 Point #REGhl at #R$ACA6.
   $A9B6,$02 Jump to #R$A9BB if player one is active.
   $A9B8,$03 Point #REGhl at #R$ACC7 instead.
-@ $A9BB label=FinishedStreet_Print
+@ $A9BB label=Print_StreetFinished_Print
   $A9BB,$03 Call #R$B081.
   $A9BE,$01 Move back over the ")" from the end of the name.
 N $A9BF Print the "Tomorrow we've another street for you." messaging.
   $A9BF,$06 Using #R$B081 print #R$ADB9.
 N $A9C5 Save the score, so that it's kept while the other player has their turn.
-@ $A9C5 label=CopyScore_ActiveScore
+@ $A9C5 label=Copy_ActiveScore
   $A9C5,$06 Point #REGde at the active player's score, using *#R$AB7E.
   $A9CB,$08 Copy #N($0003,$04,$04) bytes from #R$CB96.
   $A9D3,$01 Return.
@@ -937,7 +943,7 @@ N $A9F5 Print "Trashman ".
 @ $AA0B label=Print_SlowWarning_Name
   $AA0B,$03 Call #R$B081.
   $AA0E,$01 Move back over the ")" from the end of the name.
-N $AA0F Print ", you're  slow.".
+N $AA0F Print ", you're  slow. We've had complaints  about your activities in ".
   $AA0F,$06 Using #R$B081 print #R$AE33.
 N $AA15 Print the street name.
   $AA15,$06 Using #R$B081 print #R$C280.
@@ -956,8 +962,8 @@ N $AA2B Print " more and you're fired.".
 N $AA32 Nothing reaches this.
   $AA32,$01 Return.
 
-c $AA33 You're Fired
-@ $AA33 label=FiredScreen
+c $AA33 Print Fired Message
+@ $AA33 label=Print_FiredMessage
 D $AA33 Tells the active player that they've been fired.
   $AA33,$03 Call #R$A77E.
   $AA36,$03 Call #R$A740.
@@ -1006,20 +1012,20 @@ N $AA99 Print " pts.".
 . until all four have been printed.
   $AAA8,$01 Return.
 
-c $AAA9 New High Score
-@ $AAA9 label=NewHighScore
+c $AAA9 Add High Score
+@ $AAA9 label=Add_HighScore
 D $AAA9 Adds the active player to the High Score table if their score is good
 . enough. Each entry is a name and its terminator, followed by three bytes for
 . the score.
   $AAA9,$04 Point #REGix at #R$B043.
   $AAAD,$02 Set a counter for the four high scores.
 N $AAAF Compare the two scores, starting with the highest digits.
-@ $AAAF label=NewHighScore_CheckLoop
+@ $AAAF label=Add_HighScore_CheckLoop
   $AAAF,$07 Point #REGhl at the last byte of the active player's score, using
 . *#R$AB7E.
   $AAB6,$01 Fetch the highest digits of the active player's score.
   $AAB7,$05 Jump to #R$AAC9 if they're the same as this entry, or higher.
-@ $AABC label=NewHighScore_NextEntry
+@ $AABC label=Add_HighScore_NextEntry
   $AABC,$05 Move to the next entry (each one is #N$0C bytes long).
   $AAC1,$02 Decrease the entry counter by one and loop back to #R$AAAF until all
 . four have been checked.
@@ -1028,7 +1034,7 @@ N $AAC3 The score wasn't high enough.
   $AAC8,$01 Return.
 N $AAC9 The highest digits are the same or better. Keep going until there's a
 . difference.
-@ $AAC9 label=NewHighScore_CheckDigits
+@ $AAC9 label=Add_HighScore_CheckDigits
   $AAC9,$02 Jump to #R$AADD if the active player's score is higher.
   $AACB,$02 Fetch the middle digits of the active player's score.
   $AACD,$05 Jump to #R$AABC if they're lower than this entry.
@@ -1037,25 +1043,25 @@ N $AAC9 The highest digits are the same or better. Keep going until there's a
   $AAD6,$05 Jump to #R$AABC if they're lower than this entry.
   $AADB,$02 Jump to #R$AABC if both scores are the same.
 N $AADD The score belongs here, so move everything below it down by one place.
-@ $AADD label=NewHighScore_MakeRoom
+@ $AADD label=Add_HighScore_MakeRoom
   $AADD,$03 Decrease the entry counter by one and jump to #R$AAEF if this is the
 . last place in the table.
   $AAE0,$02 Start with a length of #N$00.
-@ $AAE2 label=NewHighScore_MakeRoom_Loop
+@ $AAE2 label=Add_HighScore_MakeRoom_Loop
   $AAE2,$02 Add the length of one entry (#N$0C bytes).
   $AAE4,$02 Decrease the entry counter by one and loop back to #R$AAE2 until all
 . of the entries have been counted.
   $AAE6,$01 Copy the length into #REGc.
   $AAE7,$08 Move the entries down, starting from the end of the table.
 N $AAEF Write the new entry.
-@ $AAEF label=NewHighScore_Write
+@ $AAEF label=Add_HighScore_Write
   $AAEF,$03 Point #REGde at the new entry (using the stack).
   $AAF2,$05 Set the "on High Score table" flag in *#R$AB8A.
   $AAF7,$02 Test whether player two is active.
   $AAF9,$03 Point #REGhl at #R$ACA6.
   $AAFC,$02 Jump to #R$AB01 if player one is active.
   $AAFE,$03 Point #REGhl at #R$ACC7 instead.
-@ $AB01 label=NewHighScore_WriteName
+@ $AB01 label=Add_HighScore_WriteName
   $AB01,$05 Copy the #N($0008,$04,$04) letters of the name.
   $AB06,$01 Skip the terminator.
   $AB07,$05 Point #REGhl at the active player's score, using *#R$AB7E.
@@ -1101,7 +1107,7 @@ N $AB73 Print the active player's score.
   $AB7D,$01 Return.
 
 g $AB7E Pointer To Active Player
-@ $AB7E label=ActivePlayer
+@ $AB7E label=Active_Player
 D $AB7E Points at the lives for whichever player is active, either #R$AB80 or
 . #R$AB85.
 W $AB7E,$02
@@ -1134,8 +1140,8 @@ D $AB8A #TABLE(default,centre,centre,centre,centre)
 B $AB8A,$01
 
 t $AB8B Messaging: Selection Screen
-D $AB8B Each string uses #N$80 as a terminator (bit 7 is set).
 @ $AB8B label=Messaging_SelectControl
+D $AB8B Each string uses #N$80 as a terminator (bit 7 is set).
   $AB8B,$20,$1F:$01 #FONT$E417,attr=$30,chars=0(Please select method of control)(select-01)
 @ $ABAB label=Messaging_SelectKeyboard
   $ABAB,$1D,$1C:$01 #FONT$E417,attr=$30,chars=0(1 : Keyboard ( cursor keys ))(select-02)
@@ -1157,13 +1163,17 @@ t $AC0C Messaging: Situation Vacant
 . { #FONT$E417,attr=$30,chars=0(his drink.)(situation-vacant-5) }
 . TABLE#
 
-t $AC8F Messaging: Enter Applicants Name (1UP)
+t $AC8F Messaging: Enter Applicants Name
 @ $AC8F label=Messaging_EnterName1UP
-  $AC8F,$21,$17,$08,$01:$01 #FONT$E417,attr=$30,chars=0(Enter applicants name (        ))(applicant-name)
+  $AC8F,$17 #FONT$E417,attr=$30,chars=0(Enter applicants name &#40;)(applicant-name)
 @ $ACA6 label=Name_1UP
+  $ACA6,$08 Player one's name.
+  $ACAE,$02,$01:$01 #FONT$E417,attr=$30,chars=0(&#41;)(close-bracket)
 @ $ACB0 label=Messaging_EnterName2UP
-  $ACB0,$21,$17,$08,$01:$01 #FONT$E417,attr=$30,chars=0(Enter applicants name (        ))(applicant-name)
+  $ACB0,$17 #FONT$E417,attr=$30,chars=0(Enter applicants name &#40;)(applicant-name)
 @ $ACC7 label=Name_2UP
+  $ACC7,$08 Player two's name.
+  $ACCF,$02,$01:$01 #FONT$E417,attr=$30,chars=0(&#41;)(close-bracket)
 @ $ACD1 label=Messaging_AnyMoreApplicants
   $ACD1,$21,$20:$01 #FONT$E417,attr=$30,chars=0(Any more applicants             )(more-applicants)
 @ $ACF2 label=Messaging_No
@@ -1208,6 +1218,7 @@ t $AE07 Messaging: Trashman Of The Year Nominations
   $AE07,$21,$20:$01 #FONT$E417,attr=$30,chars=0(TRASHMAN OF THE YEAR NOMINATIONS)(nominations)
 @ $AE28 label=Messaging_Pts
   $AE28,$06,$05:$01 #FONT$E417,attr=$30,chars=0( pts.)(pts)
+N $AE2E Nothing uses these spaces.
   $AE2E,$05,$04:$01 #FONT$E417,attr=$30,chars=0(    )(four-spaces)
 
 t $AE33 Messaging: Slow Warning
@@ -1309,20 +1320,20 @@ D $B073 Points to the data for each level.
 L $B073,$02,$07
 
 c $B081 Print String
-@ $B081 label=PrintString
+@ $B081 label=Print_String
 D $B081 Prints a message in the game's own font. Bit 7 is set at the end of each
 . message.
 R $B081 DE Screen buffer address
 R $B081 HL Pointer to the message
 R $B081 O:DE Screen buffer address after the message
   $B081,$01 Fetch the first letter of the message.
-@ $B082 label=PrintString_Loop
+@ $B082 label=Print_String_Loop
   $B082,$02 Stash the screen address and the message pointer on the stack.
 N $B084 The font starts at #N$20 (ASCII "space"), so its base address is #N$0100
 . bytes earlier than #R$E417.
   $B084,$0B Point #REGhl at the font graphics for this letter.
   $B08F,$02 Set a counter for the #N$08 pixel lines in a letter.
-@ $B091 label=PrintString_Copy
+@ $B091 label=Print_String_Copy
   $B091,$02 Copy one pixel line of the letter to the screen.
   $B093,$01 Move on to the next pixel line of the letter.
   $B094,$01 Move down one pixel line on the screen.
@@ -1335,7 +1346,7 @@ N $B084 The font starts at #N$20 (ASCII "space"), so its base address is #N$0100
   $B09F,$02 Jump to #R$B082.
 
 c $B0A1 Start Game
-@ $B0A1 label=StartGame
+@ $B0A1 label=Start_Game
 D $B0A1 Plays one street. This returns when it's been finished, when the time
 . has run out, or when Trashman has been killed.
 N $B0A1 The first thing to happen is scrolling forward to the first pair of
@@ -1386,11 +1397,11 @@ N $B119 Print the street name.
   $B122,$01 Return.
 
 c $B123 Paint Background Yellow
-@ $B123 label=PaintYellow
+@ $B123 label=Paint_Yellow
 D $B123 Paints two whole lines #COLOUR$30.
 R $B123 HL Attribute buffer address
   $B123,$02 Set a counter for the #N$40 character blocks in two lines.
-@ $B125 label=PaintYellow_Loop
+@ $B125 label=Paint_Yellow_Loop
   $B125,$02 Write #COLOUR$30 to this character block.
   $B127,$01 Move right one character block.
   $B128,$02 Decrease the counter by one and loop back to #R$B125 until both
@@ -2193,7 +2204,11 @@ c $B6BB Read Controls
 @ $B6BB label=Read_Controls
 D $B6BB Reads whichever controls were picked from the menu. #R$A6C0 changes the
 . address which is called here to one of:
-. #TABLE(default) { #R$B6BF } { #R$B6E5 } { #R$B703 } TABLE#
+. #TABLE(default,centre)
+. { #R$B6BF }
+. { #R$B6E5 }
+. { #R$B703 }
+. TABLE#
 R $B6BB O:E Control response
   $B6BB,$03 Call #R$B6BF.
   $B6BE,$01 Return.
@@ -2280,7 +2295,7 @@ R $B703 O:E Control response
   $B721,$02 Set the response to #N$C0 ("no action").
   $B723,$01 Return.
 
-c $B724 Handle Trashman Movement
+c $B724 Handler: Trashman Movement
 @ $B724 label=Handler_TrashmanMovement
 D $B724 Moves Trashman, and deals with everything which can happen to him as he
 . walks around: collecting, emptying and returning bins, treading on the grass,
@@ -2486,6 +2501,8 @@ N $B881 Trashman is coming out from being hidden.
   $B884,$02 Fetch the new position, but keep a copy on the stack.
 @ $B886 label=Trashman_StepTestGarden
   $B886,$03 Call #R$B99F.
+N $B889 Trashman is definitely moving. If something had been in his way then the
+. step would already have been abandoned.
 @ $B889 label=Trashman_StepFinish
   $B889,$01 Restore the new position from the stack.
 N $B88A The dog also uses the code from here onwards, so #REGix might be
@@ -2616,8 +2633,8 @@ N $B99F See what Trashman is walking on, and whether he's reached the gate or
   $B9A1,$04 Point #REGix at the current section of the street (*#R$C277).
   $B9A5,$04 Jump to #R$B9AE if he's on the left side of the street.
   $B9A9,$05 Move #REGix on to the house on the right.
-N $B9AE Keep off the grass! This is anything with green PAPER beneath his feet,
-. except at the gate.
+N $B9AE Keep off the grass! This is anything with PAPER #INK$04 beneath his
+. feet, except at the gate.
 @ $B9AE label=Trashman_TestGrass
   $B9AE,$01 Stash the new position on the stack.
   $B9AF,$05 Fetch the attribute byte from one row below the new position.
@@ -2857,7 +2874,7 @@ N $BB55 Now check the other side of the street.
   $BB6F,$03 Write the result to *#R$BB24(#N$BB25).
   $BB72,$01 Return.
 
-c $BB73 Handle Front Doors
+c $BB73 Handler: Front Doors
 @ $BB73 label=Handler_FrontDoors
 D $BB73 Opens and closes the front doors, and handles what the householders have
 . to say. When a door opens, one of four offers is picked at random for that
@@ -3121,7 +3138,7 @@ N $BD75 It's time to go. Trashman now has the full waiting time at the next
   $BD80,$08 Add #N$04 to *#R$C27F.
   $BD88,$01 Return.
 
-c $BD89 Handle Dog Movement
+c $BD89 Handler: Dog Movement
 @ $BD89 label=Handler_DogMovement
 D $BD89 Decides where the dog goes. It chases Trashman while he's in one of the
 . gardens, unless he's already hurt. Otherwise, it goes back home through the
@@ -3213,6 +3230,9 @@ N $BE1C #R$BE75 doesn't return here if the dog moves, so the code only carries
   $BE28,$06 Call #R$BE75 with the first direction.
   $BE2E,$04 Set the "going around an obstacle" flag.
   $BE32,$03 Change to the second direction.
+N $BE35 Carry on in the direction which the dog is facing now. This is either
+. its way around an obstacle, or the second direction. The first direction is
+. only tried again if this is blocked.
 @ $BE35 label=Dog_KeepGoing
   $BE35,$03 Call #R$BE75.
   $BE38,$04 Clear the "going around an obstacle" flag.
@@ -3233,7 +3253,7 @@ c $BE59 Handler: Bitten By Dog
 @ $BE59 label=Handler_BittenByDog
 D $BE59 Checks if the dog has caught Trashman, by comparing their attribute
 . buffer addresses. If they match then Trashman is slowed down for a while, and
-. the "#STR($C221,$03,$20) #STR($C241,$03,$08)" message is printed.
+. #R$C221 is printed.
 R $BE59 IX Pointer to the dog's data (#R$C356)
 N $BE59 Trashman's data (#R$C36E) is #N$18 bytes after the dog's data, so
 . *#REGix+#N$28 is Trashman's own position (his offset #N$10).
@@ -3243,10 +3263,7 @@ N $BE59 Trashman's data (#R$C36E) is #N$18 bytes after the dog's data, so
 N $BE69 The dog has caught Trashman.
 @ $BE69 label=Handler_BittenByDog_Caught
   $BE69,$05 Write #N$64 to *#R$C290 to slow Trashman down.
-  $BE6E,$06 Using #R$BC9E print: #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Ouch!  Scat, before I bite  YOUR)(leg-orf-1) }
-. { #FONT$E417,attr=$30,chars=0(leg orf.)(leg-orf-2) }
-. TABLE#
+  $BE6E,$06 Using #R$BC9E print #R$C221.
   $BE74,$01 Return.
 
 c $BE75 Move Dog
@@ -3399,14 +3416,11 @@ N $BF79 Something has hit Trashman. The column shows whether he's on the road.
 
 c $BF8E Handler: Hit By Bike
 @ $BF8E label=Handler_HitByBike
-D $BF8E Trigger the sound effect and display the message when Trashman is hit
-. by a bike.
+D $BF8E Slows Trashman down after he's been hit by a bike, plays a sound effect
+. and prints a message.
   $BF8E,$05 Write #N$50 to *#R$C290 to slow Trashman down.
-  $BF93,$05 Update #R$CC3D to enable the "hit by bike" sound effect.
-  $BF98,$06 Using #R$BC9E print: #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Ouch!    Ge'orf the pavement you)(brat-1) }
-. { #FONT$E417,attr=$30,chars=0(brat.)(brat-2) }
-. TABLE#
+  $BF93,$05 Set bit 5 of *#R$CC3D.
+  $BF98,$06 Using #R$BC9E print #R$C24A.
   $BF9E,$01 Return.
 
 c $BF9F Flash Trashman
@@ -3589,6 +3603,8 @@ N $C0D8 The graphics data is all of the tile addresses, followed by all of the
   $C0E2,$03 Fetch the full height of the object.
   $C0E5,$06 Jump to #R$C0ED if the object is only one column wide.
   $C0EB,$02 Double this, as there are two tiles in each row.
+N $C0ED #REGbc is now the number of tiles in the whole object, which gives the
+. length of the tile addresses to skip over.
 @ $C0ED label=Place_StreetObject_CopyAttributes
   $C0ED,$02 Double this, as each tile address is two bytes.
   $C0EF,$01 Move past the tile addresses to the attributes.
@@ -3752,7 +3768,7 @@ D $C1E5 The current random number, which is updated by #R$C1CD.
 B $C1E5,$02,$01
 
 g $C1E7 Table: Movement Offsets
-@ $C1E7 label=MovementOffsets
+@ $C1E7 label=Movement_Offsets
 D $C1E7 What to add to a position to move by one character block. These are in
 . the same order as the directions.
 W $C1E7,$02 Right.
@@ -3782,7 +3798,7 @@ t $C221 Messaging: Ouch! Scat, before I bite YOUR leg orf
 . { #FONT$E417,attr=$30,chars=0(leg orf.)(leg-orf-2) }
 . TABLE#
 
-t $C24A Messaging: Ouch! Ge'orf the pavement youbrat
+t $C24A Messaging: Ouch! Ge'orf the pavement you brat
 @ $C24A label=Messaging_Brat
   $C24A,$26,$20,$05:$01 #TABLE(default)
 . { #FONT$E417,attr=$30,chars=0(Ouch!    Ge'orf the pavement you)(brat-1) }
@@ -3808,7 +3824,7 @@ g $C272 Time Remaining
 D $C272 The time left, which is also the bonus for finishing the street. This is
 . stored in BCD with the lowest digits first, so for "250" the first byte is
 . #N$50 and the second is #N$02.
-N $C272 See #POKE(timeLeft,Time Left).
+N $C272 See #POKE(time_left,Time left for current level).
 B $C272,$02,$01
 
 g $C274 Bin Points
@@ -3859,7 +3875,9 @@ B $C27F,$01
 
 t $C280 Messaging: Road Name
 @ $C280 label=Messaging_RoadName
-  $C280,$0E,$0D:$01
+D $C280 The name of the current street. This is only a placeholder until
+. #R$A944 copies in the data for the street.
+  $C280,$0E,$0D:$01 Placeholder.
 
 g $C28E Trashman Movement Delay
 @ $C28E label=Trashman_MovementDelay
@@ -4020,7 +4038,7 @@ D $C38D The houses along the current street, starting with the empty space
 . TABLE#
 B $C38D,$FA,$0C
 
-u $C487 Unused
+u $C487
 S $C487,$0E
 
 b $C495 Table: Trashman Animation
@@ -4239,7 +4257,7 @@ N $C9F3 This frame starts two bytes before the end of the previous one.
   $CA93,$20,$10 #SPRITE($CA93,$01,$02)(dog-up-stride)
 
 c $CAB3 Print Number
-@ $CAB3 label=PrintNumber
+@ $CAB3 label=Print_Number
 D $CAB3 Prints a BCD number, using spaces instead of any zeros at the front. If
 . the whole number is zero then only spaces are printed.
 R $CAB3 B Number of bytes to print (each one holds two digits)
@@ -4262,15 +4280,15 @@ N $CAC1 Rotating the byte again gives the second digit.
 . whole number is done.
   $CAD4,$01 Return.
 N $CAD5 The number has started, so from here on any zeros are printed too.
-@ $CAD5 label=PrintNumber_Loop
+@ $CAD5 label=Print_Number_Loop
   $CAD5,$04 Rotate the first digit of this byte into #REGa.
   $CAD9,$01 Stash the digit on the stack.
-@ $CADA label=PrintNumber_FirstDigit
+@ $CADA label=Print_Number_FirstDigit
   $CADA,$05 Call #R$CAEF with the digit converted to ASCII (by adding #N$30).
   $CADF,$01 Restore the previous digit from the stack.
   $CAE0,$02 Rotate the second digit into #REGa.
   $CAE2,$01 Stash the digit on the stack.
-@ $CAE3 label=PrintNumber_SecondDigit
+@ $CAE3 label=Print_Number_SecondDigit
   $CAE3,$05 Call #R$CAEF with the digit converted to ASCII (by adding #N$30).
   $CAE8,$01 Restore the previous digit from the stack.
   $CAE9,$02 Rotate the byte once more, to put it back to how it was.
@@ -4280,7 +4298,7 @@ N $CAD5 The number has started, so from here on any zeros are printed too.
   $CAEE,$01 Return.
 
 c $CAEF Print Character
-@ $CAEF label=PrintCharacter
+@ $CAEF label=Print_Character
 D $CAEF Prints one character in the game's own font.
 R $CAEF A ASCII code of the character
 R $CAEF DE Screen buffer address
@@ -4290,7 +4308,7 @@ N $CAF1 As in #R$B081, the base address is #N$0100 bytes before #R$E417.
   $CAF1,$0B Point #REGhl at the font graphics for this character.
   $CAFC,$01 Stash the screen buffer address on the stack.
   $CAFD,$02 Set a counter for the #N$08 pixel lines in a character.
-@ $CAFF label=PrintCharacter_Loop
+@ $CAFF label=Print_Character_Loop
   $CAFF,$02 Copy one pixel line of the character to the screen.
   $CB01,$01 Move on to the next pixel line of the character.
   $CB02,$01 Move down one pixel line on the screen.
@@ -4321,7 +4339,7 @@ N $CB19 #R$A8D4 calls this directly, to print the score in the news flash.
   $CB21,$01 Return.
 
 c $CB22 Add Points To Score
-@ $CB22 label=AddPointsToScore
+@ $CB22 label=Add_PointsToScore
 D $CB22 Adds points to the active player's score. Both are stored in BCD, with
 . their lowest digits first.
 R $CB22 HL Pointer to the points to add (two bytes)
@@ -4329,8 +4347,9 @@ R $CB22 HL Pointer to the points to add (two bytes)
   $CB26,$08 Add the lowest two digits.
   $CB2E,$01 Move to the next byte of the points.
   $CB2F,$08 Add the middle two digits, along with anything carried over.
-N $CB37 The points only have two bytes, so all that's left is the carry. There's
-. no <code>DAA</code> after this one, so the highest digits aren't kept as BCD.
+N $CB37 #HTML(The points only have two bytes, so all that's left is the carry.
+. There's no <code>DAA</code> after this one, so the highest digits aren't kept
+. as BCD.)
   $CB37,$08 Add anything carried over to the highest two digits.
   $CB3F,$01 Return.
 
@@ -4373,7 +4392,8 @@ R $CB65 O:HL Pointer to whatever follows the bonus
   $CB73,$01 Move on to the next byte of the bonus.
   $CB74,$08 Add the highest digits of the bonus, along with any carry.
   $CB7C,$01 Move past the bonus.
-  $CB7D,$02 Jump to #R$CB93 if there's still less than #N$100 units left.
+  $CB7D,$02 Jump to #R$CB93 if there's still less than a hundred units
+. left.
 N $CB7F Time isn't short any more, so stop the counter from flashing.
   $CB7F,$04 #REGix=#N$583B (attribute buffer).
   $CB83,$10 Turn FLASH off for all four digits.
@@ -4381,21 +4401,19 @@ N $CB7F Time isn't short any more, so stop the counter from flashing.
   $CB93,$02 Restore #REGix from the stack.
   $CB95,$01 Return.
 
-g $CB96 Active Players Score
+g $CB96 Active Player's Score
 @ $CB96 label=ActivePlayer_Score
-D $CB96 The current players score for display. Stored as e.g.
-.
+D $CB96 The active player's score, which is stored in BCD with the lowest digits
+. first. For example, a score of "112233" is stored as:
 . #TABLE(default,centre,centre)
 . { =h Location | =h Value }
 . { #R$CB96(#N$CB96) | #N$33 }
 . { #R$CB97(#N$CB97) | #N$22 }
 . { #R$CB98(#N$CB98) | #N$11 }
 . TABLE#
-.
-. For a score of "112233" points.
 B $CB96,$03,$01
 
-g $CB99 Inactive Players Score
+g $CB99 Inactive Player's Score
 @ $CB99 label=InactivePlayer_Score
 D $CB99 See #R$CB96 for explanation.
 B $CB99,$03,$01
@@ -4502,7 +4520,7 @@ D $CC3B How long to wait between each movement of the speaker. Longer delays
 W $CC3B,$02
 
 g $CC3D Sound Effect
-@ $CC3D label=SoundEffect
+@ $CC3D label=Sound_Effect
 D $CC3D #TABLE(default,centre,centre)
 . { =h Bit | =h Meaning }
 . { #N$00 | Tone, using the pitch in #R$CC3B }
@@ -4525,21 +4543,21 @@ W $CC3E,$02 Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
   $CC40,$01 How long Trashman stays inside.
   $CC41,$02 Bonus.
 W $CC43,$02 Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
-  $CC45,$01
+  $CC45,$01 Unused.
 L $CC3E,$08,$20
 
-t $CD3E Messaging: One For The Road?
+t $CD3E Messaging: One for the road?
 @ $CD3E label=Messaging_OneForTheRoad
   $CD3E,$18,$17:$01 #FONT$E417,attr=$30,chars=0(One for the road? (250))(one-for-the-road)
 
-t $CD56 Messaging: You're Supposed To Empty The Bin
+t $CD56 Messaging: You're supposed to empty the bin
 @ $CD56 label=Messaging_SupposedToEmptyTheBin
   $CD56,$30,$20,$0F:$01 #TABLE(default)
 . { #FONT$E417,attr=$30,chars=0(You're supposed to empty the bin)(empty-the-bin-1) }
 . { #FONT$E417,attr=$30,chars=0(not the barrel.)(empty-the-bin-2) }
 . TABLE#
 
-t $CD86 Messaging: Come In For A Quick Pint
+t $CD86 Messaging: Come in for a quick pint
 @ $CD86 label=Messaging_QuickPint
   $CD86,$20,$1F:$01 #FONT$E417,attr=$30,chars=0(Come in for a quick pint. (230))(quick-pint)
 
@@ -4931,7 +4949,8 @@ W $D81A,$02 Current street section.
 W $D81E,$02 Dustcart waiting time.
 W $D820,$02 Dustcart wait counter.
   $D822,$01 First stop for the dustcart.
-T $D823,$0E,$0D:$01 Street name: "#STR$D823,$08($b==$80)".
+T $D823,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0(Montague Road)(montague-road)
   $D831,$02,$01 Trashman's movement delay.
   $D833,$03,$01 Slowdown and drunk counters.
 N $D836 #MAP((#PC-$D836)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -5032,7 +5051,8 @@ W $D9AF,$02 Current street section.
 W $D9B3,$02 Dustcart waiting time.
 W $D9B5,$02 Dustcart wait counter.
   $D9B7,$01 First stop for the dustcart.
-T $D9B8,$0E,$0D:$01 Street name: "#STR$D9B8,$08($b==$80)".
+T $D9B8,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0(Pulteney Road)(pulteney-road)
   $D9C6,$02,$01 Trashman's movement delay.
   $D9C8,$03,$01 Slowdown and drunk counters.
 N $D9CB #MAP((#PC-$D9CB)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -5136,7 +5156,8 @@ W $DB5C,$02 Current street section.
 W $DB60,$02 Dustcart waiting time.
 W $DB62,$02 Dustcart wait counter.
   $DB64,$01 First stop for the dustcart.
-T $DB65,$0E,$0D:$01 Street name: "#STR$DB65,$08($b==$80)".
+T $DB65,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0( Grove Street)(grove-street)
   $DB73,$02,$01 Trashman's movement delay.
   $DB75,$03,$01 Slowdown and drunk counters.
 N $DB78 #MAP((#PC-$DB78)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -5237,7 +5258,8 @@ W $DD09,$02 Current street section.
 W $DD0D,$02 Dustcart waiting time.
 W $DD0F,$02 Dustcart wait counter.
   $DD11,$01 First stop for the dustcart.
-T $DD12,$0E,$0D:$01 Street name: "#STR$DD12,$08($b==$80)".
+T $DD12,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0(Lyncombe Vale)(lyncombe-vale)
   $DD20,$02,$01 Trashman's movement delay.
   $DD22,$03,$01 Slowdown and drunk counters.
 N $DD25 #MAP((#PC-$DD25)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -5341,7 +5363,8 @@ W $DEB6,$02 Current street section.
 W $DEBA,$02 Dustcart waiting time.
 W $DEBC,$02 Dustcart wait counter.
   $DEBE,$01 First stop for the dustcart.
-T $DEBF,$0E,$0D:$01 Street name: "#STR$DEBF,$08($b==$80)".
+T $DEBF,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0(Widcombe Hill)(widcombe-hill)
   $DECD,$02,$01 Trashman's movement delay.
   $DECF,$03,$01 Slowdown and drunk counters.
 N $DED2 #MAP((#PC-$DED2)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -5430,7 +5453,7 @@ W $DFD2,$02 Gate: #POSITION(#PC).
 . #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
 W $DFD6,$02 Front door: #POSITION(#PC).
 L $DFCC,$0C,$0E,$02
-  $E074,$01
+  $E074,$01 Unused.
 
 b $E075 Data: Level 6
 @ $E075 label=Data_LevelSix
@@ -5445,7 +5468,8 @@ W $E07C,$02 Current street section.
 W $E080,$02 Dustcart waiting time.
 W $E082,$02 Dustcart wait counter.
   $E084,$01 First stop for the dustcart.
-T $E085,$0E,$0D:$01 Street name: "#STR$E085,$08($b==$80)".
+T $E085,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0(Lansdown Road)(lansdown-road)
   $E093,$02,$01 Trashman's movement delay.
   $E095,$03,$01 Slowdown and drunk counters.
 N $E098 #MAP((#PC-$E098)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -5546,7 +5570,8 @@ W $E241,$02 Current street section.
 W $E245,$02 Dustcart waiting time.
 W $E247,$02 Dustcart wait counter.
   $E249,$01 First stop for the dustcart.
-T $E24A,$0E,$0D:$01 Street name: "#STR$E24A,$08($b==$80)".
+T $E24A,$0E,$0D:$01 Street name:
+. #FONT$E417,attr=$30,chars=0(Milsom Street)(milsom-street)
   $E258,$02,$01 Trashman's movement delay.
   $E25A,$03,$01 Slowdown and drunk counters.
 N $E25D #MAP((#PC-$E25D)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
@@ -5642,7 +5667,7 @@ b $E417 Font
 D $E417 The characters from #N$20 (ASCII "space") onwards.
   $E417,$08 #UDG(#PC,attr=56)
 L $E417,$08,$5D
-  $E6FF,$01
+  $E6FF,$01 Unused.
 
 u $E700 Loader Flag Byte
 D $E700 This is the first byte from the tape, which says what kind of block it
@@ -5674,7 +5699,7 @@ N $E85E The ROM routine stacks an address here, to return through its code which
   $E85E,$04 No operation.
   $E862,$03 Read the tape signal.
   $E865,$02,b$01 Keep only bit 5.
-  $E867,$02,b$01 Set bit 1 for a red border.
+  $E867,$02,b$01 Set bit 1 to make the border #INK$02.
   $E869,$01 Keep the signal and the border colour in #REGc.
   $E86A,$01 Set the zero flag.
 N $E86B Find the start of the pilot tone.
@@ -5702,7 +5727,7 @@ N $E88F Wait for the sync pulse, which is much shorter.
   $E891,$05 Call #R$E8E7 and jump back to #R$E86B if there's no signal.
   $E896,$05 Jump back to #R$E88F if this is still the pilot tone.
   $E89B,$04 Call #R$E8E7 and return if there's no second edge.
-M $E89F,$04 Change the border colours to blue and yellow for the data.
+M $E89F,$04 Change the border colours to #INK$01 and #INK$06 for the data.
   $E89F,$01 Fetch the border colour.
   $E8A0,$02,b$01 Flip bits 0-1.
   $E8A2,$01 Store the border colour.

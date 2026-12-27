@@ -14,12 +14,16 @@
 
 ; Loading Screen
 ;
+; The picture which is shown while the game loads.
+;
+; .
+;
 ; #UDGTABLE
 ; { =h Trashman Loading Screen }
 ; { #SCR$02(loading) }
 ; UDGTABLE#
 @label=Loading
-b$4000 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; {Pixels
+b$4000 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; {Pixels.
  $4020 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ;
  $4040 DEFB $00,$55,$00,$00,$00,$00,$00,$82,$00,$00,$31,$55,$00,$00,$03,$FF,$00,$00,$00,$00,$AA,$8C,$00,$00,$AA,$00,$00,$00,$00,$AA,$00,$00 ;
  $4060 DEFB $00,$55,$00,$00,$00,$00,$00,$55,$00,$FF,$FF,$55,$00,$00,$00,$00,$00,$00,$00,$00,$AA,$8C,$00,$00,$AA,$00,$04,$90,$00,$AA,$00,$80 ;
@@ -211,7 +215,7 @@ b$4000 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
  $57A0 DEFB $00,$00,$12,$00,$00,$20,$00,$00,$00,$00,$61,$AB,$00,$00,$00,$00,$00,$00,$00,$00,$D5,$00,$00,$00,$00,$88,$12,$00,$11,$00,$00,$00 ;
  $57C0 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ;
  $57E0 DEFB $00,$00,$00,$3C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; }
- $5800 DEFB $36,$36,$36,$36,$36,$36,$36,$36,$36,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$36,$36,$36,$36,$36,$36,$36,$36,$36 ; {Attributes
+ $5800 DEFB $36,$36,$36,$36,$36,$36,$36,$36,$36,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$36,$36,$36,$36,$36,$36,$36,$36,$36 ; {Attributes.
  $5820 DEFB $36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36 ;
  $5840 DEFB $60,$47,$13,$01,$01,$01,$01,$17,$60,$60,$20,$47,$45,$45,$42,$42,$45,$45,$40,$40,$47,$20,$64,$64,$07,$17,$17,$17,$17,$47,$64,$64 ;
  $5860 DEFB $60,$47,$13,$01,$01,$01,$01,$07,$67,$67,$47,$47,$45,$45,$42,$42,$45,$45,$40,$40,$47,$20,$64,$64,$47,$17,$17,$17,$17,$47,$67,$67 ;
@@ -315,6 +319,7 @@ b$7840 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
 ;
 ; The stack starts at #R$7FF3 and grows down from there. The rest of this
 ; is blank.
+@label=Stack_Space
 b$7AC0 DEFS $052D
 ; These are left over from loading the game (see #R$E840). The first two
 ; are return addresses inside of the loader.
@@ -1018,9 +1023,8 @@ u$9EA9 DEFM "R NZ,BEH3",$0D
 
 ; Table: Interrupt Vectors
 ;
-; The game uses interrupt mode 2 with #REGi set to #N$9F. Every byte here
-; is
-; #N($9E), so the address is always #R$9E9E.
+; The game uses interrupt mode 2 with #REGi set to #N$9F. Every byte in
+; this table is #N($9E), so the address is always #R$9E9E.
 @label=Table_InterruptVectors
 b$9F00 DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E
  $9F10 DEFB $9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E,$9E
@@ -1064,6 +1068,8 @@ u$A002 DEFM "Z,CHB1"
 ; { #PICTURE($A1A8,$01,$04)(bike-down-1)
 ; | #PICTURE($A1E8,$01,$04)(bike-down-2) }
 ; UDGTABLE#
+; .
+; Going up the street, beside the kerb (first frame).
 @label=Graphics_PavementBikes
 b$A008 DEFB $55,$AB,$55,$AB,$55,$AB,$55,$AB ; #UDG(#PC)
  $A010 DEFB $55,$A3,$41,$A2,$41,$A3,$43,$A3 ; #UDG(#PC)
@@ -1415,7 +1421,7 @@ c$A590 LD A,$00      ; {Write #N$00 to *#R$CC3D.
 ; This entry point is used by the routine at #R$A62E.
 ; .
 ; Play a street with the active player.
-@label=NewLevel
+@label=New_Level
 *$A5BB CALL $A944    ; Call #R$A944.
  $A5BE CALL $A89B    ; Call #R$A89B.
  $A5C1 CALL $A7F5    ; Call #R$A7F5.
@@ -1444,7 +1450,7 @@ c$A590 LD A,$00      ; {Write #N$00 to *#R$CC3D.
 ; .
 ; Give the other player a turn, if there is one. Otherwise, switch back
 ; again and keep going.
-@label=SwitchPlayers
+@label=Switch_Players
 *$A5ED CALL $A9D4    ; Call #R$A9D4.
  $A5F0 JR C,$A5BB    ; Jump to #R$A5BB if the other player is still in play.
  $A5F2 CALL $A9D4    ; Call #R$A9D4.
@@ -1532,16 +1538,16 @@ c$A62E CALL $A9C5    ; Call #R$A9C5.
 ; .
 ; Trashman is killed in action. This ends the game for the active player,
 ; however many lives they have left.
-@label=GameOver_Dead
+@label=Game_Over_Dead
 *$A667 CALL $A9C5    ; Call #R$A9C5.
  $A66A CALL $AAA9    ; Call #R$AAA9.
  $A66D CALL $A8D4    ; Call #R$A8D4.
  $A670 JR $A63A      ; Jump to #R$A63A.
 ; Nobody is left in play, so start again from the menu.
-@label=Alias_JumpGameLoop
+@label=Game_Over_Restart
 *$A672 JP $A5A3      ; Jump back to #R$A5A3.
 
-; Game Selection Menu
+; Select Controls
 ;
 ; Used by the routine at #R$A590.
 ; .
@@ -1550,7 +1556,7 @@ c$A62E CALL $A9C5    ; Call #R$A9C5.
 ; .
 ;
 ; Print "Please select method of control".
-@label=GameMenu
+@label=Select_Controls
 c$A675 LD HL,$AB8B   ; {Using #R$B081 print #R$AB8B at #N$4820 (screen buffer).
  $A678 LD DE,$4820   ;
  $A67B CALL $B081    ; }
@@ -1573,7 +1579,7 @@ c$A675 LD HL,$AB8B   ; {Using #R$B081 print #R$AB8B at #N$4820 (screen buffer).
 ; Wait for one of the keys to be pressed. The cursor joysticks use the
 ; same routine as the keyboard.
  $A6A2 LD BC,$F7FE   ; Set the port to read from.
-@label=GameMenu_Loop
+@label=Select_Controls_Loop
 *$A6A5 IN A,(C)      ; Read from the keyboard;
                      ; #TABLE(default,centre,centre,centre,centre,centre,centre)
                      ; { =h,r2 Port Number | =h,c5 Bit }
@@ -1593,7 +1599,7 @@ c$A675 LD HL,$AB8B   ; {Using #R$B081 print #R$AB8B at #N$4820 (screen buffer).
  $A6BE JR NZ,$A6A5   ; }
 ; #HTML(The controller routine is written as the target address for a
 ; <code>CALL</code> operation at #R$B6BB.)
-@label=GameMenu_WriteControl
+@label=Select_Controls_WriteControl
 *$A6C0 LD ($B6BC),HL ; Write the controller routine to *#R$B6BB(#N$B6BC).
  $A6C3 CALL $A7FB    ; Call #R$A7FB.
  $A6C6 RET           ; Return.
@@ -1620,7 +1626,7 @@ c$A6C7 LD BC,$7FFE   ; {Read from the keyboard;
  $A6D1 POP HL        ; }
  $A6D2 JP $A5A3      ; Jump to #R$A5A3.
 
-; Get Players Name
+; Get Players' Names
 ;
 ; Used by the routine at #R$A590.
 ; .
@@ -1676,7 +1682,7 @@ c$A6D5 LD HL,$AC0C   ; {Using #R$B081 print #R$AC0C at #N$4828 (screen buffer).
 ; .
 ; Sets the middle third of the screen to #COLOUR($30), and the border to
 ; match.
-@label=BlankMiddleAttributeBuffer
+@label=Blank_MiddleAttributeBuffer
 c$A740 LD HL,$5900   ; {Write #COLOUR$30 to #N$0100 bytes from #N$5900
  $A743 LD DE,$5901   ; (attribute buffer).
  $A746 LD BC,$00FF   ;
@@ -1690,8 +1696,9 @@ c$A740 LD HL,$5900   ; {Write #COLOUR$30 to #N$0100 bytes from #N$5900
 ;
 ; Used by the routine at #R$A8D4.
 ; .
-; Turns the screen black for the news flash.
-@label=PrepareAttributeBuffer
+; Sets the middle third of the screen to #COLOUR($07), and the border to
+; #INK($00), for the news flash.
+@label=Prepare_AttributeBuffer
 c$A752 LD HL,$5900   ; {Write #COLOUR$07 to #N$0100 bytes from #N$5900
  $A755 LD DE,$5901   ; (attribute buffer).
  $A758 LD BC,$00FF   ;
@@ -1723,7 +1730,7 @@ c$A752 LD HL,$5900   ; {Write #COLOUR$07 to #N$0100 bytes from #N$5900
 ; #R$AA69 and #R$AB12.
 ; .
 ; Clears the middle third of the screen.
-@label=BlankMiddleScreenBuffer
+@label=Blank_MiddleScreenBuffer
 c$A77E LD HL,$4800   ; {Write #N$00 to #N$0800 bytes from #N$4800 (screen
  $A781 LD DE,$4801   ; buffer).
  $A784 LD BC,$07FF   ;
@@ -1876,15 +1883,15 @@ c$A80C LD A,(HL)     ; Fetch the current letter.
  $A821 DEC A         ; Move down to the previous letter.
  $A822 JR $A82E      ; Jump to #R$A82E.
 ; Going up from a space starts again from "A".
-@label=NameSelect_BackTo_A
+@label=Handler_NameSelect_BackTo_A
 *$A824 LD A,"A"      ; Set the letter to #N$41 (ASCII "A").
  $A826 JR $A82E      ; Jump to #R$A82E.
 ; The space comes after "Z" going up, and after "A" going down.
-@label=NameSelect_Space
+@label=Handler_NameSelect_Space
 *$A828 LD A," "      ; Set the letter to #N$20 (ASCII "space").
  $A82A JR $A82E      ; Jump to #R$A82E.
 ; Going down from a space carries on from "Z".
-@label=NameSelect_BackTo_Z
+@label=Handler_NameSelect_BackTo_Z
 *$A82C LD A,"Z"      ; Set the letter to #N$5A (ASCII "Z").
 @label=Handler_NameSelect_Write
 *$A82E LD (HL),A     ; Store the letter in the name.
@@ -1920,7 +1927,7 @@ c$A83A BIT 4,(HL)    ; Test whether player two is active.
  $A856 LD (HL),$FF   ; Underline the letter.
  $A858 RET           ; Return.
 
-; Controller: Yes/ No
+; Controller: Yes/No
 ;
 ; Used by the routine at #R$A6D5.
 ; .
@@ -1954,7 +1961,7 @@ c$A859 CALL $A7EB     ; Call #R$A7EB.
  $A87F CALL $A7FE     ; }
  $A882 JR $A859       ; Jump to #R$A859.
 
-; Handler: Print Yes/ No
+; Handler: Print Yes/No
 ;
 ; Used by the routines at #R$A6D5 and #R$A859.
 ; .
@@ -2002,7 +2009,7 @@ c$A89B CALL $A77E    ; Call #R$A77E.
  $A8AC LD HL,$ACA6   ; Point #REGhl at #R$ACA6.
  $A8AF JR Z,$A8B4    ; Jump to #R$A8B4 if player one is active.
  $A8B1 LD HL,$ACC7   ; Point #REGhl at #R$ACC7 instead.
-@label=StreetIntro_PrintName
+@label=Handler_StreetIntroduction_PrintName
 *$A8B4 CALL $B081    ; Call #R$B081.
  $A8B7 DEC DE        ; Move back over the ")" from the end of the name.
 ; Print " go and collect".
@@ -2086,7 +2093,7 @@ c$A8D4 CALL $A77E    ; Call #R$A77E.
 ; Used by the routine at #R$A590.
 ; .
 ; Sets everything up for the active player's next street.
-@label=InitialiseStreet
+@label=Initialise_Street
 c$A944 LD HL,($AB7E) ; {Fetch the active player's level, using *#R$AB7E.
  $A947 INC HL        ;
  $A948 LD A,(HL)     ; }
@@ -2102,7 +2109,7 @@ c$A944 LD HL,($AB7E) ; {Fetch the active player's level, using *#R$AB7E.
  $A95A JR C,$A95E    ; }
  $A95C LD (HL),$08   ; Write #N$08 to *#R$BA69(#N$BA6A).
 ; Use the level as an offset into the table of levels.
-@label=InitialiseStreet_Max
+@label=Initialise_Street_FindLevel
 *$A95E LD D,$00      ; {Point #REGix at the entry in #R$B073 for this level.
  $A960 LD IX,$B073   ;
  $A964 ADD IX,DE     ; }
@@ -2120,7 +2127,7 @@ c$A944 LD HL,($AB7E) ; {Fetch the active player's level, using *#R$AB7E.
 ; Used by the routine at #R$A590.
 ; .
 ; Resets both of the players.
-@label=InitialiseNewGame
+@label=Initialise_NewGame
 c$A97A LD HL,$AB80   ; Point #REGhl at #R$AB80.
  $A97D LD (HL),$03   ; {Set the starting lives to #N$03.
  $A97F INC HL        ; }
@@ -2142,12 +2149,12 @@ c$A97A LD HL,$AB80   ; Point #REGhl at #R$AB80.
  $A99C LD (HL),$00   ; }
  $A99E RET           ; Return.
 
-; Finished Street
+; Print Street Finished
 ;
 ; Used by the routine at #R$A590.
 ; .
 ; Congratulates the active player on finishing a street.
-@label=FinishedStreet
+@label=Print_StreetFinished
 c$A99F CALL $A77E    ; Call #R$A77E.
  $A9A2 CALL $A740    ; Call #R$A740.
 ; Print " Good days work  there, Trashman".
@@ -2159,7 +2166,7 @@ c$A99F CALL $A77E    ; Call #R$A77E.
  $A9B3 LD HL,$ACA6   ; Point #REGhl at #R$ACA6.
  $A9B6 JR Z,$A9BB    ; Jump to #R$A9BB if player one is active.
  $A9B8 LD HL,$ACC7   ; Point #REGhl at #R$ACC7 instead.
-@label=FinishedStreet_Print
+@label=Print_StreetFinished_Print
 *$A9BB CALL $B081    ; Call #R$B081.
  $A9BE DEC DE        ; Move back over the ")" from the end of the name.
 ; Print the "Tomorrow we've another street for you." messaging.
@@ -2168,7 +2175,7 @@ c$A99F CALL $A77E    ; Call #R$A77E.
 ; This entry point is used by the routines at #R$A590 and #R$A62E.
 ; .
 ; Save the score, so that it's kept while the other player has their turn.
-@label=CopyScore_ActiveScore
+@label=Copy_ActiveScore
 *$A9C5 LD DE,($AB7E) ; {Point #REGde at the active player's score, using
  $A9C9 INC DE        ; *#R$AB7E.
  $A9CA INC DE        ; }
@@ -2221,7 +2228,7 @@ c$A9EF CALL $A77E    ; Call #R$A77E.
 @label=Print_SlowWarning_Name
 *$AA0B CALL $B081    ; Call #R$B081.
  $AA0E DEC DE        ; Move back over the ")" from the end of the name.
-; Print ", you're  slow.".
+; Print ", you're  slow. We've had complaints  about your activities in ".
  $AA0F LD HL,$AE33   ; {Using #R$B081 print #R$AE33.
  $AA12 CALL $B081    ; }
 ; Print the street name.
@@ -2244,12 +2251,12 @@ c$A9EF CALL $A77E    ; Call #R$A77E.
 ; Nothing reaches this.
  $AA32 RET           ; Return.
 
-; You're Fired
+; Print Fired Message
 ;
 ; Used by the routine at #R$A62E.
 ; .
 ; Tells the active player that they've been fired.
-@label=FiredScreen
+@label=Print_FiredMessage
 c$AA33 CALL $A77E    ; Call #R$A77E.
  $AA36 CALL $A740    ; Call #R$A740.
 ; Print "YOU'RE FIRED!".
@@ -2321,25 +2328,25 @@ c$AA69 CALL $A77E    ; Call #R$A77E.
                      ; until all four have been printed.
  $AAA8 RET           ; Return.
 
-; New High Score
+; Add High Score
 ;
 ; Used by the routines at #R$A590 and #R$A62E.
 ; .
 ; Adds the active player to the High Score table if their score is good
 ; enough. Each entry is a name and its terminator, followed by three bytes for
 ; the score.
-@label=NewHighScore
+@label=Add_HighScore
 c$AAA9 LD IX,$B043   ; Point #REGix at #R$B043.
  $AAAD LD B,$04      ; Set a counter for the four high scores.
 ; Compare the two scores, starting with the highest digits.
-@label=NewHighScore_CheckLoop
+@label=Add_HighScore_CheckLoop
 *$AAAF LD HL,($AB7E) ; {Point #REGhl at the last byte of the active player's score, using
  $AAB2 LD DE,$0004   ; *#R$AB7E.
  $AAB5 ADD HL,DE     ; }
  $AAB6 LD A,(HL)     ; Fetch the highest digits of the active player's score.
  $AAB7 CP (IX+$0B)   ; {Jump to #R$AAC9 if they're the same as this entry, or
  $AABA JR NC,$AAC9   ; higher.}
-@label=NewHighScore_NextEntry
+@label=Add_HighScore_NextEntry
 *$AABC LD DE,$000C   ; {Move to the next entry (each one is #N$0C bytes long).
  $AABF ADD IX,DE     ; }
  $AAC1 DJNZ $AAAF    ; Decrease the entry counter by one and loop back to #R$AAAF until all
@@ -2350,7 +2357,7 @@ c$AAA9 LD IX,$B043   ; Point #REGix at #R$B043.
  $AAC8 RET           ; Return.
 ; The highest digits are the same or better. Keep going until there's a
 ; difference.
-@label=NewHighScore_CheckDigits
+@label=Add_HighScore_CheckDigits
 *$AAC9 JR NZ,$AADD   ; Jump to #R$AADD if the active player's score is higher.
  $AACB DEC HL        ; {Fetch the middle digits of the active player's score.
  $AACC LD A,(HL)     ; }
@@ -2363,11 +2370,11 @@ c$AAA9 LD IX,$B043   ; Point #REGix at #R$B043.
  $AAD9 JR C,$AABC    ; }
  $AADB JR Z,$AABC    ; Jump to #R$AABC if both scores are the same.
 ; The score belongs here, so move everything below it down by one place.
-@label=NewHighScore_MakeRoom
+@label=Add_HighScore_MakeRoom
 *$AADD DEC B         ; {Decrease the entry counter by one and jump to #R$AAEF if this is the
  $AADE JR Z,$AAEF    ; last place in the table.}
  $AAE0 LD A,$00      ; Start with a length of #N$00.
-@label=NewHighScore_MakeRoom_Loop
+@label=Add_HighScore_MakeRoom_Loop
 *$AAE2 ADD A,$0C     ; Add the length of one entry (#N$0C bytes).
  $AAE4 DJNZ $AAE2    ; Decrease the entry counter by one and loop back to #R$AAE2 until all
                      ; of the entries have been counted.
@@ -2376,7 +2383,7 @@ c$AAA9 LD IX,$B043   ; Point #REGix at #R$B043.
  $AAEA LD DE,$B072   ; table.
  $AAED LDDR          ; }
 ; Write the new entry.
-@label=NewHighScore_Write
+@label=Add_HighScore_Write
 *$AAEF PUSH IX       ; {Point #REGde at the new entry (using the stack).
  $AAF1 POP DE        ; }
  $AAF2 LD HL,$AB8A   ; {Set the "on High Score table" flag in *#R$AB8A.
@@ -2385,7 +2392,7 @@ c$AAA9 LD IX,$B043   ; Point #REGix at #R$B043.
  $AAF9 LD HL,$ACA6   ; Point #REGhl at #R$ACA6.
  $AAFC JR Z,$AB01    ; Jump to #R$AB01 if player one is active.
  $AAFE LD HL,$ACC7   ; Point #REGhl at #R$ACC7 instead.
-@label=NewHighScore_WriteName
+@label=Add_HighScore_WriteName
 *$AB01 LD BC,$0008   ; {Copy the #N($0008,$04,$04) letters of the name.
  $AB04 LDIR          ; }
  $AB06 INC DE        ; Skip the terminator.
@@ -2461,7 +2468,7 @@ c$AB12 CALL $A740    ; Call #R$A740.
 ;
 ; Points at the lives for whichever player is active, either #R$AB80 or
 ; #R$AB85.
-@label=ActivePlayer
+@label=Active_Player
 g$AB7E DEFW $AB80
 ; Player one. The level goes up in twos, and the score is stored with the
 ; lowest digits first.
@@ -2526,17 +2533,21 @@ t$AC0C DEFM "SITUATION VACANT"                 ; {#TABLE(default)
                                                ; { #FONT$E417,attr=$30,chars=0(his drink.)(situation-vacant-5) }
                                                ; TABLE#}
 
-; Messaging: Enter Applicants Name (1UP)
+; Messaging: Enter Applicants Name
 @label=Messaging_EnterName1UP
-t$AC8F DEFM "Enter applicants name ("              ; {#FONT$E417,attr=$30,chars=0(Enter
+t$AC8F DEFM "Enter applicants name ("              ; #FONT$E417,attr=$30,chars=0(Enter
+                                                   ; applicants name
+                                                   ; &#40;)(applicant-name)
 @label=Name_1UP
- $ACA6 DEFM "        "                             ; applicants name (
- $ACAE DEFM ")",$80                                ; ))(applicant-name)}
+ $ACA6 DEFM "        "                             ; Player one's name.
+ $ACAE DEFM ")",$80                                ; #FONT$E417,attr=$30,chars=0(&#41;)(close-bracket)
 @label=Messaging_EnterName2UP
- $ACB0 DEFM "Enter applicants name ("              ; {#FONT$E417,attr=$30,chars=0(Enter
+ $ACB0 DEFM "Enter applicants name ("              ; #FONT$E417,attr=$30,chars=0(Enter
+                                                   ; applicants name
+                                                   ; &#40;)(applicant-name)
 @label=Name_2UP
- $ACC7 DEFM "        "                             ; applicants name (
- $ACCF DEFM ")",$80                                ; ))(applicant-name)}
+ $ACC7 DEFM "        "                             ; Player two's name.
+ $ACCF DEFM ")",$80                                ; #FONT$E417,attr=$30,chars=0(&#41;)(close-bracket)
 @label=Messaging_AnyMoreApplicants
  $ACD1 DEFM "Any more applicants             ",$80 ; #FONT$E417,attr=$30,chars=0(Any
                                                    ; more applicants
@@ -2602,6 +2613,7 @@ t$AE07 DEFM "TRASHMAN OF THE YEAR NOMINATIONS",$80 ; #FONT$E417,attr=$30,chars=0
 @label=Messaging_Pts
  $AE28 DEFM " pts.",$80                            ; #FONT$E417,attr=$30,chars=0(
                                                    ; pts.)(pts)
+; Nothing uses these spaces.
  $AE2E DEFM "    ",$80                             ; #FONT$E417,attr=$30,chars=0(
                                                    ; )(four-spaces)
 
@@ -2761,9 +2773,9 @@ w$B073 DEFW $D813    ; Level #EVAL($01+(#PC-$B073)/$02):
 ;   DE Screen buffer address
 ;   HL Pointer to the message
 ; O:DE Screen buffer address after the message
-@label=PrintString
+@label=Print_String
 c$B081 LD A,(HL)     ; Fetch the first letter of the message.
-@label=PrintString_Loop
+@label=Print_String_Loop
 *$B082 PUSH DE       ; {Stash the screen address and the message pointer on the
  $B083 PUSH HL       ; stack.}
 ; The font starts at #N$20 (ASCII "space"), so its base address is #N$0100
@@ -2777,7 +2789,7 @@ c$B081 LD A,(HL)     ; Fetch the first letter of the message.
  $B08D DEC B         ;
  $B08E ADD HL,BC     ; }
  $B08F LD B,$08      ; Set a counter for the #N$08 pixel lines in a letter.
-@label=PrintString_Copy
+@label=Print_String_Copy
 *$B091 LD A,(HL)     ; {Copy one pixel line of the letter to the screen.
  $B092 LD (DE),A     ; }
  $B093 INC HL        ; Move on to the next pixel line of the letter.
@@ -2804,7 +2816,7 @@ c$B081 LD A,(HL)     ; Fetch the first letter of the message.
 ;
 ; The first thing to happen is scrolling forward to the first pair of
 ; houses, so start one section before #R$C38D.
-@label=StartGame
+@label=Start_Game
 c$B0A1 LD HL,$C38D   ; {Write the address #N$18 bytes before #R$C38D to
  $B0A4 LD DE,$FFE8   ; *#R$C277.
  $B0A7 ADD HL,DE     ;
@@ -2881,10 +2893,10 @@ c$B0EA LD HL,$4000   ; {Write #N$00 to #N$1800 bytes from #N$4000 (screen
 ; Paints two whole lines #COLOUR$30.
 ;
 ; HL Attribute buffer address
-@label=PaintYellow
+@label=Paint_Yellow
 c$B123 LD B,$40      ; Set a counter for the #N$40 character blocks in two
                      ; lines.
-@label=PaintYellow_Loop
+@label=Paint_Yellow_Loop
 *$B125 LD (HL),$30   ; Write #COLOUR$30 to this character block.
  $B127 INC L         ; Move right one character block.
  $B128 DJNZ $B125    ; Decrease the counter by one and loop back to #R$B125 until both
@@ -3991,7 +4003,11 @@ c$B64C PUSH IX         ; Stash #REGix on the stack.
 ; .
 ; Reads whichever controls were picked from the menu. #R$A6C0 changes the
 ; address which is called here to one of:
-; #TABLE(default) { #R$B6BF } { #R$B6E5 } { #R$B703 } TABLE#
+; #TABLE(default,centre)
+; { #R$B6BF }
+; { #R$B6E5 }
+; { #R$B703 }
+; TABLE#
 ;
 ; O:E Control response
 @label=Read_Controls
@@ -4104,7 +4120,7 @@ c$B703 LD BC,$EFFE   ; {Read from the keyboard;
  $B721 LD E,$C0      ; Set the response to #N$C0 ("no action").
  $B723 RET           ; Return.
 
-; Handle Trashman Movement
+; Handler: Trashman Movement
 ;
 ; Used by the routine at #R$B0A1.
 ; .
@@ -4366,6 +4382,8 @@ c$B724 LD DE,$C36E     ; {Copy #N($0007,$04,$04) bytes from #R$C375 to #R$C36E.
  $B885 PUSH HL         ; }
 @label=Trashman_StepTestGarden
 *$B886 CALL $B99F      ; Call #R$B99F.
+; Trashman is definitely moving. If something had been in his way then the
+; step would already have been abandoned.
 @label=Trashman_StepFinish
 *$B889 POP HL          ; Restore the new position from the stack.
 ; This entry point is used by the routine at #R$BE75.
@@ -4555,8 +4573,8 @@ c$B724 LD DE,$C36E     ; {Copy #N($0007,$04,$04) bytes from #R$C375 to #R$C36E.
  $B9A7 JR Z,$B9AE      ; street.}
  $B9A9 LD DE,$000C     ; {Move #REGix on to the house on the right.
  $B9AC ADD IX,DE       ; }
-; Keep off the grass! This is anything with green PAPER beneath his feet,
-; except at the gate.
+; Keep off the grass! This is anything with PAPER #INK$04 beneath his
+; feet, except at the gate.
 @label=Trashman_TestGrass
 *$B9AE PUSH HL         ; Stash the new position on the stack.
  $B9AF LD DE,$0020     ; {Fetch the attribute byte from one row below the new
@@ -4860,7 +4878,7 @@ c$BB36 LD IX,$C2D4   ; Point #REGix at the first bike (#R$C2D4).
  $BB6F LD ($BB25),A  ; Write the result to *#R$BB24(#N$BB25).
  $BB72 RET           ; Return.
 
-; Handle Front Doors
+; Handler: Front Doors
 ;
 ; Used by the routine at #R$B0A1.
 ; .
@@ -5225,7 +5243,7 @@ c$BD48 LD IX,$C2C7   ; Point #REGix at the dustcart (#R$C2C7).
  $BD85 LD ($C27F),A  ; }
  $BD88 RET           ; Return.
 
-; Handle Dog Movement
+; Handler: Dog Movement
 ;
 ; Used by the routine at #R$B0A1.
 ; .
@@ -5346,6 +5364,9 @@ c$BD89 LD IX,$C356    ; Point #REGix at #R$C356.
  $BE2B CALL $BE75     ; }
  $BE2E SET 4,(IX+$17) ; Set the "going around an obstacle" flag.
  $BE32 LD (IX+$13),C  ; Change to the second direction.
+; Carry on in the direction which the dog is facing now. This is either
+; its way around an obstacle, or the second direction. The first direction is
+; only tried again if this is blocked.
 @label=Dog_KeepGoing
 *$BE35 CALL $BE75     ; Call #R$BE75.
  $BE38 RES 4,(IX+$17) ; Clear the "going around an obstacle" flag.
@@ -5371,7 +5392,7 @@ c$BD89 LD IX,$C356    ; Point #REGix at #R$C356.
 ; .
 ; Checks if the dog has caught Trashman, by comparing their attribute
 ; buffer addresses. If they match then Trashman is slowed down for a while, and
-; the "#STR($C221,$03,$20) #STR($C241,$03,$08)" message is printed.
+; #R$C221 is printed.
 ;
 ; IX Pointer to the dog's data (#R$C356)
 ;
@@ -5389,10 +5410,8 @@ c$BE59 LD L,(IX+$10) ; {Fetch the dog's position.
 @label=Handler_BittenByDog_Caught
  $BE69 LD HL,$C290   ; {Write #N$64 to *#R$C290 to slow Trashman down.
  $BE6C LD (HL),$64   ; }
- $BE6E LD HL,$C221   ; {Using #R$BC9E print: #TABLE(default)
- $BE71 CALL $BC9E    ; { #FONT$E417,attr=$30,chars=0(Ouch!  Scat, before I bite  YOUR)(leg-orf-1) }
-                     ; { #FONT$E417,attr=$30,chars=0(leg orf.)(leg-orf-2) }
-                     ; TABLE#}
+ $BE6E LD HL,$C221   ; {Using #R$BC9E print #R$C221.
+ $BE71 CALL $BC9E    ; }
  $BE74 RET           ; Return.
 
 ; Move Dog
@@ -5588,17 +5607,15 @@ c$BF50 LD IX,$C36E   ; Point #REGix at #R$C36E.
 ;
 ; Used by the routine at #R$BF50.
 ; .
-; Trigger the sound effect and display the message when Trashman is hit
-; by a bike.
+; Slows Trashman down after he's been hit by a bike, plays a sound effect
+; and prints a message.
 @label=Handler_HitByBike
 c$BF8E LD HL,$C290   ; {Write #N$50 to *#R$C290 to slow Trashman down.
  $BF91 LD (HL),$50   ; }
- $BF93 LD HL,$CC3D   ; {Update #R$CC3D to enable the "hit by bike" sound
- $BF96 SET 5,(HL)    ; effect.}
- $BF98 LD HL,$C24A   ; {Using #R$BC9E print: #TABLE(default)
- $BF9B CALL $BC9E    ; { #FONT$E417,attr=$30,chars=0(Ouch!    Ge'orf the pavement you)(brat-1) }
-                     ; { #FONT$E417,attr=$30,chars=0(brat.)(brat-2) }
-                     ; TABLE#}
+ $BF93 LD HL,$CC3D   ; {Set bit 5 of *#R$CC3D.
+ $BF96 SET 5,(HL)    ; }
+ $BF98 LD HL,$C24A   ; {Using #R$BC9E print #R$C24A.
+ $BF9B CALL $BC9E    ; }
  $BF9E RET           ; Return.
 
 ; Flash Trashman
@@ -5841,6 +5858,8 @@ c$C023 LD A,(IX+$07)   ; Fetch the object's pixel offset and flags.
  $C0E5 BIT 0,(IX+$04)  ; {Jump to #R$C0ED if the object is only one column
  $C0E9 JR NZ,$C0ED     ; wide.}
  $C0EB SLA C           ; Double this, as there are two tiles in each row.
+; #REGbc is now the number of tiles in the whole object, which gives the
+; length of the tile addresses to skip over.
 @label=Place_StreetObject_CopyAttributes
 *$C0ED SLA C           ; Double this, as each tile address is two bytes.
  $C0EF ADD HL,BC       ; Move past the tile addresses to the attributes.
@@ -6057,7 +6076,7 @@ g$C1E5 DEFB $01
 ;
 ; What to add to a position to move by one character block. These are in
 ; the same order as the directions.
-@label=MovementOffsets
+@label=Movement_Offsets
 g$C1E7 DEFW $0001    ; Right.
  $C1E9 DEFW $0020    ; Down.
  $C1EB DEFW $FFFF    ; Left.
@@ -6085,7 +6104,7 @@ t$C221 DEFM "Ouch!  Scat, before I bite  YOUR" ; {#TABLE(default)
                                                ; { #FONT$E417,attr=$30,chars=0(leg orf.)(leg-orf-2) }
                                                ; TABLE#}
 
-; Messaging: Ouch! Ge'orf the pavement youbrat
+; Messaging: Ouch! Ge'orf the pavement you brat
 @label=Messaging_Brat
 t$C24A DEFM "Ouch!    Ge'orf the pavement you" ; {#TABLE(default)
  $C26A DEFM "brat.",$80                        ; { #FONT$E417,attr=$30,chars=0(Ouch!    Ge'orf the pavement you)(brat-1) }
@@ -6115,7 +6134,7 @@ g$C270 DEFW $0000
 ;
 ; .
 ;
-; See #POKE(timeLeft,Time Left).
+; See #POKE(time_left,Time left for current level).
 @label=Time_Remaining
 g$C272 DEFB $00
  $C273 DEFB $00
@@ -6175,8 +6194,11 @@ g$C27D DEFW $0000
 g$C27F DEFB $00
 
 ; Messaging: Road Name
+;
+; The name of the current street. This is only a placeholder until
+; #R$A944 copies in the data for the street.
 @label=Messaging_RoadName
-t$C280 DEFM "*************",$80
+t$C280 DEFM "*************",$80 ; Placeholder.
 
 ; Trashman Movement Delay
 ;
@@ -6735,7 +6757,7 @@ b$C935 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00 ; {#
 ; B Number of bytes to print (each one holds two digits)
 ; DE Screen buffer address
 ; HL Pointer to the last byte of the number, which has the highest digits
-@label=PrintNumber
+@label=Print_Number
 c$CAB3 LD A,$00      ; {Rotate the first digit of this byte into #REGa.
  $CAB5 RLD           ; }
  $CAB7 PUSH AF       ; Stash the digit on the stack.
@@ -6758,17 +6780,17 @@ c$CAB3 LD A,$00      ; {Rotate the first digit of this byte into #REGa.
                      ; whole number is done.
  $CAD4 RET           ; Return.
 ; The number has started, so from here on any zeros are printed too.
-@label=PrintNumber_Loop
+@label=Print_Number_Loop
 *$CAD5 LD A,$00      ; {Rotate the first digit of this byte into #REGa.
  $CAD7 RLD           ; }
  $CAD9 PUSH AF       ; Stash the digit on the stack.
-@label=PrintNumber_FirstDigit
+@label=Print_Number_FirstDigit
 *$CADA ADD A,$30     ; {Call #R$CAEF with the digit converted to ASCII (by
  $CADC CALL $CAEF    ; adding #N$30).}
  $CADF POP AF        ; Restore the previous digit from the stack.
  $CAE0 RLD           ; Rotate the second digit into #REGa.
  $CAE2 PUSH AF       ; Stash the digit on the stack.
-@label=PrintNumber_SecondDigit
+@label=Print_Number_SecondDigit
 *$CAE3 ADD A,$30     ; {Call #R$CAEF with the digit converted to ASCII (by
  $CAE5 CALL $CAEF    ; adding #N$30).}
  $CAE8 POP AF        ; Restore the previous digit from the stack.
@@ -6787,7 +6809,7 @@ c$CAB3 LD A,$00      ; {Rotate the first digit of this byte into #REGa.
 ;   A ASCII code of the character
 ;   DE Screen buffer address
 ; O:DE Screen buffer address of the next character
-@label=PrintCharacter
+@label=Print_Character
 c$CAEF PUSH HL       ; {Stash the number pointer and the byte counter on the
  $CAF0 PUSH BC       ; stack.}
 ; As in #R$B081, the base address is #N$0100 bytes before #R$E417.
@@ -6801,7 +6823,7 @@ c$CAEF PUSH HL       ; {Stash the number pointer and the byte counter on the
  $CAFB ADD HL,BC     ; }
  $CAFC PUSH DE       ; Stash the screen buffer address on the stack.
  $CAFD LD B,$08      ; Set a counter for the #N$08 pixel lines in a character.
-@label=PrintCharacter_Loop
+@label=Print_Character_Loop
 *$CAFF LD A,(HL)     ; {Copy one pixel line of the character to the screen.
  $CB00 LD (DE),A     ; }
  $CB01 INC HL        ; Move on to the next pixel line of the character.
@@ -6849,7 +6871,7 @@ c$CB0A LD B,$02      ; The bonus is #N$02 bytes long.
 ; their lowest digits first.
 ;
 ; HL Pointer to the points to add (two bytes)
-@label=AddPointsToScore
+@label=Add_PointsToScore
 c$CB22 LD IX,$CB96    ; Point #REGix at #R$CB96.
  $CB26 LD A,(IX+$00)  ; {Add the lowest two digits.
  $CB29 ADD A,(HL)     ;
@@ -6860,8 +6882,9 @@ c$CB22 LD IX,$CB96    ; Point #REGix at #R$CB96.
  $CB32 ADC A,(HL)     ; over.
  $CB33 DAA            ;
  $CB34 LD (IX+$01),A  ; }
-; The points only have two bytes, so all that's left is the carry. There's
-; no <code>DAA</code> after this one, so the highest digits aren't kept as BCD.
+; #HTML(The points only have two bytes, so all that's left is the carry.
+; There's no <code>DAA</code> after this one, so the highest digits aren't kept
+; as BCD.)
  $CB37 LD A,$00       ; {Add anything carried over to the highest two digits.
  $CB39 ADC A,(IX+$02) ;
  $CB3C LD (IX+$02),A  ; }
@@ -6929,7 +6952,7 @@ c$CB65 PUSH IX        ; Stash #REGix on the stack.
  $CB78 DAA            ;
  $CB79 LD (IX+$01),A  ; }
  $CB7C INC HL         ; Move past the bonus.
- $CB7D JR Z,$CB93     ; Jump to #R$CB93 if there's still less than #N$100 units
+ $CB7D JR Z,$CB93     ; Jump to #R$CB93 if there's still less than a hundred units
                       ; left.
 ; Time isn't short any more, so stop the counter from flashing.
  $CB7F LD IX,$583B    ; #REGix=#N$583B (attribute buffer).
@@ -6941,24 +6964,22 @@ c$CB65 PUSH IX        ; Stash #REGix on the stack.
 *$CB93 POP IX         ; Restore #REGix from the stack.
  $CB95 RET            ; Return.
 
-; Active Players Score
+; Active Player's Score
 ;
-; The current players score for display. Stored as e.g.
-; .
+; The active player's score, which is stored in BCD with the lowest digits
+; first. For example, a score of "112233" is stored as:
 ; #TABLE(default,centre,centre)
 ; { =h Location | =h Value }
 ; { #R$CB96(#N$CB96) | #N$33 }
 ; { #R$CB97(#N$CB97) | #N$22 }
 ; { #R$CB98(#N$CB98) | #N$11 }
 ; TABLE#
-; .
-; For a score of "112233" points.
 @label=ActivePlayer_Score
 g$CB96 DEFB $00
  $CB97 DEFB $00
  $CB98 DEFB $00
 
-; Inactive Players Score
+; Inactive Player's Score
 ;
 ; See #R$CB96 for explanation.
 @label=InactivePlayer_Score
@@ -7101,7 +7122,7 @@ g$CC3B DEFW $0100
 ; { #N$06 | Unused }
 ; { #N$07 | A new frame has started (set by #R$9E9E) }
 ; TABLE#
-@label=SoundEffect
+@label=Sound_Effect
 g$CC3D DEFB $00
 
 ; Table: Householder Offers
@@ -7117,207 +7138,207 @@ b$CC3E DEFW $CFAD    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC40 DEFB $18      ; How long Trashman stays inside.
  $CC41 DEFB $45,$00  ; Bonus.
  $CC43 DEFW $CFBE    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC45 DEFB $00
+ $CC45 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC46 DEFW $D2E4    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC48 DEFB $18      ; How long Trashman stays inside.
  $CC49 DEFB $50,$00  ; Bonus.
  $CC4B DEFW $D309    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC4D DEFB $00
+ $CC4D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC4E DEFW $D519    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC50 DEFB $18      ; How long Trashman stays inside.
  $CC51 DEFB $50,$00  ; Bonus.
  $CC53 DEFW $D531    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC55 DEFB $00
+ $CC55 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC56 DEFW $D6F1    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC58 DEFB $18      ; How long Trashman stays inside.
  $CC59 DEFB $45,$00  ; Bonus.
  $CC5B DEFW $D726    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC5D DEFB $00
+ $CC5D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC5E DEFW $D04C    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC60 DEFB $20      ; How long Trashman stays inside.
  $CC61 DEFB $50,$00  ; Bonus.
  $CC63 DEFW $D06C    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC65 DEFB $00
+ $CC65 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC66 DEFW $D08B    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC68 DEFB $20      ; How long Trashman stays inside.
  $CC69 DEFB $50,$00  ; Bonus.
  $CC6B DEFW $D0C2    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC6D DEFB $00
+ $CC6D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC6E DEFW $D22C    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC70 DEFB $20      ; How long Trashman stays inside.
  $CC71 DEFB $55,$00  ; Bonus.
  $CC73 DEFW $D257    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC75 DEFB $00
+ $CC75 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC76 DEFW $D3A1    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC78 DEFB $20      ; How long Trashman stays inside.
  $CC79 DEFB $55,$00  ; Bonus.
  $CC7B DEFW $D3D3    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC7D DEFB $00
+ $CC7D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC7E DEFW $D4C7    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC80 DEFB $2C      ; How long Trashman stays inside.
  $CC81 DEFB $75,$00  ; Bonus.
  $CC83 DEFW $D506    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC85 DEFB $00
+ $CC85 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC86 DEFW $CF59    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC88 DEFB $2C      ; How long Trashman stays inside.
  $CC89 DEFB $80,$00  ; Bonus.
  $CC8B DEFW $CF8D    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC8D DEFB $00
+ $CC8D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC8E DEFW $D624    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC90 DEFB $2C      ; How long Trashman stays inside.
  $CC91 DEFB $80,$00  ; Bonus.
  $CC93 DEFW $D644    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC95 DEFB $00
+ $CC95 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC96 DEFW $D7A1    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CC98 DEFB $2C      ; How long Trashman stays inside.
  $CC99 DEFB $85,$00  ; Bonus.
  $CC9B DEFW $D7D6    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CC9D DEFB $00
+ $CC9D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CC9E DEFW $D5BA    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCA0 DEFB $28      ; How long Trashman stays inside.
  $CCA1 DEFB $65,$00  ; Bonus.
  $CCA3 DEFW $D5E6    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCA5 DEFB $00
+ $CCA5 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCA6 DEFW $D0F8    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCA8 DEFB $28      ; How long Trashman stays inside.
  $CCA9 DEFB $70,$00  ; Bonus.
  $CCAB DEFW $D127    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCAD DEFB $00
+ $CCAD DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCAE DEFW $D284    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCB0 DEFB $28      ; How long Trashman stays inside.
  $CCB1 DEFB $70,$00  ; Bonus.
  $CCB3 DEFW $D2A9    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCB5 DEFB $00
+ $CCB5 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCB6 DEFW $D47A    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCB8 DEFB $28      ; How long Trashman stays inside.
  $CCB9 DEFB $75,$00  ; Bonus.
  $CCBB DEFW $D49F    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCBD DEFB $00
+ $CCBD DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCBE DEFW $D159    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCC0 DEFB $24      ; How long Trashman stays inside.
  $CCC1 DEFB $55,$00  ; Bonus.
  $CCC3 DEFW $D18F    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCC5 DEFB $00
+ $CCC5 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCC6 DEFW $D407    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCC8 DEFB $24      ; How long Trashman stays inside.
  $CCC9 DEFB $60,$00  ; Bonus.
  $CCCB DEFW $D444    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCCD DEFB $00
+ $CCCD DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCCE DEFW $D564    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCD0 DEFB $24      ; How long Trashman stays inside.
  $CCD1 DEFB $60,$00  ; Bonus.
  $CCD3 DEFW $D57E    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCD5 DEFB $00
+ $CCD5 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCD6 DEFW $D67E    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCD8 DEFB $24      ; How long Trashman stays inside.
  $CCD9 DEFB $65,$00  ; Bonus.
  $CCDB DEFW $D6B2    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCDD DEFB $00
+ $CCDD DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCDE DEFW $D1C8    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCE0 DEFB $30      ; How long Trashman stays inside.
  $CCE1 DEFB $95,$00  ; Bonus.
  $CCE3 DEFW $D1FB    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCE5 DEFB $00
+ $CCE5 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCE6 DEFW $D33C    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCE8 DEFB $30      ; How long Trashman stays inside.
  $CCE9 DEFB $95,$00  ; Bonus.
  $CCEB DEFW $D371    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCED DEFB $00
+ $CCED DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCEE DEFW $D758    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCF0 DEFB $30      ; How long Trashman stays inside.
  $CCF1 DEFB $00,$01  ; Bonus.
  $CCF3 DEFW $D789    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCF5 DEFB $00
+ $CCF5 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCF6 DEFW $CFF9    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CCF8 DEFB $30      ; How long Trashman stays inside.
  $CCF9 DEFB $00,$01  ; Bonus.
  $CCFB DEFW $D01F    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CCFD DEFB $00
+ $CCFD DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CCFE DEFW $CD3E    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD00 DEFB $38      ; How long Trashman stays inside.
  $CD01 DEFB $50,$02  ; Bonus.
  $CD03 DEFW $CD56    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD05 DEFB $00
+ $CD05 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CD06 DEFW $CD86    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD08 DEFB $38      ; How long Trashman stays inside.
  $CD09 DEFB $30,$02  ; Bonus.
  $CD0B DEFW $CDA6    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD0D DEFB $00
+ $CD0D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CD0E DEFW $CDC3    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD10 DEFB $38      ; How long Trashman stays inside.
  $CD11 DEFB $70,$02  ; Bonus.
  $CD13 DEFW $CDDD    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD15 DEFB $00
+ $CD15 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CD16 DEFW $CD3E    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD18 DEFB $38      ; How long Trashman stays inside.
  $CD19 DEFB $50,$02  ; Bonus.
  $CD1B DEFW $CD56    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD1D DEFB $00
+ $CD1D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CD1E DEFW $CE28    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD20 DEFB $34      ; How long Trashman stays inside.
  $CD21 DEFB $50,$01  ; Bonus.
  $CD23 DEFW $CE4E    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD25 DEFB $00
+ $CD25 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CD26 DEFW $CE67    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD28 DEFB $34      ; How long Trashman stays inside.
  $CD29 DEFB $30,$01  ; Bonus.
  $CD2B DEFW $CE96    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD2D DEFB $00
+ $CD2D DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CD2E DEFW $CEB3    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD30 DEFB $34      ; How long Trashman stays inside.
  $CD31 DEFB $70,$01  ; Bonus.
  $CD33 DEFW $CEEB    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD35 DEFB $00
+ $CD35 DEFB $00      ; Unused.
 ; House #N($01+(#PC-$CC3E)/$20), offer #N($01+((#PC-$CC3E)%$20)/$08).
  $CD36 DEFW $CE28    ; Offer: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
  $CD38 DEFB $34      ; How long Trashman stays inside.
  $CD39 DEFB $50,$01  ; Bonus.
  $CD3B DEFW $CE4E    ; Reply: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
- $CD3D DEFB $00
+ $CD3D DEFB $00      ; Unused.
 
-; Messaging: One For The Road?
+; Messaging: One for the road?
 @label=Messaging_OneForTheRoad
 t$CD3E DEFM "One for the road? (250)",$80 ; #FONT$E417,attr=$30,chars=0(One for
                                           ; the road? (250))(one-for-the-road)
 
-; Messaging: You're Supposed To Empty The Bin
+; Messaging: You're supposed to empty the bin
 @label=Messaging_SupposedToEmptyTheBin
 t$CD56 DEFM "You're supposed to empty the bin" ; {#TABLE(default)
  $CD76 DEFM "not the barrel.",$80              ; { #FONT$E417,attr=$30,chars=0(You're supposed to empty the bin)(empty-the-bin-1) }
                                                ; { #FONT$E417,attr=$30,chars=0(not the barrel.)(empty-the-bin-2) }
                                                ; TABLE#}
 
-; Messaging: Come In For A Quick Pint
+; Messaging: Come in for a quick pint
 @label=Messaging_QuickPint
 t$CD86 DEFM "Come in for a quick pint. (230)",$80 ; #FONT$E417,attr=$30,chars=0(Come
                                                   ; in for a quick pint.
@@ -7732,7 +7753,8 @@ b$D813 DEFW $B01E               ; Number of bins:
  $D81E DEFW $0200               ; Dustcart waiting time.
  $D820 DEFW $0100               ; Dustcart wait counter.
  $D822 DEFB $0B                 ; First stop for the dustcart.
- $D823 DEFM "Montague Road",$80 ; Street name: "#STR$D823,$08($b==$80)".
+ $D823 DEFM "Montague Road",$80 ; Street name:
+                                ; #FONT$E417,attr=$30,chars=0(Montague Road)(montague-road)
  $D831 DEFB $06                 ; {Trashman's movement delay.
  $D832 DEFB $01                 ; }
  $D833 DEFB $01                 ; {Slowdown and drunk counters.
@@ -8127,7 +8149,8 @@ b$D9A8 DEFW $B023               ; Number of bins:
  $D9B3 DEFW $0240               ; Dustcart waiting time.
  $D9B5 DEFW $0200               ; Dustcart wait counter.
  $D9B7 DEFB $0B                 ; First stop for the dustcart.
- $D9B8 DEFM "Pulteney Road",$80 ; Street name: "#STR$D9B8,$08($b==$80)".
+ $D9B8 DEFM "Pulteney Road",$80 ; Street name:
+                                ; #FONT$E417,attr=$30,chars=0(Pulteney Road)(pulteney-road)
  $D9C6 DEFB $06                 ; {Trashman's movement delay.
  $D9C7 DEFB $01                 ; }
  $D9C8 DEFB $01                 ; {Slowdown and drunk counters.
@@ -8543,7 +8566,8 @@ b$DB55 DEFW $B027               ; Number of bins:
  $DB60 DEFW $02FA               ; Dustcart waiting time.
  $DB62 DEFW $0200               ; Dustcart wait counter.
  $DB64 DEFB $0B                 ; First stop for the dustcart.
- $DB65 DEFM " Grove Street",$80 ; Street name: "#STR$DB65,$08($b==$80)".
+ $DB65 DEFM " Grove Street",$80 ; Street name:
+                                ; #FONT$E417,attr=$30,chars=0( Grove Street)(grove-street)
  $DB73 DEFB $06                 ; {Trashman's movement delay.
  $DB74 DEFB $01                 ; }
  $DB75 DEFB $01                 ; {Slowdown and drunk counters.
@@ -8956,7 +8980,8 @@ b$DD02 DEFW $B02D               ; Number of bins:
  $DD0D DEFW $03C2               ; Dustcart waiting time.
  $DD0F DEFW $0200               ; Dustcart wait counter.
  $DD11 DEFB $0B                 ; First stop for the dustcart.
- $DD12 DEFM "Lyncombe Vale",$80 ; Street name: "#STR$DD12,$08($b==$80)".
+ $DD12 DEFM "Lyncombe Vale",$80 ; Street name:
+                                ; #FONT$E417,attr=$30,chars=0(Lyncombe Vale)(lyncombe-vale)
  $DD20 DEFB $06                 ; {Trashman's movement delay.
  $DD21 DEFB $01                 ; }
  $DD22 DEFB $01                 ; {Slowdown and drunk counters.
@@ -9372,7 +9397,8 @@ b$DEAF DEFW $B033               ; Number of bins:
  $DEBA DEFW $039B               ; Dustcart waiting time.
  $DEBC DEFW $0200               ; Dustcart wait counter.
  $DEBE DEFB $0B                 ; First stop for the dustcart.
- $DEBF DEFM "Widcombe Hill",$80 ; Street name: "#STR$DEBF,$08($b==$80)".
+ $DEBF DEFM "Widcombe Hill",$80 ; Street name:
+                                ; #FONT$E417,attr=$30,chars=0(Widcombe Hill)(widcombe-hill)
  $DECD DEFB $06                 ; {Trashman's movement delay.
  $DECE DEFB $01                 ; }
  $DECF DEFB $01                 ; {Slowdown and drunk counters.
@@ -9789,7 +9815,7 @@ b$DEAF DEFW $B033               ; Number of bins:
  $E071 DEFB $00                 ; Flags:
                                 ; #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
  $E072 DEFW $1600               ; Front door: #POSITION(#PC).
- $E074 DEFB $1F
+ $E074 DEFB $1F                 ; Unused.
 
 ; Data: Level 6
 ;
@@ -9806,7 +9832,8 @@ b$E075 DEFW $B038               ; Number of bins:
  $E080 DEFW $043F               ; Dustcart waiting time.
  $E082 DEFW $0200               ; Dustcart wait counter.
  $E084 DEFB $0B                 ; First stop for the dustcart.
- $E085 DEFM "Lansdown Road",$80 ; Street name: "#STR$E085,$08($b==$80)".
+ $E085 DEFM "Lansdown Road",$80 ; Street name:
+                                ; #FONT$E417,attr=$30,chars=0(Lansdown Road)(lansdown-road)
  $E093 DEFB $06                 ; {Trashman's movement delay.
  $E094 DEFB $01                 ; }
  $E095 DEFB $01                 ; {Slowdown and drunk counters.
@@ -10237,7 +10264,8 @@ b$E23A DEFW $B03C               ; Number of bins:
  $E245 DEFW $0460               ; Dustcart waiting time.
  $E247 DEFW $0200               ; Dustcart wait counter.
  $E249 DEFB $0B                 ; First stop for the dustcart.
- $E24A DEFM "Milsom Street",$80 ; Street name: "#STR$E24A,$08($b==$80)".
+ $E24A DEFM "Milsom Street",$80 ; Street name:
+                                ; #FONT$E417,attr=$30,chars=0(Milsom Street)(milsom-street)
  $E258 DEFB $06                 ; {Trashman's movement delay.
  $E259 DEFB $01                 ; }
  $E25A DEFB $01                 ; {Slowdown and drunk counters.
@@ -10771,7 +10799,7 @@ b$E417 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #UDG(#PC,attr=56)
  $E6E7 DEFB $00,$00,$7E,$4C,$18,$32,$7E,$00 ; #UDG(#PC,attr=56)
  $E6EF DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #UDG(#PC,attr=56)
  $E6F7 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #UDG(#PC,attr=56)
- $E6FF DEFB $00
+ $E6FF DEFB $00                             ; Unused.
 
 ; Loader Flag Byte
 ;
@@ -10824,7 +10852,7 @@ c$E840 LD A,$FF      ; Set the flag byte to #N$FF (a data block).
  $E862 IN A,($FE)    ; {Read the tape signal.
  $E864 RRA           ; }
  $E865 AND %00100000 ; Keep only bit 5.
- $E867 OR %00000010  ; Set bit 1 for a red border.
+ $E867 OR %00000010  ; Set bit 1 to make the border #INK$02.
  $E869 LD C,A        ; Keep the signal and the border colour in #REGc.
  $E86A CP A          ; Set the zero flag.
 ; Find the start of the pilot tone.
@@ -10864,8 +10892,8 @@ c$E840 LD A,$FF      ; Set the flag byte to #N$FF (a data block).
  $E899 JR NC,$E88F   ; }
  $E89B CALL $E8E7    ; {Call #R$E8E7 and return if there's no second edge.
  $E89E RET NC        ; }
- $E89F LD A,C        ; {Change the border colours to blue and yellow for the
- $E8A0 XOR %00000011 ; data.
+ $E89F LD A,C        ; {Change the border colours to #INK$01 and #INK$06 for
+ $E8A0 XOR %00000011 ; the data.
  $E8A2 LD C,A        ; }
  $E8A3 LD H,$00      ; Start with a checksum of #N$00.
  $E8A5 LD B,$B0      ; Set the starting value for the timer.
