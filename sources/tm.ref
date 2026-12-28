@@ -11,7 +11,7 @@
 
 [Config]
 Expand=#INCLUDE(Expand)
-RefFiles=bases.ref;analytics.ref;changelog.ref;facts.ref;graphics.ref;locations.ref;pokes.ref
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;facts.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
 GameDir=trashman
 HtmlWriterClass=:tm.TrashmanHtmlWriter
 
@@ -33,37 +33,35 @@ StyleSheet=skoolkit.css;trashman.css
 [PageHeaders]
 GameIndex=The complete<>RAM disassembly
 Locations=Streets
-StreetMap=Street Map
 
 [Titles+]
 GameStatusBuffer=Game Status Buffer
 Locations=Streets
 MemoryMap=Memory Map
-StreetMap=Street Map
 UnusedMap=Unused Addresses
 sourcecode-Index=Source Code Remnants
 
 [Paths+]
 Graphics=graphics/graphics.html
 Locations=graphics/locations.html
-StreetMap=graphics/map.html
+Sounds=sound/sounds.html
 sourcecode-Index=source-code.html
 sourcecode-CodePath=reference/source-code
 
 [Links+]
 Graphics=[Graphics]
 Locations=[Streets]
-StreetMap=[Street Map]
+Sounds=[Sounds]
 
 [Page:Graphics]
 SectionPrefix=Graphics
 
 [Page:Locations]
+JavaScript=openseadragon.min.js;street-viewer.js
 SectionPrefix=Location
 
-[Page:StreetMap]
-JavaScript=openseadragon.min.js;street-map.js
-PageContent=#INCLUDE(StreetMap)
+[Page:Sounds]
+SectionPrefix=Audio
 
 [Index]
 MemoryMaps
@@ -82,28 +80,17 @@ DataMap
 MessagesMap
 UnusedMap
 
-[Index:Graphics:Graphics]
+[Index:Graphics:Graphics And Sounds]
 Graphics
-StreetMap
 Locations
-
-[StreetMap]
-<p>
-All of the streets, with their bins and parked cars. Trashman starts at the
-bottom of each one and works his way up. The pictures are drawn by the game's
-own code, from #R$B208 to #R$B3BE.
-</p>
-<p>
-Each street is also shown separately on the
-<a href="locations.html">Streets</a> page.
-</p>
-#HTML(<div class="street-map-viewer" id="street-map-viewer">)
-#CALL(draw_street_map())
-#HTML(</div>)
-<p class="street-map-hint">Drag to move. Scroll or pinch to zoom.</p>
+Sounds
 
 [Expand]
 ; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+; The picture flashes in the game, so this turns FLASH off for the logo.
 #DEF(#LOGO(dark,trans)(fname)
+  #PUSHS
+  #POKES$594B,$46,$0A;$596B,$46,$0A;$598B,$46,$0A;$59AB,$46,$0A;$59CB,$46,$0A
   #SCR$01,$0B,$0A,$0A,$05({ImagePath}/$fname)
+  #POPS
 )

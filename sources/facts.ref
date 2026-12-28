@@ -56,3 +56,18 @@ instead, which is in the middle of the pictures of
 
 It doesn't matter, because this house is right at the start of the street. Only
 the top of it is ever on the screen, and the bin is further down.
+
+[Fact:lostStack:Lost Stack Space]
+Pressing "SPACE" while entering a name goes back to the menu, but #R$A6C7 leaves
+one return address behind on the stack. Nothing ever takes it off again, so two
+bytes are lost each time.
+
+There's room for this to happen hundreds of times (see #R$7AC0), so it's very
+unlikely to ever cause a problem.
+
+[Fact:scoreDigits:Scores Over 99999]
+Scores are stored in BCD, but #R$CB22 leaves out the <code>DAA</code> instruction
+for the highest two digits. When the score goes past 99999, they become #N$0A
+instead of #N$10, so a score of 100000 is printed as ":0000".
+
+The high score table still puts these scores in the right order.

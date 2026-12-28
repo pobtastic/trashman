@@ -631,6 +631,7 @@ N $A79B Pause for #N$0A frames. If a sound has been requested, then it only
 . pause is over.
 N $A7A8 Request a tone for the next pause. This is cancelled at #R$A796 if
 . nothing gets pressed.
+N $A7A8 #HTML(#AUDIO0(change-letter.wav)(#INCLUDE(ChangeLetter)))
   $A7A8,$02 Set bit 0 of *#R$CC3D.
   $A7AA,$06 Write #N($0080,$04,$04) to *#R$CC3B.
   $A7B0,$03 Call #R$A6C7.
@@ -679,6 +680,7 @@ D $A7F5 Waits for "fire" to be pressed, then plays a tone.
   $A7F5,$03 Call #R$A7EB.
   $A7F8,$03 Call #R$A7E1.
 N $A7FB Play a tone to show that the player has chosen something.
+N $A7FB #HTML(#AUDIO0(select.wav)(#INCLUDE(Select)))
 @ $A7FB label=Play_SelectTone
   $A7FB,$03 Set the pitch to #N($0040,$04,$04).
 N $A7FE The pitch is already in #REGbc when starting from here.
@@ -830,7 +832,7 @@ N $A8F4 Print the current street name.
   $A8F4,$06 Using #R$B081 print #R$C280.
 N $A8FA Print "Nominee for TRASHMAN of the YEAR" if the score is on the High
 . Score table.
-  $A8FA,$03 #REGde=#N$4880 (screen buffer).
+  $A8FA,$03 Set the print position to #N$4880 (screen buffer).
   $A8FD,$03 Point #REGhl at #R$AD3F.
   $A900,$03 Fetch *#R$AB8A.
   $A903,$05 Call #R$B081 if the score is on the High Score table.
@@ -989,7 +991,7 @@ D $AA69 Prints the four high scores, along with who got them.
 N $AA6F Print "TRASHMAN OF THE YEAR NOMINATIONS".
   $AA6F,$09 Using #R$B081 print #R$AE07 at #N$4820 (screen buffer).
   $AA78,$08 Underline the title, using #R$A895 for #N$20 characters.
-  $AA80,$03 #REGde=#N$4865 (screen buffer).
+  $AA80,$03 Set the print position to #N$4865 (screen buffer).
   $AA83,$03 Point #REGhl at #R$B043.
   $AA86,$02 Set a counter for the four high scores.
 @ $AA88 label=Print_HighScoreTable_Loop
@@ -1114,18 +1116,18 @@ W $AB7E,$02
 N $AB80 Player one. The level goes up in twos, and the score is stored with the
 . lowest digits first.
 @ $AB80 label=1UP_Lives
-B $AB80,$01 Lives.
+  $AB80,$01 Lives.
 @ $AB81 label=1UP_Level
-B $AB81,$01 Level.
+  $AB81,$01 Level.
 @ $AB82 label=1UP_Score
-B $AB82,$03 Score.
+  $AB82,$03 Score.
 N $AB85 Player two.
 @ $AB85 label=2UP_Lives
-B $AB85,$01 Lives.
+  $AB85,$01 Lives.
 @ $AB86 label=2UP_Level
-B $AB86,$01 Level.
+  $AB86,$01 Level.
 @ $AB87 label=2UP_Score
-B $AB87,$03 Score.
+  $AB87,$03 Score.
 
 g $AB8A Game Flags
 @ $AB8A label=Game_Flags
@@ -1137,7 +1139,7 @@ D $AB8A #TABLE(default,centre,centre,centre,centre)
 . { Active player | Two player game | 1UP In-Play | 2UP In-Play }
 . TABLE#
 . Bits 0-3 are the letter counter while a name is being entered.
-B $AB8A,$01
+  $AB8A,$01
 
 t $AB8B Messaging: Selection Screen
 @ $AB8B label=Messaging_SelectControl
@@ -1267,8 +1269,8 @@ t $AF2A Messaging: This Is To Certify
   $AFCE,$20 #FONT$E417,attr=$30,chars=0(well earned  nomination  for the)(certify-line-7)
   $AFEE,$1A,$19:$01 #FONT$E417,attr=$30,chars=0(    TRASHMAN OF THE YEAR.)(certify-line-8)
 
-g $B008 Flag: Game Over
-@ $B008 label=Flag_GameOver
+g $B008 Game Over Flag
+@ $B008 label=GameOver_Flag
 D $B008 A flag to indicate if the game is still in-play, or what the reason for
 . death is.
 . #TABLE(default,centre,centre)
@@ -1278,7 +1280,7 @@ D $B008 A flag to indicate if the game is still in-play, or what the reason for
 . { Bit 1 set | The street is complete }
 . { Bit 2 set | Out of time }
 . TABLE#
-B $B008,$01
+  $B008,$01
 
 t $B009 Messaging: Once
 @ $B009 label=Messaging_Once
@@ -1431,7 +1433,7 @@ N $B140 The counter is still running, but don't wait for it on the grass.
 g $B146 Timer Display Counter
 @ $B146 label=Timer_DisplayCounter
 D $B146 Counts down to when the next unit is taken off the time (see #R$B12B).
-B $B146,$01
+  $B146,$01
 
 c $B147 Copy House Attributes
 @ $B147 label=Copy_HouseAttributes
@@ -1651,7 +1653,8 @@ R $B2D1 B Height
 R $B2D1 C Width
 R $B2D1 HL Source in the shadow buffer
 R $B2D1 IX Destination in the attribute buffer
-  $B2D1,$03 #REGde=#N($0020,$04,$04) (one row of attributes).
+  $B2D1,$03 Set the distance to the next row of attributes to
+. #N($0020,$04,$04).
   $B2D4,$04 Stash the source, the destination and the size on the stack.
 @ $B2D8 label=Copy_AttributesToScreen_Loop
 M $B2D8,$06 Copy this attribute without bit 7, which marks an obstacle.
@@ -1677,7 +1680,8 @@ R $B2EE IX Pointer to the object's data
   $B2FA,$03 Point #REGix at the attribute buffer address (using the stack).
   $B2FD,$02 Set bit 5 of #REGh to change the source to a shadow buffer address.
 @ $B2FF label=Draw_StreetObjectAttributes_Column_Loop
-  $B2FF,$03 #REGde=#N($0020,$04,$04) (one row of attributes).
+  $B2FF,$03 Set the distance to the next row of attributes to
+. #N($0020,$04,$04).
   $B302,$04 Stash the source, the destination and the size on the stack.
 @ $B306 label=Draw_StreetObjectAttributes_Row_Loop
   $B306,$01 Fetch the attribute.
@@ -1818,7 +1822,8 @@ D $B3BE Adds the parked cars to the shadow buffer. They never move, so this is
   $B3C5,$08 Jump to #R$B3E7 if this car isn't on the screen.
   $B3CD,$03 Call #R$C057.
   $B3D0,$08 Point #REGhl at the car's attributes in the shadow buffer.
-  $B3D8,$03 #REGbc=#N($001F,$04,$04) (one row, less the column moved across).
+  $B3D8,$03 Set the distance to the next row to #N($001F,$04,$04), which is
+. one row less the column moved across.
   $B3DB,$03 Fetch the height of the car.
 N $B3DE Moving traffic is always drawn BRIGHT, so do the same for the parked
 . cars.
@@ -1955,7 +1960,8 @@ D $B4B8 Changes the INK where Trashman or the dog is about to be drawn, but
 R $B4B8 IX Pointer to the character's data
   $B4B8,$03 Fetch the width.
   $B4BB,$06 Fetch the attribute buffer address.
-  $B4C1,$03 #REGde=#N($0020,$04,$04) (one row of attributes).
+  $B4C1,$03 Set the distance to the next row of attributes to
+. #N($0020,$04,$04).
 @ $B4C4 label=Colour_Character_Column_Loop
   $B4C4,$01 Stash the attribute buffer address on the stack.
   $B4C5,$04 Set the row counter to one less than the height, as this marks when
@@ -2013,7 +2019,7 @@ R $B4FC IX Pointer to Trashman's data
 N $B527 The parked cars move up the screen along with the street.
   $B527,$04 Point #REGix at #R$C2EE.
   $B52B,$02 Set a counter for the #N$08 parked cars.
-  $B52D,$03 #REGde=#N($000D,$04,$04) (the length of each object).
+  $B52D,$03 Set the distance to the next car to #N($000D,$04,$04).
 @ $B530 label=Scroll_StreetBack_ParkedCars_Loop
   $B530,$08 Add #N$0C to the car's position.
   $B538,$02 Move to the next car.
@@ -2025,7 +2031,7 @@ N $B53C So does the traffic. This only runs along a limited stretch of the
   $B53C,$04 Point #REGix at #R$C293.
   $B540,$02 Set a counter for the four moving objects.
   $B542,$03 Point #REGhl at #R$C38C.
-  $B545,$03 #REGde=#N($000D,$04,$04) (the length of each object).
+  $B545,$03 Set the distance to the next object to #N($000D,$04,$04).
 @ $B548 label=Scroll_StreetBack_Traffic_Loop
   $B548,$05 Add #N$0C to the object's position.
   $B54D,$03 Jump to #R$B557 if it's still waiting before the start of the
@@ -2051,7 +2057,7 @@ c $B56F Check Street Finished
 D $B56F Trashman is trying to leave the end of the street, which he can only do
 . when every bin has been emptied and returned.
   $B56F,$04 Point #REGix at #R$C38D.
-  $B573,$03 #REGde=#N($000C,$04,$04) (the length of the data for each house).
+  $B573,$03 Set the distance to the next house to #N($000C,$04,$04).
   $B576,$04 Set a counter for the number of houses, from *#R$C27A.
 @ $B57A label=Check_StreetFinished_Loop
   $B57A,$06 Jump to #R$B58B if this bin hasn't been emptied and returned.
@@ -2090,7 +2096,7 @@ N $B591 #PUSHS #SIM(start=$A5AC,stop=$A5B5)#SIM(start=$A5B8,stop=$A5BE)
 N $B5BE The parked cars move down the screen along with the street.
   $B5BE,$04 Point #REGix at #R$C2EE.
   $B5C2,$02 Set a counter for the #N$08 parked cars.
-  $B5C4,$03 #REGde=#N($000D,$04,$04) (the length of each object).
+  $B5C4,$03 Set the distance to the next car to #N($000D,$04,$04).
 @ $B5C7 label=Scroll_StreetForward_ParkedCars_Loop
   $B5C7,$08 Subtract #N$0C from the car's position.
   $B5CF,$02 Move to the next car.
@@ -2099,7 +2105,7 @@ N $B5BE The parked cars move down the screen along with the street.
 N $B5D3 The traffic does too, wrapping around in the same way as at #R$B53C.
   $B5D3,$04 Point #REGix at #R$C293.
   $B5D7,$02 Set a counter for the four moving objects.
-  $B5D9,$03 #REGde=#N($000D,$04,$04) (the length of each object).
+  $B5D9,$03 Set the distance to the next object to #N($000D,$04,$04).
   $B5DC,$03 Point #REGhl at #R$C38C.
 @ $B5DF label=Scroll_StreetForward_Traffic_Loop
   $B5DF,$05 Subtract #N$0C from the object's position.
@@ -2142,10 +2148,10 @@ N $B62D Copy the finished view to the screen, between the two lines at the top
 . and the two lines at the bottom.
   $B62D,$03 Point #REGhl at #R$7080.
   $B630,$03 Set the size to #N$20 columns by #N$14 rows.
-  $B633,$03 #REGde=#N$4040 (screen buffer).
+  $B633,$03 Set the destination to #N$4040 (screen buffer).
   $B636,$03 Call #R$B38C.
   $B639,$03 Point #REGhl at #R$7840.
-  $B63C,$04 #REGix=#N$5840 (attribute buffer).
+  $B63C,$04 Set the destination to #N$5840 (attribute buffer).
   $B640,$03 Set the size to #N$14 rows by #N$20 columns.
   $B643,$03 Call #R$B2D1.
   $B646,$03 Call #R$B416.
@@ -2758,7 +2764,7 @@ N $BAAA Trashman has walked into something while he's carrying a bin. If it's
 @ $BAAA label=Trashman_TestDustcart
   $BAAA,$03 Return if Trashman is facing left or right.
   $BAAD,$03 Return if Trashman is facing down.
-  $BAB0,$03 #REGde=#N($0060,$04,$04) (three rows).
+  $BAB0,$03 Set the distance to move up by to #N($0060,$04,$04) (three rows).
   $BAB3,$02 Reset bit 5 of #REGh to change this from a shadow buffer address to
 . an attribute buffer address.
   $BAB5,$03 Move the position up by three rows.
@@ -2786,7 +2792,8 @@ D $BADD Marks the character blocks which Trashman is standing in, so that the
   $BADD,$04 Point #REGix at #R$C36E.
   $BAE1,$03 Fetch the height of Trashman's sprite.
   $BAE4,$03 Fetch the width of Trashman's sprite.
-  $BAE7,$03 #REGde=#N($0020,$04,$04) (one row of attributes).
+  $BAE7,$03 Set the distance to the next row of attributes to
+. #N($0020,$04,$04).
   $BAEA,$06 Fetch Trashman's attribute buffer address.
   $BAF0,$02 Set bit 5 of #REGh to change this to a shadow buffer address.
 N $BAF2 Mark the attributes, one column at a time.
@@ -2810,7 +2817,8 @@ N $BB0A Now do the same for the tile addresses. There are two bytes for each
 . tile, so the columns are doubled.
   $BB0A,$03 Fetch the width of Trashman's sprite.
   $BB0D,$06 Fetch Trashman's attribute buffer address.
-  $BB13,$03 #REGde=#N($0040,$04,$04) (one row of tile addresses).
+  $BB13,$03 Set the distance to the next row of tile addresses to
+. #N($0040,$04,$04).
 M $BB16,$06 Point #REGhl at the matching tile address in the shadow buffer.
   $BB16,$02,b$01 Keep only bits 0-1.
   $BB18,$02,b$01 Set bits 3-5.
@@ -2842,7 +2850,7 @@ D $BB36 Works out which columns the traffic can reach on this street, and writes
 . objects in #R$C293, and they make the range one column wider on a side when
 . they're next to the gardens there.
   $BB36,$04 Point #REGix at the first bike (#R$C2D4).
-  $BB3A,$03 #REGde=#N($000D,$04,$04) (the length of each object).
+  $BB3A,$03 Set the distance to the next bike to #N($000D,$04,$04).
   $BB3D,$02 Set a counter for both of the bikes.
 @ $BB3F label=Find_TrafficColumns_Left_Loop
   $BB3F,$05 Fetch the column which this bike is in.
@@ -3000,7 +3008,7 @@ N $BC96 Offers and replies both start with the address of their message.
 N $BC9E Other messages are printed by starting here, with #REGhl already
 . pointing at the text.
 @ $BC9E label=Print_BonusMessage_Text
-  $BC9E,$03 #REGde=#N$50C0 (screen buffer).
+  $BC9E,$03 Set the print position to #N$50C0 (screen buffer).
   $BCA1,$05 Write #N$00 to *#R$C388 to restart the message timer.
   $BCA6,$03 Call #R$B081.
   $BCA9,$01 Point #REGhl at the screen position after the message.
@@ -3086,7 +3094,8 @@ N $BD27 The street scrolling code calls this directly, to pick the frame without
   $BD27,$03 Fetch the bike's position on the screen.
   $BD2A,$03 Return if this is #N$17 or higher, as it's off the screen.
   $BD2D,$03 Call #R$C13E.
-  $BD30,$03 #REGde=#N($0040,$04,$04) (one row of tile addresses).
+  $BD30,$03 Set the distance to the next row of tile addresses to
+. #N($0040,$04,$04).
   $BD33,$03 Fetch the height of the bike.
 N $BD36 There are two animation frames, which are #N$40 bytes apart. The bike
 . swaps between them on every pixel that it moves.
@@ -3428,6 +3437,7 @@ c $BF9F Flash Trashman
 D $BF9F Flashes Trashman and the border after he's been run over, while making a
 . noise which gets lower. There are #N$0F flashes, and each of them lasts for
 . one frame longer than the last.
+N $BF9F #HTML(#AUDIO0(run-over.wav)(#INCLUDE(RunOver)))
   $BF9F,$02 Set Trashman's first colour to #COLOUR$42.
   $BFA1,$03 Set the flash counter to #N$00 and the border to #INK$00.
 @ $BFA4 label=Flash_Trashman_Loop
@@ -3454,7 +3464,7 @@ N $BFC4 The length of the delay sets the pitch. It depends on the frame counter,
 . so it starts off longer for each new flash.
   $BFC4,$07 Multiply the frame counter by four.
   $BFCB,$03 Copy this to #REGix (using the stack).
-  $BFCE,$03 #REGde=#N($FFFF), to subtract one from the delay each time.
+  $BFCE,$03 Use #N($FFFF) as the step, to take one off the delay each time.
 @ $BFD1 label=Flash_Trashman_Delay_Loop
   $BFD1,$02 Decrease the delay by one.
   $BFD3,$04 Jump to #R$BFDB if the next frame has started.
@@ -3633,8 +3643,8 @@ N $C112 Add the pixel offset to every tile address. The tiles in each column are
   $C118,$03 Fetch the object's pixel offset and flags.
   $C11B,$02,b$01 Keep only bits 0-2 (the pixel offset).
   $C11D,$01 Copy the pixel offset into #REGc.
-  $C11E,$03 #REGde=#N($003D,$04,$04) (one row of tile addresses, less the three
-. bytes moved across).
+  $C11E,$03 Set the distance to the next row to #N($003D,$04,$04), which is
+. one row of tile addresses less the three bytes moved across.
 @ $C121 label=Place_StreetObject_PixelOffset_Loop
   $C121,$01 Fetch the low byte of the tile address.
   $C122,$02,b$01 Keep only bits 3-7.
@@ -3725,7 +3735,7 @@ N $C1A0 Is there another car at this position?
   $C1A3,$02 Stash the car pointer on the stack.
   $C1A5,$04 Point #REGix at #R$C293.
   $C1A9,$02 Set a counter for the four cars.
-  $C1AB,$03 #REGde=#N($000D,$04,$04) (the length of each object).
+  $C1AB,$03 Set the distance to the next car to #N($000D,$04,$04).
 @ $C1AE label=Match_TrafficSpeed_FindCar_Loop
   $C1AE,$05 Jump to #R$C1BA if this car is at the position.
 @ $C1B3 label=Match_TrafficSpeed_NextCar
@@ -3765,7 +3775,7 @@ N $C1DC Rotate this into both of the bytes.
 g $C1E5 Random Number
 @ $C1E5 label=Random_Number
 D $C1E5 The current random number, which is updated by #R$C1CD.
-B $C1E5,$02,$01
+  $C1E5,$02,$01
 
 g $C1E7 Table: Movement Offsets
 @ $C1E7 label=Movement_Offsets
@@ -3825,7 +3835,7 @@ D $C272 The time left, which is also the bonus for finishing the street. This is
 . stored in BCD with the lowest digits first, so for "250" the first byte is
 . #N$50 and the second is #N$02.
 N $C272 See #POKE(time_left,Time left for current level).
-B $C272,$02,$01
+  $C272,$02,$01
 
 g $C274 Bin Points
 @ $C274 label=Bin_Points
@@ -3837,7 +3847,7 @@ g $C276 Street Scroll Position
 @ $C276 label=Street_ScrollPosition
 D $C276 How far along the street the screen has scrolled. Adding this to a
 . position on the screen gives the position on the street.
-B $C276,$01
+  $C276,$01
 
 g $C277 Current Street Section
 @ $C277 label=Street_CurrentSection
@@ -3849,13 +3859,13 @@ g $C279 Street End
 @ $C279 label=Street_End
 D $C279 Where the street ends. The dustcart has no more stops once it gets here,
 . and going past it is how Trashman leaves the street (see #R$B591).
-B $C279,$01
+  $C279,$01
 
 g $C27A House Count
 @ $C27A label=House_Count
 D $C27A The number of houses to check when working out whether the street is
 . finished (see #R$B56F).
-B $C27A,$01
+  $C27A,$01
 
 g $C27B Dustcart Waiting Time
 @ $C27B label=Dustcart_WaitingTime
@@ -3871,7 +3881,7 @@ W $C27D,$02
 g $C27F Dustcart Next Stop
 @ $C27F label=Dustcart_NextStop
 D $C27F The position on the street where the dustcart stops next.
-B $C27F,$01
+  $C27F,$01
 
 t $C280 Messaging: Road Name
 @ $C280 label=Messaging_RoadName
@@ -3883,25 +3893,25 @@ g $C28E Trashman Movement Delay
 @ $C28E label=Trashman_MovementDelay
 D $C28E Trashman can only move when both of these counters reach zero. The first
 . is made longer while he's slowed down by #R$C290 or #R$C291.
-B $C28E,$02,$01
+  $C28E,$02,$01
 
 g $C290 Injury Slowdown Counter
 @ $C290 label=Injury_SlowdownCounter
 D $C290 How long Trashman is slowed down for, after being bitten by the dog
 . (#R$BE59) or hit by a bike (#R$BF8E).
-B $C290,$01
+  $C290,$01
 
 g $C291 Food Slowdown Counter
 @ $C291 label=Food_SlowdownCounter
 D $C291 How long Trashman is slowed down for, after eating too quickly (see
 . #R$CF1F).
-B $C291,$01
+  $C291,$01
 
 g $C292 Drunk Counter
 @ $C292 label=Drunk_Counter
 D $C292 How long Trashman is drunk for (see #R$CE17). The controls are ignored
 . for some of this time, and he either keeps going or turns at random.
-B $C292,$01
+  $C292,$01
 
 g $C293 Table: Street Objects
 @ $C293 label=Table_StreetObjects
@@ -3925,7 +3935,7 @@ D $C293 Four cars, the dustcart and two pavement bikes. Only the column is used
 . { #N$0C | Full height }
 . TABLE#
 N $C293 Object #N($01+(#PC-$C293)/$0D).
-B $C293,$0D
+  $C293,$0D
 L $C293,$0D,$07
 
 g $C2EE Table: Parked Cars
@@ -3933,22 +3943,22 @@ g $C2EE Table: Parked Cars
 D $C2EE The cars which are parked along the street. These have the same layout
 . as the objects in #R$C293, but they never move.
 N $C2EE Object #N($01+(#PC-$C2EE)/$0D).
-B $C2EE,$0D
+  $C2EE,$0D
 L $C2EE,$0D,$08
 
 g $C356 Previous Dog Drawing Data
 @ $C356 label=Dog_PreviousDrawingData
 D $C356 A copy of the first #N$07 bytes of #R$C35D from before the dog moved,
 . which is used to erase it.
-B $C356,$07
+  $C356,$07
 
 g $C35D Dog Data
 @ $C35D label=Dog_Data
 D $C35D The current data for the dog. Together with #R$C356 this has the same
 . layout as #R$C36E, so offsets are counted from there. See #R$BD89 for what the
 . flags mean.
-B $C35D,$10
-B $C36D,$01 Flags.
+  $C35D,$10
+  $C36D,$01 Flags.
 
 g $C36E Player Data
 @ $C36E label=Player_Data
@@ -3956,16 +3966,16 @@ D $C36E Everything about Trashman. The routines which move him use #REGix to
 . point here, so the offsets in their comments are counted from this address.
 N $C36E A copy of the data at #R$C375 from before he moved, which is used to
 . erase him.
-B $C36E,$07
+  $C36E,$07
 N $C375 The current data.
 @ $C375 label=Player_Row
-B $C375,$01 Row.
+  $C375,$01 Row.
 @ $C376 label=Player_ScreenBuffer
 W $C376,$02 Screen buffer address.
 @ $C378 label=Player_SpriteHeight
-B $C378,$01 Height of the sprite.
+  $C378,$01 Height of the sprite.
 @ $C379 label=Player_SpriteWidth
-B $C379,$01 Width of the sprite.
+  $C379,$01 Width of the sprite.
 @ $C37A label=Player_AttributeBuffer
 W $C37A,$02 Attribute buffer address.
 @ $C37C label=Player_SpriteGraphics
@@ -3973,33 +3983,33 @@ W $C37C,$02 Address of the sprite graphics.
 @ $C37E label=Player_Position
 W $C37E,$02 Position in #R$7840.
 @ $C380 label=Player_Colour
-B $C380,$01 Colour.
+  $C380,$01 Colour.
 @ $C381 label=Player_Direction
-B $C381,$01 Direction and flags (see #R$B724).
+  $C381,$01 Direction and flags (see #R$B724).
 @ $C382 label=Player_AnimationTable
 W $C382,$02 Address of the animation table.
 @ $C384 label=Player_SpriteColumnLength
-B $C384,$01 Length of each column of the sprite, in bytes.
+  $C384,$01 Length of each column of the sprite, in bytes.
 @ $C385 label=Player_Flags
-B $C385,$01 Flags (see #R$B724).
+  $C385,$01 Flags (see #R$B724).
 N $C386 #TABLE(default,centre,centre)
 . { =h Bit | =h Meaning }
 . { #N$00 | Inside a house }
 . { #N$04 | Walking on the grass }
 . TABLE#
 @ $C386 label=Player_HouseFlags
-B $C386,$01
+  $C386,$01
 
 g $C387 Dog Movement Delay
 @ $C387 label=Dog_MovementDelay
 D $C387 The dog only moves when this counts down to zero.
-B $C387,$01
+  $C387,$01
 
 g $C388 Message Timer
 @ $C388 label=Message_Timer
 D $C388 Counts down while a message is being shown. The message is cleared when
 . this reaches #N$01.
-B $C388,$01
+  $C388,$01
 
 g $C389 Offer Flags
 @ $C389 label=Offer_Flags
@@ -4008,7 +4018,7 @@ D $C389 #TABLE(default,centre,centre)
 . { #N$00 | An offer has been made }
 . { #N$01 | Flips so that #R$C388 only counts down every other time }
 . TABLE#
-B $C389,$01
+  $C389,$01
 
 g $C38A Offer Pointer
 @ $C38A label=Offer_Pointer
@@ -4019,7 +4029,7 @@ g $C38C Traffic Wrap Position
 @ $C38C label=Traffic_WrapPosition
 D $C38C Moving traffic runs between this position and #N$20. Anything which
 . reaches one end goes back to the other (see #R$C14C).
-B $C38C,$01
+  $C38C,$01
 
 g $C38D Street Map
 @ $C38D label=Street_Map
@@ -4036,7 +4046,7 @@ D $C38D The houses along the current street, starting with the empty space
 . { #N$09 | Flags (see #R$B724) }
 . { #N$0A-#N$0B | Position of the front door }
 . TABLE#
-B $C38D,$FA,$0C
+  $C38D,$FA,$0C
 
 u $C487
 S $C487,$0E
@@ -4325,12 +4335,12 @@ D $CB0A Prints the time left, which is also the bonus, and the active player's
 . score.
 N $CB0A Print the current "Bonus" value.
   $CB0A,$02 The bonus is #N$02 bytes long.
-  $CB0C,$03 #REGde=#N$403B (screen buffer).
+  $CB0C,$03 Set the print position to #N$403B (screen buffer).
   $CB0F,$04 Point #REGhl at the last byte of #R$C272, which has the highest
 . digits.
   $CB13,$03 Call #R$CAB3.
 N $CB16 Print the current score.
-  $CB16,$03 #REGde=#N$4020 (screen buffer).
+  $CB16,$03 Set the print position to #N$4020 (screen buffer).
 N $CB19 #R$A8D4 calls this directly, to print the score in the news flash.
 @ $CB19 label=Print_Score
   $CB19,$02 The score is #N$03 bytes long.
@@ -4364,7 +4374,7 @@ N $CB43 See #POKE(infinite_time,Infinite Time).
   $CB49,$06 Take one off the highest digits.
   $CB4F,$02 Jump to #R$CB5C if they aren't zero.
 N $CB51 There are less than a hundred units left.
-  $CB51,$03 #REGhl=#N$583B (attribute buffer).
+  $CB51,$03 Point at the first bonus digit, at #N$583B (attribute buffer).
   $CB54,$02 Set a counter for the #N$04 digits of the bonus.
 @ $CB56 label=Decrease_Time_Flash_Loop
   $CB56,$02 Make this digit flash.
@@ -4395,7 +4405,7 @@ R $CB65 O:HL Pointer to whatever follows the bonus
   $CB7D,$02 Jump to #R$CB93 if there's still less than a hundred units
 . left.
 N $CB7F Time isn't short any more, so stop the counter from flashing.
-  $CB7F,$04 #REGix=#N$583B (attribute buffer).
+  $CB7F,$04 Point at the first bonus digit, at #N$583B (attribute buffer).
   $CB83,$10 Turn FLASH off for all four digits.
 @ $CB93 label=Add_BonusCounter_Return
   $CB93,$02 Restore #REGix from the stack.
@@ -4411,12 +4421,12 @@ D $CB96 The active player's score, which is stored in BCD with the lowest digits
 . { #R$CB97(#N$CB97) | #N$22 }
 . { #R$CB98(#N$CB98) | #N$11 }
 . TABLE#
-B $CB96,$03,$01
+  $CB96,$03,$01
 
 g $CB99 Inactive Player's Score
 @ $CB99 label=InactivePlayer_Score
 D $CB99 See #R$CB96 for explanation.
-B $CB99,$03,$01
+  $CB99,$03,$01
 
 c $CB9C Play Sound Effects
 @ $CB9C label=Play_SoundEffects
@@ -4439,11 +4449,13 @@ N $CBB4 There's nothing to play.
   $CBB9,$02 Clear the "new frame" flag.
   $CBBB,$01 Return.
 N $CBBC An empty bin makes a higher tone.
+N $CBBC #HTML(#AUDIO0(empty-bin.wav)(#INCLUDE(EmptyBin)))
 @ $CBBC label=Sound_EmptyBin
   $CBBC,$07 Write #N($0070,$04,$04) to *#R$CC3B.
   $CBC3,$02 Clear the request.
   $CBC5,$02 Jump to #R$CBD0.
 N $CBC7 A full bin makes a lower tone.
+N $CBC7 #HTML(#AUDIO0(full-bin.wav)(#INCLUDE(FullBin)))
 @ $CBC7 label=Sound_FullBin
   $CBC7,$07 Write #N$0100 to *#R$CC3B.
   $CBCE,$02 Clear the request.
@@ -4451,7 +4463,7 @@ N $CBD0 Play a tone, using the pitch in #R$CC3B.
 @ $CBD0 label=Play_Tone
   $CBD0,$02 Clear any request for a tone.
   $CBD2,$02 Set the border colour to #INK($06), with the speaker off.
-  $CBD4,$03 #REGde=#N($FFFF), to subtract one from the delay each time.
+  $CBD4,$03 Use #N($FFFF) as the step, to take one off the delay each time.
 @ $CBD7 label=Play_Tone_Loop
   $CBD7,$04 Fetch the delay from *#R$CC3B.
 @ $CBDB label=Play_Tone_Delay_Loop
@@ -4469,13 +4481,15 @@ N $CBEF The next frame has started, so stop here.
 @ $CBEF label=Play_Tone_Finish
   $CBEF,$02 Clear the "new frame" flag.
   $CBF1,$01 Return.
-N $CBF2 Trashman has been bitten, or hit by a bike.
+N $CBF2 Trashman has been hit by a bike.
+N $CBF2 #HTML(#AUDIO0(hit-by-bike.wav)(#INCLUDE(HitByBike)))
 @ $CBF2 label=Sound_Hurt
   $CBF2,$02 Clear the request.
   $CBF4,$02 Set the border colour to #INK$00.
   $CBF6,$03 Set the delay to #N($0040,$04,$04).
   $CBF9,$02 Jump to #R$CC12.
 N $CBFB The dog only makes a noise about half of the time.
+N $CBFB #HTML(#AUDIO0(dog.wav)(#INCLUDE(Dog)))
 @ $CBFB label=Sound_Dog
   $CBFB,$02 Clear the request.
   $CBFD,$03 Call #R$C1CD.
@@ -4483,6 +4497,7 @@ N $CBFB The dog only makes a noise about half of the time.
   $CC06,$03 Set the delay to #N($0020,$04,$04).
   $CC09,$02 Jump to #R$CC10.
 N $CC0B Gates, front doors and full bins all clatter.
+N $CC0B #HTML(#AUDIO0(clatter.wav)(#INCLUDE(Clatter)))
 @ $CC0B label=Sound_Clatter
   $CC0B,$02 Clear the request.
   $CC0D,$03 Set the delay to #N($0060,$04,$04).
@@ -4491,7 +4506,7 @@ N $CC0B Gates, front doors and full bins all clatter.
 N $CC12 Play some random noise.
 @ $CC12 label=Play_Noise
   $CC12,$04 Write the delay to *#R$CC3B.
-  $CC16,$03 #REGde=#N($FFFF), to subtract one from the delay each time.
+  $CC16,$03 Use #N($FFFF) as the step, to take one off the delay each time.
 @ $CC19 label=Play_Noise_Loop
   $CC19,$04 Fetch the delay from *#R$CC3B.
 @ $CC1D label=Play_Noise_Delay_Loop
@@ -4532,7 +4547,7 @@ D $CC3D #TABLE(default,centre,centre)
 . { #N$06 | Unused }
 . { #N$07 | A new frame has started (set by #R$9E9E) }
 . TABLE#
-B $CC3D,$01
+  $CC3D,$01
 
 b $CC3E Table: Householder Offers
 @ $CC3E label=Table_HouseholderOffers

@@ -1,0 +1,49 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:select:Select]
+Played by #R$A7FB when the player chooses a control method, finishes a name or
+presses fire to continue. The same tone is used by #R$A78C for each letter of a
+name.
+
+#AUDIO0(select.wav)(#INCLUDE(Select))
+
+[Audio:change-letter:Change Letter]
+Played by #R$A78C when the player changes a letter of their name. #R$A859 plays
+the same tone when the answer is changed between "NO" and "YES".
+
+#AUDIO0(change-letter.wav)(#INCLUDE(ChangeLetter))
+
+[Audio:clatter:Clatter]
+Requested in #R$B724 when Trashman opens a gate, puts down a full bin or tips a
+bin into the dustcart, and in #R$BB73 when a householder makes an offer. This is
+random noise, so it's a little different every time.
+
+#AUDIO0(clatter.wav)(#INCLUDE(Clatter))
+
+[Audio:empty-bin:Empty Bin]
+Requested in #R$B724 when Trashman picks up a bin which has already been emptied
+and returned, or puts down an empty one.
+
+#AUDIO0(empty-bin.wav)(#INCLUDE(EmptyBin))
+
+[Audio:full-bin:Full Bin]
+Requested in #R$B724 when Trashman picks up a full bin.
+
+#AUDIO0(full-bin.wav)(#INCLUDE(FullBin))
+
+[Audio:dog:Dog]
+Requested by #R$BE75 for every step that the dog takes, although #R$CB9C skips
+about half of them at random. This is #N$0C steps.
+
+#AUDIO0(dog.wav)(#INCLUDE(Dog))
+
+[Audio:hit-by-bike:Hit By Bike]
+Requested by #R$BF8E when a bike hits Trashman. This is random noise.
+
+#AUDIO0(hit-by-bike.wav)(#INCLUDE(HitByBike))
+
+[Audio:run-over:Run Over]
+Played by #R$BF9F when Trashman is run over. This is random noise too. It
+rises during each flash, but every flash starts lower than the last.
+
+#AUDIO0(run-over.wav)(#INCLUDE(RunOver))
