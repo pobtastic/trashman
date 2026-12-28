@@ -88,6 +88,8 @@
 <li><a href="#sourceCode">Leftover Source Code</a></li>
 <li><a href="#missingBikes">Missing Bikes</a></li>
 <li><a href="#wrongBin">The Wrong Bin</a></li>
+<li><a href="#lostStack">Lost Stack Space</a></li>
+<li><a href="#scoreDigits">Scores Over 99999</a></li>
 </ul>
 <div><span id="randomNumbers"></span></div>
 <div class="box box-1">
@@ -189,6 +191,31 @@ instead, which is in the middle of the pictures of
 <div class="paragraph">
 It doesn't matter, because this house is right at the start of the street. Only
 the top of it is ever on the screen, and the bin is further down.
+</div>
+</div>
+<div><span id="lostStack"></span></div>
+<div class="box box-1">
+<div class="box-title">Lost Stack Space</div>
+<div class="paragraph">
+Pressing "SPACE" while entering a name goes back to the menu, but <a href="../asm/42695.html">Quit_NameEntry</a> leaves
+one return address behind on the stack. Nothing ever takes it off again, so two
+bytes are lost each time.
+</div>
+<div class="paragraph">
+There's room for this to happen hundreds of times (see <a href="../asm/31424.html">Stack_Space</a>), so it's very
+unlikely to ever cause a problem.
+</div>
+</div>
+<div><span id="scoreDigits"></span></div>
+<div class="box box-2">
+<div class="box-title">Scores Over 99999</div>
+<div class="paragraph">
+Scores are stored in BCD, but <a href="../asm/52002.html">Add_PointsToScore</a> leaves out the <code>DAA</code> instruction
+for the highest two digits. When the score goes past 99999, they become 10
+instead of 16 so a score of 100000 is printed as ":0000".
+</div>
+<div class="paragraph">
+The high score table still puts these scores in the right order.
 </div>
 </div>
 <footer>

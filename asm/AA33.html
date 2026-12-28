@@ -94,7 +94,7 @@ Next: <a href="AA69.html">AA69</a>
 </td>
 </tr>
 </table>
-<div class="description">AA33: You're Fired</div>
+<div class="description">AA33: Print Fired Message</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -109,16 +109,16 @@ Tells the active player that they've been fired.
 </td>
 </tr>
 <tr>
-<td class="asm-label">FiredScreen</td>
+<td class="asm-label">Print_FiredMessage</td>
 <td class="address-2"><span id="aa33"></span>AA33</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa36"></span>AA36</td>
-<td class="instruction">CALL <a href="A740.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A740.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="A740.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A740.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -134,7 +134,7 @@ Print "YOU'RE FIRED!".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa39"></span>AA39</td>
 <td class="instruction">LD HL,$AE89</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AE89.html">Messaging_Fired</a> at 482A (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AE89.html">Messaging_Fired</a> at 482A (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Print "YOU'RE FIRED!".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa3f"></span>AA3F</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,7 +176,7 @@ Print " GO!  Take your ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa4a"></span>AA4A</td>
 <td class="instruction">LD HL,$AEEC</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AEEC.html">Messaging_Go</a> at 4860 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AEEC.html">Messaging_Go</a> at 4860 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -186,7 +186,7 @@ Print " GO!  Take your ".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa50"></span>AA50</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -218,12 +218,12 @@ Print " Pts  withyou.  ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa56"></span>AA56</td>
 <td class="instruction">LD HL,$AEFD</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AEEC.html#aefd">Messaging_PtsWithYou</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="AEEC.html#aefd">Messaging_PtsWithYou</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa59"></span>AA59</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -255,12 +255,12 @@ Print the "nominated for TRASHMAN OF THE YEAR" messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa62"></span>AA62</td>
 <td class="instruction">LD HL,$AE97</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AE97.html">Messaging_TrashmanOfTheYear</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="AE97.html">Messaging_TrashmanOfTheYear</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa65"></span>AA65</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

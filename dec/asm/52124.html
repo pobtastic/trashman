@@ -100,10 +100,10 @@ Next: <a href="52283.html">52283</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="42892.html">Controller_NameSelect</a>, <a href="42997.html">Press_Fire</a> and <a href="45217.html">StartGame</a>.
+Used by the routines at <a href="42892.html">Controller_NameSelect</a>, <a href="42997.html">Press_Fire</a> and <a href="45217.html">Start_Game</a>.
 </div>
 <div class="paragraph">
-Plays one of the sound effects requested in <a href="52285.html">SoundEffect</a> until the next frame starts, or just waits for the next frame if there aren't any. This also sets the speed of the game.
+Plays one of the sound effects requested in <a href="52285.html">Sound_Effect</a> until the next frame starts, or just waits for the next frame if there aren't any. This also sets the speed of the game.
 </div>
 </div>
 </td>
@@ -112,7 +112,7 @@ Plays one of the sound effects requested in <a href="52285.html">SoundEffect</a>
 <td class="asm-label">Play_SoundEffects</td>
 <td class="address-2"><span id="52124"></span>52124</td>
 <td class="instruction">LD HL,52285</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="52285.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="52285.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -238,6 +238,11 @@ There's nothing to play.
 <div class="paragraph">
 An empty bin makes a higher tone.
 </div>
+<div class="paragraph">
+<audio controls="" src="../../audio/empty-bin.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/empty-bin.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
 </div>
 </td>
 </tr>
@@ -270,6 +275,11 @@ An empty bin makes a higher tone.
 <div class="comments">
 <div class="paragraph">
 A full bin makes a lower tone.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/full-bin.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/full-bin.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
@@ -317,7 +327,7 @@ Play a tone, using the pitch in <a href="52283.html">Sound_Delay</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52180"></span>52180</td>
 <td class="instruction">LD DE,65535</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=65535, to subtract one from the delay each time.</td>
+<td class="comment-1" rowspan="1">Use 65535 as the step, to take one off the delay each time.</td>
 </tr>
 <tr>
 <td class="asm-label">Play_Tone_Loop</td>
@@ -420,7 +430,12 @@ The next frame has started, so stop here.
 <span id="52210"></span>
 <div class="comments">
 <div class="paragraph">
-Trashman has been bitten, or hit by a bike.
+Trashman has been hit by a bike.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/hit-by-bike.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/hit-by-bike.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
@@ -455,6 +470,11 @@ Trashman has been bitten, or hit by a bike.
 <div class="comments">
 <div class="paragraph">
 The dog only makes a noise about half of the time.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/dog.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/dog.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
@@ -501,6 +521,11 @@ The dog only makes a noise about half of the time.
 <div class="paragraph">
 Gates, front doors and full bins all clatter.
 </div>
+<div class="paragraph">
+<audio controls="" src="../../audio/clatter.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/clatter.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
 </div>
 </td>
 </tr>
@@ -542,7 +567,7 @@ Play some random noise.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52246"></span>52246</td>
 <td class="instruction">LD DE,65535</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=65535, to subtract one from the delay each time.</td>
+<td class="comment-1" rowspan="1">Use 65535 as the step, to take one off the delay each time.</td>
 </tr>
 <tr>
 <td class="asm-label">Play_Noise_Loop</td>

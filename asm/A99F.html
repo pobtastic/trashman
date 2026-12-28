@@ -94,7 +94,7 @@ Next: <a href="A9D4.html">A9D4</a>
 </td>
 </tr>
 </table>
-<div class="description">A99F: Finished Street</div>
+<div class="description">A99F: Print Street Finished</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -109,16 +109,16 @@ Congratulates the active player on finishing a street.
 </td>
 </tr>
 <tr>
-<td class="asm-label">FinishedStreet</td>
+<td class="asm-label">Print_StreetFinished</td>
 <td class="address-2"><span id="a99f"></span>A99F</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9a2"></span>A9A2</td>
-<td class="instruction">CALL <a href="A740.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A740.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="A740.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A740.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -134,7 +134,7 @@ Print " Good days work  there, Trashman".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9a5"></span>A9A5</td>
 <td class="instruction">LD HL,$AD98</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AD98.html">Messaging_FinishedStreet_GoodDaysWork</a> at 4840 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AD98.html">Messaging_FinishedStreet_GoodDaysWork</a> at 4840 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Print " Good days work  there, Trashman".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9ab"></span>A9AB</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,8 +166,8 @@ Print " Good days work  there, Trashman".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9b6"></span>A9B6</td>
-<td class="instruction">JR Z,<a href="A99F.html#a9bb">FinishedStreet_Print</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A99F.html#a9bb">FinishedStreet_Print</a> if player one is active.</td>
+<td class="instruction">JR Z,<a href="A99F.html#a9bb">Print_StreetFinished_Print</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A99F.html#a9bb">Print_StreetFinished_Print</a> if player one is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,10 +176,10 @@ Print " Good days work  there, Trashman".
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AC8F.html#acc7">Name_2UP</a> instead.</td>
 </tr>
 <tr>
-<td class="asm-label">FinishedStreet_Print</td>
+<td class="asm-label">Print_StreetFinished_Print</td>
 <td class="address-2"><span id="a9bb"></span>A9BB</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B081.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -201,12 +201,12 @@ Print the "Tomorrow we've another street for you." messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9bf"></span>A9BF</td>
 <td class="instruction">LD HL,$ADB9</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AD98.html#adb9">Messaging_FinishedStreet_Tomorrow</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="AD98.html#adb9">Messaging_FinishedStreet_Tomorrow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9c2"></span>A9C2</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -222,10 +222,10 @@ Save the score, so that it's kept while the other player has their turn.
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopyScore_ActiveScore</td>
+<td class="asm-label">Copy_ActiveScore</td>
 <td class="address-2"><span id="a9c5"></span>A9C5</td>
 <td class="instruction">LD DE,($AB7E)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the active player's score, using *<a href="AB7E.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the active player's score, using *<a href="AB7E.html">Active_Player</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

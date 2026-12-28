@@ -100,7 +100,7 @@ Next: <a href="B123.html">B123</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="B0A1.html">StartGame</a>.
+Used by the routine at <a href="B0A1.html">Start_Game</a>.
 </div>
 <div class="paragraph">
 Clears the screen, and prints the headings around the edge of it.
@@ -152,23 +152,23 @@ Clears the screen, and prints the headings around the edge of it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b0f7"></span>B0F7</td>
 <td class="instruction">LD HL,$5800</td>
-<td class="comment-1" rowspan="2">Call <a href="B123.html">PaintYellow</a> for the top two lines at 5800 (attribute buffer).</td>
+<td class="comment-1" rowspan="2">Call <a href="B123.html">Paint_Yellow</a> for the top two lines at 5800 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b0fa"></span>B0FA</td>
-<td class="instruction">CALL <a href="B123.html">PaintYellow</a></td>
+<td class="instruction">CALL <a href="B123.html">Paint_Yellow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b0fd"></span>B0FD</td>
 <td class="instruction">LD HL,$5AC0</td>
-<td class="comment-1" rowspan="2">Call <a href="B123.html">PaintYellow</a> for the bottom two lines at 5AC0 (attribute buffer).</td>
+<td class="comment-1" rowspan="2">Call <a href="B123.html">Paint_Yellow</a> for the bottom two lines at 5AC0 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b100"></span>B100</td>
-<td class="instruction">CALL <a href="B123.html">PaintYellow</a></td>
+<td class="instruction">CALL <a href="B123.html">Paint_Yellow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,7 +195,7 @@ Print "Score".
 <td class="asm-label"></td>
 <td class="address-1"><span id="b107"></span>B107</td>
 <td class="instruction">LD DE,$4001</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="C1F5.html">Messaging_Score</a> at 4001 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="C1F5.html">Messaging_Score</a> at 4001 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -205,7 +205,7 @@ Print "Score".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b10d"></span>B10D</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -221,7 +221,7 @@ Print "Bonus".
 <td class="asm-label"></td>
 <td class="address-1"><span id="b110"></span>B110</td>
 <td class="instruction">LD DE,$401A</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="C1EF.html">Messaging_Bonus</a> at 401A (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="C1EF.html">Messaging_Bonus</a> at 401A (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -231,7 +231,7 @@ Print "Bonus".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b116"></span>B116</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -247,7 +247,7 @@ Print the street name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b119"></span>B119</td>
 <td class="instruction">LD DE,$4009</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="C280.html">Messaging_RoadName</a> at 4009 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="C280.html">Messaging_RoadName</a> at 4009 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -257,7 +257,7 @@ Print the street name.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b11f"></span>B11F</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -109,6 +109,18 @@ Flashes Trashman and the border after he's been run over, while making a noise w
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bf9f"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/run-over.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/run-over.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Flash_Trashman</td>
 <td class="address-2"><span id="bf9f"></span>BF9F</td>
 <td class="instruction">LD E,$42</td>
@@ -182,14 +194,14 @@ Flashes Trashman and the border after he's been run over, while making a noise w
 <td class="asm-label"></td>
 <td class="address-1"><span id="bfb6"></span>BFB6</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="bfb9"></span>
 <div class="comments">
 <div class="paragraph">
-Make some noise until the next frame. The interrupt routine shows when that is, by setting bit 7 of <a href="CC3D.html">SoundEffect</a>.
+Make some noise until the next frame. The interrupt routine shows when that is, by setting bit 7 of <a href="CC3D.html">Sound_Effect</a>.
 </div>
 </div>
 </td>
@@ -270,7 +282,7 @@ The length of the delay sets the pitch. It depends on the frame counter, so it s
 <td class="asm-label"></td>
 <td class="address-1"><span id="bfce"></span>BFCE</td>
 <td class="instruction">LD DE,$FFFF</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF, to subtract one from the delay each time.</td>
+<td class="comment-1" rowspan="1">Use FFFF as the step, to take one off the delay each time.</td>
 </tr>
 <tr>
 <td class="asm-label">Flash_Trashman_Delay_Loop</td>

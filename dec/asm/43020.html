@@ -137,23 +137,23 @@ The player pressed "up".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43021"></span>43021</td>
 <td class="instruction">CP 32</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43044">NameSelect_BackTo_A</a> if this is 32 (ASCII "space").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43044">Handler_NameSelect_BackTo_A</a> if this is 32 (ASCII "space").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43023"></span>43023</td>
-<td class="instruction">JR Z,<a href="43020.html#43044">NameSelect_BackTo_A</a></td>
+<td class="instruction">JR Z,<a href="43020.html#43044">Handler_NameSelect_BackTo_A</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43025"></span>43025</td>
 <td class="instruction">CP 90</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43048">NameSelect_Space</a> if this is 90 (ASCII "Z").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43048">Handler_NameSelect_Space</a> if this is 90 (ASCII "Z").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43027"></span>43027</td>
-<td class="instruction">JR Z,<a href="43020.html#43048">NameSelect_Space</a></td>
+<td class="instruction">JR Z,<a href="43020.html#43048">Handler_NameSelect_Space</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -190,23 +190,23 @@ The player pressed "down".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43033"></span>43033</td>
 <td class="instruction">CP 32</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43052">NameSelect_BackTo_Z</a> if this is 32 (ASCII "space").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43052">Handler_NameSelect_BackTo_Z</a> if this is 32 (ASCII "space").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43035"></span>43035</td>
-<td class="instruction">JR Z,<a href="43020.html#43052">NameSelect_BackTo_Z</a></td>
+<td class="instruction">JR Z,<a href="43020.html#43052">Handler_NameSelect_BackTo_Z</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43037"></span>43037</td>
 <td class="instruction">CP 65</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43048">NameSelect_Space</a> if this is 65 (ASCII "A").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43020.html#43048">Handler_NameSelect_Space</a> if this is 65 (ASCII "A").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43039"></span>43039</td>
-<td class="instruction">JR Z,<a href="43020.html#43048">NameSelect_Space</a></td>
+<td class="instruction">JR Z,<a href="43020.html#43048">Handler_NameSelect_Space</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -231,7 +231,7 @@ Going up from a space starts again from "A".
 </td>
 </tr>
 <tr>
-<td class="asm-label">NameSelect_BackTo_A</td>
+<td class="asm-label">Handler_NameSelect_BackTo_A</td>
 <td class="address-2"><span id="43044"></span>43044</td>
 <td class="instruction">LD A,"A"</td>
 <td class="comment-1" rowspan="1">Set the letter to 65 (ASCII "A").</td>
@@ -253,7 +253,7 @@ The space comes after "Z" going up, and after "A" going down.
 </td>
 </tr>
 <tr>
-<td class="asm-label">NameSelect_Space</td>
+<td class="asm-label">Handler_NameSelect_Space</td>
 <td class="address-2"><span id="43048"></span>43048</td>
 <td class="instruction">LD A," "</td>
 <td class="comment-1" rowspan="1">Set the letter to 32 (ASCII "space").</td>
@@ -275,7 +275,7 @@ Going down from a space carries on from "Z".
 </td>
 </tr>
 <tr>
-<td class="asm-label">NameSelect_BackTo_Z</td>
+<td class="asm-label">Handler_NameSelect_BackTo_Z</td>
 <td class="address-2"><span id="43052"></span>43052</td>
 <td class="instruction">LD A,"Z"</td>
 <td class="comment-1" rowspan="1">Set the letter to 90 (ASCII "Z").</td>

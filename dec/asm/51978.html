@@ -100,7 +100,7 @@ Next: <a href="52002.html">52002</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="45217.html">StartGame</a>.
+Used by the routine at <a href="45217.html">Start_Game</a>.
 </div>
 <div class="paragraph">
 Prints the time left, which is also the bonus, and the active player's score.
@@ -128,7 +128,7 @@ Print the current "Bonus" value.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51980"></span>51980</td>
 <td class="instruction">LD DE,16443</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16443 (screen buffer).</td>
+<td class="comment-1" rowspan="1">Set the print position to 16443 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,8 +144,8 @@ Print the current "Bonus" value.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51987"></span>51987</td>
-<td class="instruction">CALL <a href="51891.html">PrintNumber</a></td>
-<td class="comment-1" rowspan="1">Call <a href="51891.html">PrintNumber</a>.</td>
+<td class="instruction">CALL <a href="51891.html">Print_Number</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51891.html">Print_Number</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -161,7 +161,7 @@ Print the current score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51990"></span>51990</td>
 <td class="instruction">LD DE,16416</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16416 (screen buffer).</td>
+<td class="comment-1" rowspan="1">Set the print position to 16416 (screen buffer).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -191,8 +191,8 @@ This entry point is used by the routine at <a href="43220.html">Handler_NewsFlas
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51998"></span>51998</td>
-<td class="instruction">CALL <a href="51891.html">PrintNumber</a></td>
-<td class="comment-1" rowspan="1">Call <a href="51891.html">PrintNumber</a>.</td>
+<td class="instruction">CALL <a href="51891.html">Print_Number</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51891.html">Print_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

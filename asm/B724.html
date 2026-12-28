@@ -94,13 +94,13 @@ Next: <a href="BADD.html">BADD</a>
 </td>
 </tr>
 </table>
-<div class="description">B724: Handle Trashman Movement</div>
+<div class="description">B724: Handler: Trashman Movement</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="B0A1.html">StartGame</a>.
+Used by the routine at <a href="B0A1.html">Start_Game</a>.
 </div>
 <div class="paragraph">
 Moves Trashman, and deals with everything which can happen to him as he walks around: collecting, emptying and returning bins, treading on the grass, going through gates and front doors, and being slowed down or drunk. <table class="default">
@@ -1000,7 +1000,7 @@ Take a step. Each entry in the table is a word, so the direction (which is in bi
 <td class="asm-label">Trashman_Step</td>
 <td class="address-2"><span id="b81e"></span>B81E</td>
 <td class="instruction">LD HL,$C1E7</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="C1E7.html">MovementOffsets</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="C1E7.html">Movement_Offsets</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1335,6 +1335,16 @@ Trashman is coming out from being hidden.
 <td class="address-2"><span id="b886"></span>B886</td>
 <td class="instruction">CALL <a href="B724.html#b99f">Trashman_TestGarden</a></td>
 <td class="comment-1" rowspan="1">Call <a href="B724.html#b99f">Trashman_TestGarden</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b889"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman is definitely moving. If something had been in his way then the step would already have been abandoned.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Trashman_StepFinish</td>
@@ -2300,7 +2310,7 @@ See what Trashman is walking on, and whether he's reached the gate or the place 
 <span id="b9ae"></span>
 <div class="comments">
 <div class="paragraph">
-Keep off the grass! This is anything with green PAPER beneath his feet, except at the gate.
+Keep off the grass! This is anything with PAPER GREEN beneath his feet, except at the gate.
 </div>
 </div>
 </td>
@@ -2634,7 +2644,7 @@ He has, so open it. Each gate tile has two versions, and bit 3 of the high byte 
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba17"></span>BA17</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="2">Set bit 2 of *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 2 of *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2780,7 +2790,7 @@ He's empty-handed, so pick up the bin.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba45"></span>BA45</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2792,7 +2802,7 @@ He's empty-handed, so pick up the bin.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba4a"></span>BA4A</td>
 <td class="instruction">SET 3,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="1">Set bit 3 of *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2814,7 +2824,7 @@ The bin is full.
 <td class="asm-label">Trashman_PickUpFullBin</td>
 <td class="address-2"><span id="ba4d"></span>BA4D</td>
 <td class="instruction">SET 4,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 4 of *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="1">Set bit 4 of *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2872,7 +2882,7 @@ Trashman is carrying a bin, so put it down here if there's room.
 <span id="ba60"></span>
 <div class="comments">
 <div class="paragraph">
-On the later streets, returning the bin wakes up the dog. The operand at <a href="B724.html#ba69">BA69</a> is written by <a href="A944.html">InitialiseStreet</a>, and is either 00 or 08.
+On the later streets, returning the bin wakes up the dog. The operand at <a href="B724.html#ba69">BA69</a> is written by <a href="A944.html">Initialise_Street</a>, and is either 00 or 08.
 </div>
 </div>
 </td>
@@ -2997,7 +3007,7 @@ This house is done, so award the points and offer a bonus.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba89"></span>BA89</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="2">Set bit 3 of *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 3 of *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3019,8 +3029,8 @@ This house is done, so award the points and offer a bonus.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba93"></span>BA93</td>
-<td class="instruction">CALL <a href="CB22.html">AddPointsToScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CB22.html">AddPointsToScore</a>.</td>
+<td class="instruction">CALL <a href="CB22.html">Add_PointsToScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CB22.html">Add_PointsToScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3048,7 +3058,7 @@ There's nothing to award, so this just makes the sound of an empty bin.
 <td class="asm-label">Trashman_EmptyBinSound</td>
 <td class="address-2"><span id="ba99"></span>BA99</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="2">Set bit 3 of *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 3 of *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3075,7 +3085,7 @@ This is used for putting down a full bin, and for tipping a bin into the dustcar
 <td class="asm-label">Trashman_FullBinSound</td>
 <td class="address-2"><span id="ba9f"></span>BA9F</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="2">Set bit 2 of *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 2 of *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3157,7 +3167,7 @@ Trashman has walked into something while he's carrying a bin. If it's the back o
 <td class="asm-label"></td>
 <td class="address-1"><span id="bab0"></span>BAB0</td>
 <td class="instruction">LD DE,$0060</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0060 (three rows).</td>
+<td class="comment-1" rowspan="1">Set the distance to move up by to 0060 (three rows).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

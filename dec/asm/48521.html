@@ -94,13 +94,13 @@ Next: <a href="48729.html">48729</a>
 </td>
 </tr>
 </table>
-<div class="description">48521: Handle Dog Movement</div>
+<div class="description">48521: Handler: Dog Movement</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="45217.html">StartGame</a>.
+Used by the routine at <a href="45217.html">Start_Game</a>.
 </div>
 <div class="paragraph">
 Decides where the dog goes. It chases Trashman while he's in one of the gardens, unless he's already hurt. Otherwise, it goes back home through the gap at <a href="46884.html#47383">47383</a>. <table class="default">
@@ -660,6 +660,16 @@ Replace the column and row in <span class="register">C</span> and <span class="r
 <td class="address-1"><span id="48690"></span>48690</td>
 <td class="instruction">LD (IX+19),C</td>
 <td class="comment-1" rowspan="1">Change to the second direction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48693"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on in the direction which the dog is facing now. This is either its way around an obstacle, or the second direction. The first direction is only tried again if this is blocked.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Dog_KeepGoing</td>

@@ -118,7 +118,7 @@ Adds points to the active player's score. Both are stored in BCD, with their low
 </td>
 </tr>
 <tr>
-<td class="asm-label">AddPointsToScore</td>
+<td class="asm-label">Add_PointsToScore</td>
 <td class="address-2"><span id="cb22"></span>CB22</td>
 <td class="instruction">LD IX,$CB96</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="CB96.html">ActivePlayer_Score</a>.</td>
@@ -176,7 +176,7 @@ Adds points to the active player's score. Both are stored in BCD, with their low
 <span id="cb37"></span>
 <div class="comments">
 <div class="paragraph">
-The points only have two bytes, so all that's left is the carry. There's no &lt;code&gt;DAA&lt;/code&gt; after this one, so the highest digits aren't kept as BCD.
+The points only have two bytes, so all that's left is the carry. There's no <code>DAA</code> after this one, so the highest digits aren't kept as BCD.
 </div>
 </div>
 </td>

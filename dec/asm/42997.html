@@ -125,10 +125,15 @@ Waits for "fire" to be pressed, then plays a tone.
 <span id="43003"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="42613.html">GameMenu</a> and <a href="42709.html">Player_Name</a>.
+This entry point is used by the routines at <a href="42613.html">Select_Controls</a> and <a href="42709.html">Player_Name</a>.
 </div>
 <div class="paragraph">
 Play a tone to show that the player has chosen something.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/select.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/select.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
@@ -168,7 +173,7 @@ The pitch is already in <span class="register">BC</span> when starting from here
 <td class="asm-label"></td>
 <td class="address-1"><span id="43011"></span>43011</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write 1 to *<a href="52285.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="52285.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

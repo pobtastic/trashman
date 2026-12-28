@@ -87,7 +87,7 @@
 <li><a href="#infinite_time">Infinite Time</a></li>
 <li><a href="#infinite_lives">Infinite Lives</a></li>
 <li><a href="#immunity">Immunity</a></li>
-<li><a href="#timeLeft">Time left for current level (00-99)</a></li>
+<li><a href="#time_left">Time left for current level (00-99)</a></li>
 </ul>
 <div><span id="infinite_time"></span></div>
 <div class="box box-1">
@@ -118,7 +118,7 @@ This removes the code which subtracts one unit from the time.
 </code>
 </div>
 <div class="paragraph">
-This simply removes the following command, which would otherwise decrease the players lives.
+This simply removes the following command, which would otherwise decrease the player's lives.
 <table>
 <tbody>
 <tr>
@@ -182,8 +182,18 @@ To the following (which is overwritten immediately, so just never actions the ju
 </tbody>
 </table>
 </div>
+<div class="paragraph">
+The first change is enough by itself. <a href="../asm/BF50.html">Check_TrashmanHit</a> is the only place where Trashman
+can be killed, and it now always returns before it looks for anything hitting
+him. This also protects him from the bikes on the pavement, but the dog can
+still bite him (see <a href="../asm/BE59.html">Handler_BittenByDog</a>).
 </div>
-<div><span id="timeLeft"></span></div>
+<div class="paragraph">
+Without the first change, the second would treat being killed as finishing the
+street, so the player would move on to the next one.
+</div>
+</div>
+<div><span id="time_left"></span></div>
 <div class="box box-2">
 <div class="box-title">Time left for current level (00-99)</div>
 <div class="paragraph">
@@ -193,14 +203,18 @@ To the following (which is overwritten immediately, so just never actions the ju
 </code>
 </div>
 <div class="paragraph">
-For example, to set 2000 seconds:
+This sets the time left on the current street. Each value can be from 00 to
+99 as the time is stored in BCD with the lowest digits first.
+</div>
+<div class="paragraph">
+For example, to set 2000 units:
 <code>
 <div>POKE <a href="../asm/C272.html">C272</a>,00</div>
 <div>POKE <a href="../asm/C272.html#c273">C273</a>,20</div>
 </code>
 </div>
 <div class="paragraph">
-Or, to set 750 seconds:
+Or, to set 750 units:
 <code>
 <div>POKE <a href="../asm/C272.html">C272</a>,50</div>
 <div>POKE <a href="../asm/C272.html#c273">C273</a>,07</div>

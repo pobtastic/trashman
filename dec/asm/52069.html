@@ -196,7 +196,7 @@ Adds a householder's bonus to the time left.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52093"></span>52093</td>
 <td class="instruction">JR Z,<a href="52069.html#52115">Add_BonusCounter_Return</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="52069.html#52115">Add_BonusCounter_Return</a> if there's still less than 256 units left.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="52069.html#52115">Add_BonusCounter_Return</a> if there's still less than a hundred units left.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -212,7 +212,7 @@ Time isn't short any more, so stop the counter from flashing.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52095"></span>52095</td>
 <td class="instruction">LD IX,22587</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=22587 (attribute buffer).</td>
+<td class="comment-1" rowspan="1">Point at the first bonus digit, at 22587 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

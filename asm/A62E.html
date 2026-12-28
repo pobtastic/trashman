@@ -111,20 +111,20 @@ Ends the game for the active player.
 <tr>
 <td class="asm-label">Handler_Fired</td>
 <td class="address-2"><span id="a62e"></span>A62E</td>
-<td class="instruction">CALL <a href="A99F.html#a9c5">CopyScore_ActiveScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A99F.html#a9c5">CopyScore_ActiveScore</a>.</td>
+<td class="instruction">CALL <a href="A99F.html#a9c5">Copy_ActiveScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A99F.html#a9c5">Copy_ActiveScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a631"></span>A631</td>
-<td class="instruction">CALL <a href="AAA9.html">NewHighScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AAA9.html">NewHighScore</a>.</td>
+<td class="instruction">CALL <a href="AAA9.html">Add_HighScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AAA9.html">Add_HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a634"></span>A634</td>
-<td class="instruction">CALL <a href="AA33.html">FiredScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AA33.html">FiredScreen</a>.</td>
+<td class="instruction">CALL <a href="AA33.html">Print_FiredMessage</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AA33.html">Print_FiredMessage</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,8 +207,8 @@ It's player two's game which has ended.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a64e"></span>A64E</td>
-<td class="instruction">JP C,<a href="A590.html#a5bb">NewLevel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">NewLevel</a> if the other player is still in play.</td>
+<td class="instruction">JP C,<a href="A590.html#a5bb">New_Level</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">New_Level</a> if the other player is still in play.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -225,8 +225,8 @@ It's player two's game which has ended.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a657"></span>A657</td>
-<td class="instruction">JR <a href="A62E.html#a672">Alias_JumpGameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A62E.html#a672">Alias_JumpGameLoop</a>.</td>
+<td class="instruction">JR <a href="A62E.html#a672">Game_Over_Restart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A62E.html#a672">Game_Over_Restart</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -259,14 +259,14 @@ There's a new high score, so show the table before the other player has their tu
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a662"></span>A662</td>
-<td class="instruction">JP C,<a href="A590.html#a5bb">NewLevel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">NewLevel</a> if the other player is still in play.</td>
+<td class="instruction">JP C,<a href="A590.html#a5bb">New_Level</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">New_Level</a> if the other player is still in play.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a665"></span>A665</td>
-<td class="instruction">JR <a href="A62E.html#a672">Alias_JumpGameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A62E.html#a672">Alias_JumpGameLoop</a>.</td>
+<td class="instruction">JR <a href="A62E.html#a672">Game_Over_Restart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A62E.html#a672">Game_Over_Restart</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -282,16 +282,16 @@ Trashman is killed in action. This ends the game for the active player, however 
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameOver_Dead</td>
+<td class="asm-label">Game_Over_Dead</td>
 <td class="address-2"><span id="a667"></span>A667</td>
-<td class="instruction">CALL <a href="A99F.html#a9c5">CopyScore_ActiveScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A99F.html#a9c5">CopyScore_ActiveScore</a>.</td>
+<td class="instruction">CALL <a href="A99F.html#a9c5">Copy_ActiveScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A99F.html#a9c5">Copy_ActiveScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a66a"></span>A66A</td>
-<td class="instruction">CALL <a href="AAA9.html">NewHighScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AAA9.html">NewHighScore</a>.</td>
+<td class="instruction">CALL <a href="AAA9.html">Add_HighScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AAA9.html">Add_HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -316,7 +316,7 @@ Nobody is left in play, so start again from the menu.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Alias_JumpGameLoop</td>
+<td class="asm-label">Game_Over_Restart</td>
 <td class="address-2"><span id="a672"></span>A672</td>
 <td class="instruction">JP <a href="A590.html#a5a3">Game_Loop</a></td>
 <td class="comment-1" rowspan="1">Jump back to <a href="A590.html#a5a3">Game_Loop</a>.</td>

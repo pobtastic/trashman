@@ -111,14 +111,14 @@ Warns the active player that they're too slow, and how many more times this can 
 <tr>
 <td class="asm-label">Print_SlowWarning</td>
 <td class="address-2"><span id="a9ef"></span>A9EF</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9f2"></span>A9F2</td>
-<td class="instruction">CALL <a href="A740.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A740.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="A740.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A740.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -134,7 +134,7 @@ Print "Trashman ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9f5"></span>A9F5</td>
 <td class="instruction">LD HL,$ACFA</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="ACFA.html">Messaging_Trashman</a> at 4840 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="ACFA.html">Messaging_Trashman</a> at 4840 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Print "Trashman ".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9fb"></span>A9FB</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -178,8 +178,8 @@ Print "Trashman ".
 <tr>
 <td class="asm-label">Print_SlowWarning_Name</td>
 <td class="address-2"><span id="aa0b"></span>AA0B</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B081.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,7 +192,7 @@ Print "Trashman ".
 <span id="aa0f"></span>
 <div class="comments">
 <div class="paragraph">
-Print ", you're  slow.".
+Print ", you're  slow. We've had complaints  about your activities in ".
 </div>
 </div>
 </td>
@@ -201,12 +201,12 @@ Print ", you're  slow.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa0f"></span>AA0F</td>
 <td class="instruction">LD HL,$AE33</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AE33.html">Messaging_SlowWarning_TooSlow</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="AE33.html">Messaging_SlowWarning_TooSlow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa12"></span>AA12</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -222,12 +222,12 @@ Print the street name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa15"></span>AA15</td>
 <td class="instruction">LD HL,$C280</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="C280.html">Messaging_RoadName</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="C280.html">Messaging_RoadName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa18"></span>AA18</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -243,7 +243,7 @@ This assumes that the default number of lives is being used. As it only tests bi
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa1b"></span>AA1B</td>
 <td class="instruction">LD HL,($AB7E)</td>
-<td class="comment-1" rowspan="2">Test bit 0 of the active player's lives, using *<a href="AB7E.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="2">Test bit 0 of the active player's lives, using *<a href="AB7E.html">Active_Player</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,8 +271,8 @@ This assumes that the default number of lives is being used. As it only tests bi
 <tr>
 <td class="asm-label">Print_SlowWarning_Times</td>
 <td class="address-2"><span id="aa28"></span>AA28</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B081.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -288,12 +288,12 @@ Print " more and you're fired.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa2b"></span>AA2B</td>
 <td class="instruction">LD HL,$AE71</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AE33.html#ae71">Messaging_SlowWarning_More</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="AE33.html#ae71">Messaging_SlowWarning_More</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa2e"></span>AA2E</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

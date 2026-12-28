@@ -100,7 +100,7 @@ Next: <a href="A78C.html">A78C</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A89B.html">Handler_StreetIntroduction</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="A99F.html">FinishedStreet</a>, <a href="A9EF.html">Print_SlowWarning</a>, <a href="AA33.html">FiredScreen</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Print_Diploma</a>.
+Used by the routines at <a href="A590.html">GameEntryPoint</a>, <a href="A89B.html">Handler_StreetIntroduction</a>, <a href="A8D4.html">Handler_NewsFlash</a>, <a href="A99F.html">Print_StreetFinished</a>, <a href="A9EF.html">Print_SlowWarning</a>, <a href="AA33.html">Print_FiredMessage</a>, <a href="AA69.html">Print_HighScoreTable</a> and <a href="AB12.html">Print_Diploma</a>.
 </div>
 <div class="paragraph">
 Clears the middle third of the screen.
@@ -109,7 +109,7 @@ Clears the middle third of the screen.
 </td>
 </tr>
 <tr>
-<td class="asm-label">BlankMiddleScreenBuffer</td>
+<td class="asm-label">Blank_MiddleScreenBuffer</td>
 <td class="address-2"><span id="a77e"></span>A77E</td>
 <td class="instruction">LD HL,$4800</td>
 <td class="comment-1" rowspan="5">Write 00 to 0800 bytes from 4800 (screen buffer).</td>

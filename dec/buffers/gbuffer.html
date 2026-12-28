@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Trashman: Game status buffer</title>
+<title>Trashman: Game Status Buffer</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Trashman: Game status buffer. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Trashman: Game status buffer" />
-<meta property="og:description" content="Trashman: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Trashman: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Game Status Buffer" />
+<meta property="og:description" content="Trashman: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/buffers/gbuffer.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Trashman: Game status buffer",
-"name": "Trashman: Game status buffer",
-"description": "Trashman: Game status buffer. Complete ZX Spectrum RAM disassembly.",
+"headline": "Trashman: Game Status Buffer",
+"name": "Trashman: Game Status Buffer",
+"description": "Trashman: Game Status Buffer. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer"
+"name": "Game Status Buffer"
 ,"item": "https://skoolkit.arcadegeek.co.uk/trashman/buffers/gbuffer.html"
 }
 ]
@@ -80,7 +80,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <div class="map-intro"></div>
@@ -146,7 +146,7 @@ Points at the lives for whichever player is active, either <a href="../asm/43902
 <td class="map-g"><span id="45064"></span><a href="../asm/45064.html">45064</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45064.html">Flag: Game Over</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45064.html">Game Over Flag</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
 A flag to indicate if the game is still in-play, or what the reason for death is. <table class="default">
@@ -648,13 +648,10 @@ The houses along the current street, starting with the empty space before the fi
 <td class="map-g"><span id="52118"></span><a href="../asm/52118.html">52118</a></td>
 <td class="map-length">3</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/52118.html">Active Players Score</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/52118.html">Active Player's Score</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The current players score for display. Stored as e.g.
-</div>
-<div class="paragraph">
-<table class="default">
+The active player's score, which is stored in BCD with the lowest digits first. For example, a score of "112233" is stored as: <table class="default">
 <tr>
 <th colspan="1" rowspan="1">Location</th>
 <th colspan="1" rowspan="1">Value</th>
@@ -673,9 +670,6 @@ The current players score for display. Stored as e.g.
 </tr>
 </table>
 </div>
-<div class="paragraph">
-For a score of "112233" points.
-</div>
 </div>
 </td>
 </tr>
@@ -683,7 +677,7 @@ For a score of "112233" points.
 <td class="map-g"><span id="52121"></span><a href="../asm/52121.html">52121</a></td>
 <td class="map-length">3</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/52121.html">Inactive Players Score</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/52121.html">Inactive Player's Score</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
 See <a href="../asm/52118.html">ActivePlayer_Score</a> for explanation.

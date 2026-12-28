@@ -126,7 +126,7 @@ Prints a BCD number, using spaces instead of any zeros at the front. If the whol
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumber</td>
+<td class="asm-label">Print_Number</td>
 <td class="address-2"><span id="51891"></span>51891</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="2">Rotate the first digit of this byte into <span class="register">A</span>.</td>
@@ -146,23 +146,23 @@ Prints a BCD number, using spaces instead of any zeros at the front. If the whol
 <td class="asm-label"></td>
 <td class="address-1"><span id="51896"></span>51896</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51930">PrintNumber_FirstDigit</a> if this isn't zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51930">Print_Number_FirstDigit</a> if this isn't zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51898"></span>51898</td>
-<td class="instruction">JR NZ,<a href="51891.html#51930">PrintNumber_FirstDigit</a></td>
+<td class="instruction">JR NZ,<a href="51891.html#51930">Print_Number_FirstDigit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51900"></span>51900</td>
 <td class="instruction">LD A,32</td>
-<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> to print a space (32) instead of a zero.</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">Print_Character</a> to print a space (32) instead of a zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51902"></span>51902</td>
-<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
+<td class="instruction">CALL <a href="51951.html">Print_Character</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -196,23 +196,23 @@ Rotating the byte again gives the second digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51909"></span>51909</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51939">PrintNumber_SecondDigit</a> if this isn't zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51891.html#51939">Print_Number_SecondDigit</a> if this isn't zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51911"></span>51911</td>
-<td class="instruction">JR NZ,<a href="51891.html#51939">PrintNumber_SecondDigit</a></td>
+<td class="instruction">JR NZ,<a href="51891.html#51939">Print_Number_SecondDigit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51913"></span>51913</td>
 <td class="instruction">LD A,32</td>
-<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> to print a space (32) instead of a zero.</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">Print_Character</a> to print a space (32) instead of a zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51915"></span>51915</td>
-<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
+<td class="instruction">CALL <a href="51951.html">Print_Character</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -235,8 +235,8 @@ Rotating the byte again gives the second digit.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51922"></span>51922</td>
-<td class="instruction">DJNZ <a href="51891.html#51891">PrintNumber</a></td>
-<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51891.html">PrintNumber</a> until the whole number is done.</td>
+<td class="instruction">DJNZ <a href="51891.html#51891">Print_Number</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51891.html">Print_Number</a> until the whole number is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -255,7 +255,7 @@ The number has started, so from here on any zeros are printed too.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumber_Loop</td>
+<td class="asm-label">Print_Number_Loop</td>
 <td class="address-2"><span id="51925"></span>51925</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="2">Rotate the first digit of this byte into <span class="register">A</span>.</td>
@@ -272,15 +272,15 @@ The number has started, so from here on any zeros are printed too.
 <td class="comment-1" rowspan="1">Stash the digit on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumber_FirstDigit</td>
+<td class="asm-label">Print_Number_FirstDigit</td>
 <td class="address-2"><span id="51930"></span>51930</td>
 <td class="instruction">ADD A,48</td>
-<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> with the digit converted to ASCII (by adding 48).</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">Print_Character</a> with the digit converted to ASCII (by adding 48).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51932"></span>51932</td>
-<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
+<td class="instruction">CALL <a href="51951.html">Print_Character</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -301,15 +301,15 @@ The number has started, so from here on any zeros are printed too.
 <td class="comment-1" rowspan="1">Stash the digit on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumber_SecondDigit</td>
+<td class="asm-label">Print_Number_SecondDigit</td>
 <td class="address-2"><span id="51939"></span>51939</td>
 <td class="instruction">ADD A,48</td>
-<td class="comment-1" rowspan="2">Call <a href="51951.html">PrintCharacter</a> with the digit converted to ASCII (by adding 48).</td>
+<td class="comment-1" rowspan="2">Call <a href="51951.html">Print_Character</a> with the digit converted to ASCII (by adding 48).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51941"></span>51941</td>
-<td class="instruction">CALL <a href="51951.html">PrintCharacter</a></td>
+<td class="instruction">CALL <a href="51951.html">Print_Character</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -332,8 +332,8 @@ The number has started, so from here on any zeros are printed too.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51948"></span>51948</td>
-<td class="instruction">DJNZ <a href="51891.html#51925">PrintNumber_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51891.html#51925">PrintNumber_Loop</a> until the whole number is done.</td>
+<td class="instruction">DJNZ <a href="51891.html#51925">Print_Number_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51891.html#51925">Print_Number_Loop</a> until the whole number is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

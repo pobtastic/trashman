@@ -111,14 +111,14 @@ Reports that Trashman has been killed.
 <tr>
 <td class="asm-label">Handler_NewsFlash</td>
 <td class="address-2"><span id="43220"></span>43220</td>
-<td class="instruction">CALL <a href="42878.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42878.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="42878.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42878.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43223"></span>43223</td>
-<td class="instruction">CALL <a href="42834.html">PrepareAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42834.html">PrepareAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="42834.html">Prepare_AttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42834.html">Prepare_AttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -134,7 +134,7 @@ Print "NEWS FLASH".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43226"></span>43226</td>
 <td class="instruction">LD HL,44320</td>
-<td class="comment-1" rowspan="3">Using <a href="45185.html">PrintString</a> print <a href="44320.html">Messaging_NewsFlash_Title</a> at 18475 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="45185.html">Print_String</a> print <a href="44320.html">Messaging_NewsFlash_Title</a> at 18475 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Print "NEWS FLASH".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43232"></span>43232</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
+<td class="instruction">CALL <a href="45185.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,7 +176,7 @@ Print "Trashman killed in ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43243"></span>43243</td>
 <td class="instruction">LD HL,44331</td>
-<td class="comment-1" rowspan="3">Using <a href="45185.html">PrintString</a> print <a href="44320.html#44331">Messaging_NewsFlash_TrashmanKilled</a> at 18528 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="45185.html">Print_String</a> print <a href="44320.html#44331">Messaging_NewsFlash_TrashmanKilled</a> at 18528 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -186,7 +186,7 @@ Print "Trashman killed in ".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43249"></span>43249</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
+<td class="instruction">CALL <a href="45185.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -202,12 +202,12 @@ Print the current street name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43252"></span>43252</td>
 <td class="instruction">LD HL,49792</td>
-<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="49792.html">Messaging_RoadName</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">Print_String</a> print <a href="49792.html">Messaging_RoadName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43255"></span>43255</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
+<td class="instruction">CALL <a href="45185.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -223,7 +223,7 @@ Print "Nominee for TRASHMAN of the YEAR" if the score is on the High Score table
 <td class="asm-label"></td>
 <td class="address-1"><span id="43258"></span>43258</td>
 <td class="instruction">LD DE,18560</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=18560 (screen buffer).</td>
+<td class="comment-1" rowspan="1">Set the print position to 18560 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -241,12 +241,12 @@ Print "Nominee for TRASHMAN of the YEAR" if the score is on the High Score table
 <td class="asm-label"></td>
 <td class="address-1"><span id="43267"></span>43267</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Call <a href="45185.html">PrintString</a> if the score is on the High Score table.</td>
+<td class="comment-1" rowspan="2">Call <a href="45185.html">Print_String</a> if the score is on the High Score table.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43269"></span>43269</td>
-<td class="instruction">CALL NZ,<a href="45185.html">PrintString</a></td>
+<td class="instruction">CALL NZ,<a href="45185.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -262,12 +262,12 @@ Print "Fred Scrunge, (".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43272"></span>43272</td>
 <td class="instruction">LD HL,44384</td>
-<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="44320.html#44384">Messaging_NewsFlash_FredScrunge</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">Print_String</a> print <a href="44320.html#44384">Messaging_NewsFlash_FredScrunge</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43275"></span>43275</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
+<td class="instruction">CALL <a href="45185.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -301,8 +301,8 @@ Print "Fred Scrunge, (".
 <tr>
 <td class="asm-label">Handler_NewsFlash_Write</td>
 <td class="address-2"><span id="43291"></span>43291</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="45185.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45185.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -329,8 +329,8 @@ Print "), leaves".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43298"></span>43298</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45185.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="45185.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45185.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -346,12 +346,12 @@ Print "wife, 3 kids, and        pts.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="43301"></span>43301</td>
 <td class="instruction">LD HL,44410</td>
-<td class="comment-1" rowspan="2">Using <a href="45185.html">PrintString</a> print <a href="44320.html#44410">Messaging_NewsFlash_Family</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="45185.html">Print_String</a> print <a href="44320.html#44410">Messaging_NewsFlash_Family</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43304"></span>43304</td>
-<td class="instruction">CALL <a href="45185.html">PrintString</a></td>
+<td class="instruction">CALL <a href="45185.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -409,8 +409,8 @@ Put the colours back to normal.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43319"></span>43319</td>
-<td class="instruction">CALL <a href="42816.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42816.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="42816.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42816.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

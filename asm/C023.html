@@ -721,6 +721,16 @@ The graphics data is all of the tile addresses, followed by all of the attribute
 <td class="comment-1" rowspan="1">Double this, as there are two tiles in each row.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c0ed"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">BC</span> is now the number of tiles in the whole object, which gives the length of the tile addresses to skip over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Place_StreetObject_CopyAttributes</td>
 <td class="address-2"><span id="c0ed"></span>C0ED</td>
 <td class="instruction">SLA C</td>
@@ -905,7 +915,7 @@ Add the pixel offset to every tile address. The tiles in each column are stored 
 <td class="asm-label"></td>
 <td class="address-1"><span id="c11e"></span>C11E</td>
 <td class="instruction">LD DE,$003D</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=003D (one row of tile addresses, less the three bytes moved across).</td>
+<td class="comment-1" rowspan="1">Set the distance to the next row to 003D, which is one row of tile addresses less the three bytes moved across.</td>
 </tr>
 <tr>
 <td class="asm-label">Place_StreetObject_PixelOffset_Loop</td>

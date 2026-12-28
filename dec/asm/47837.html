@@ -100,7 +100,7 @@ Next: <a href="47926.html">47926</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="45217.html">StartGame</a>.
+Used by the routine at <a href="45217.html">Start_Game</a>.
 </div>
 <div class="paragraph">
 Marks the character blocks which Trashman is standing in, so that the traffic isn't drawn over the top of him. Only the columns which the traffic can reach need this. <a href="47926.html">Find_TrafficColumns</a> works out which those are for each street, and writes them into the four comparisons here.
@@ -130,7 +130,7 @@ Marks the character blocks which Trashman is standing in, so that the traffic is
 <td class="asm-label"></td>
 <td class="address-1"><span id="47847"></span>47847</td>
 <td class="instruction">LD DE,32</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0032 (one row of attributes).</td>
+<td class="comment-1" rowspan="1">Set the distance to the next row of attributes to 0032.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -281,7 +281,7 @@ Now do the same for the tile addresses. There are two bytes for each tile, so th
 <td class="asm-label"></td>
 <td class="address-1"><span id="47891"></span>47891</td>
 <td class="instruction">LD DE,64</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0064 (one row of tile addresses).</td>
+<td class="comment-1" rowspan="1">Set the distance to the next row of tile addresses to 0064.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

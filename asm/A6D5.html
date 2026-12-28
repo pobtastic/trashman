@@ -94,7 +94,7 @@ Next: <a href="A740.html">A740</a>
 </td>
 </tr>
 </table>
-<div class="description">A6D5: Get Players Name</div>
+<div class="description">A6D5: Get Players' Names</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -112,7 +112,7 @@ Prints the job advert and asks for the players' names.
 <td class="asm-label">Player_Name</td>
 <td class="address-2"><span id="a6d5"></span>A6D5</td>
 <td class="instruction">LD HL,$AC0C</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC0C.html">Messaging_SituationVacant</a> at 4828 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AC0C.html">Messaging_SituationVacant</a> at 4828 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -122,7 +122,7 @@ Prints the job advert and asks for the players' names.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6db"></span>A6DB</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Prints the job advert and asks for the players' names.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6e6"></span>A6E6</td>
 <td class="instruction">LD HL,$AC8F</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC8F.html">Messaging_EnterName1UP</a> at 48C0 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AC8F.html">Messaging_EnterName1UP</a> at 48C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -154,7 +154,7 @@ Prints the job advert and asks for the players' names.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ec"></span>A6EC</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,7 +209,7 @@ Are there any more applicants?
 <td class="asm-label"></td>
 <td class="address-1"><span id="a702"></span>A702</td>
 <td class="instruction">LD HL,$ACD1</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC8F.html#acd1">Messaging_AnyMoreApplicants</a> at 48C0 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AC8F.html#acd1">Messaging_AnyMoreApplicants</a> at 48C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,7 +219,7 @@ Are there any more applicants?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a708"></span>A708</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -287,7 +287,7 @@ There's a second player, so ask for their name too.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a721"></span>A721</td>
 <td class="instruction">LD HL,$ACB0</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AC8F.html#acb0">Messaging_EnterName2UP</a> at 48C0 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AC8F.html#acb0">Messaging_EnterName2UP</a> at 48C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -297,7 +297,7 @@ There's a second player, so ask for their name too.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a727"></span>A727</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

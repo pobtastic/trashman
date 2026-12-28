@@ -94,7 +94,7 @@ Next: <a href="43794.html">43794</a>
 </td>
 </tr>
 </table>
-<div class="description">43689: New High Score</div>
+<div class="description">43689: Add High Score</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -109,7 +109,7 @@ Adds the active player to the High Score table if their score is good enough. Ea
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore</td>
+<td class="asm-label">Add_HighScore</td>
 <td class="address-2"><span id="43689"></span>43689</td>
 <td class="instruction">LD IX,45123</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="45123.html">Table_HighScore</a>.</td>
@@ -131,10 +131,10 @@ Compare the two scores, starting with the highest digits.
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore_CheckLoop</td>
+<td class="asm-label">Add_HighScore_CheckLoop</td>
 <td class="address-2"><span id="43695"></span>43695</td>
 <td class="instruction">LD HL,(43902)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the last byte of the active player's score, using *<a href="43902.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the last byte of the active player's score, using *<a href="43902.html">Active_Player</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,15 +156,15 @@ Compare the two scores, starting with the highest digits.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43703"></span>43703</td>
 <td class="instruction">CP (IX+11)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43689.html#43721">NewHighScore_CheckDigits</a> if they're the same as this entry, or higher.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43689.html#43721">Add_HighScore_CheckDigits</a> if they're the same as this entry, or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43706"></span>43706</td>
-<td class="instruction">JR NC,<a href="43689.html#43721">NewHighScore_CheckDigits</a></td>
+<td class="instruction">JR NC,<a href="43689.html#43721">Add_HighScore_CheckDigits</a></td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore_NextEntry</td>
+<td class="asm-label">Add_HighScore_NextEntry</td>
 <td class="address-2"><span id="43708"></span>43708</td>
 <td class="instruction">LD DE,12</td>
 <td class="comment-1" rowspan="2">Move to the next entry (each one is 12 bytes long).</td>
@@ -177,8 +177,8 @@ Compare the two scores, starting with the highest digits.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43713"></span>43713</td>
-<td class="instruction">DJNZ <a href="43689.html#43695">NewHighScore_CheckLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="43689.html#43695">NewHighScore_CheckLoop</a> until all four have been checked.</td>
+<td class="instruction">DJNZ <a href="43689.html#43695">Add_HighScore_CheckLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="43689.html#43695">Add_HighScore_CheckLoop</a> until all four have been checked.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -218,10 +218,10 @@ The highest digits are the same or better. Keep going until there's a difference
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore_CheckDigits</td>
+<td class="asm-label">Add_HighScore_CheckDigits</td>
 <td class="address-2"><span id="43721"></span>43721</td>
-<td class="instruction">JR NZ,<a href="43689.html#43741">NewHighScore_MakeRoom</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43741">NewHighScore_MakeRoom</a> if the active player's score is higher.</td>
+<td class="instruction">JR NZ,<a href="43689.html#43741">Add_HighScore_MakeRoom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43741">Add_HighScore_MakeRoom</a> if the active player's score is higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -238,18 +238,18 @@ The highest digits are the same or better. Keep going until there's a difference
 <td class="asm-label"></td>
 <td class="address-1"><span id="43725"></span>43725</td>
 <td class="instruction">CP (IX+10)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43689.html#43708">NewHighScore_NextEntry</a> if they're lower than this entry.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43689.html#43708">Add_HighScore_NextEntry</a> if they're lower than this entry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43728"></span>43728</td>
-<td class="instruction">JR C,<a href="43689.html#43708">NewHighScore_NextEntry</a></td>
+<td class="instruction">JR C,<a href="43689.html#43708">Add_HighScore_NextEntry</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43730"></span>43730</td>
-<td class="instruction">JR NZ,<a href="43689.html#43741">NewHighScore_MakeRoom</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43741">NewHighScore_MakeRoom</a> if they're higher than this entry.</td>
+<td class="instruction">JR NZ,<a href="43689.html#43741">Add_HighScore_MakeRoom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43741">Add_HighScore_MakeRoom</a> if they're higher than this entry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,18 +266,18 @@ The highest digits are the same or better. Keep going until there's a difference
 <td class="asm-label"></td>
 <td class="address-1"><span id="43734"></span>43734</td>
 <td class="instruction">CP (IX+9)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="43689.html#43708">NewHighScore_NextEntry</a> if they're lower than this entry.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43689.html#43708">Add_HighScore_NextEntry</a> if they're lower than this entry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43737"></span>43737</td>
-<td class="instruction">JR C,<a href="43689.html#43708">NewHighScore_NextEntry</a></td>
+<td class="instruction">JR C,<a href="43689.html#43708">Add_HighScore_NextEntry</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43739"></span>43739</td>
-<td class="instruction">JR Z,<a href="43689.html#43708">NewHighScore_NextEntry</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43708">NewHighScore_NextEntry</a> if both scores are the same.</td>
+<td class="instruction">JR Z,<a href="43689.html#43708">Add_HighScore_NextEntry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43708">Add_HighScore_NextEntry</a> if both scores are the same.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -290,15 +290,15 @@ The score belongs here, so move everything below it down by one place.
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore_MakeRoom</td>
+<td class="asm-label">Add_HighScore_MakeRoom</td>
 <td class="address-2"><span id="43741"></span>43741</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="2">Decrease the entry counter by one and jump to <a href="43689.html#43759">NewHighScore_Write</a> if this is the last place in the table.</td>
+<td class="comment-1" rowspan="2">Decrease the entry counter by one and jump to <a href="43689.html#43759">Add_HighScore_Write</a> if this is the last place in the table.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43742"></span>43742</td>
-<td class="instruction">JR Z,<a href="43689.html#43759">NewHighScore_Write</a></td>
+<td class="instruction">JR Z,<a href="43689.html#43759">Add_HighScore_Write</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -307,7 +307,7 @@ The score belongs here, so move everything below it down by one place.
 <td class="comment-1" rowspan="1">Start with a length of 0.</td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore_MakeRoom_Loop</td>
+<td class="asm-label">Add_HighScore_MakeRoom_Loop</td>
 <td class="address-2"><span id="43746"></span>43746</td>
 <td class="instruction">ADD A,12</td>
 <td class="comment-1" rowspan="1">Add the length of one entry (12 bytes).</td>
@@ -315,8 +315,8 @@ The score belongs here, so move everything below it down by one place.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43748"></span>43748</td>
-<td class="instruction">DJNZ <a href="43689.html#43746">NewHighScore_MakeRoom_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="43689.html#43746">NewHighScore_MakeRoom_Loop</a> until all of the entries have been counted.</td>
+<td class="instruction">DJNZ <a href="43689.html#43746">Add_HighScore_MakeRoom_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="43689.html#43746">Add_HighScore_MakeRoom_Loop</a> until all of the entries have been counted.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -351,7 +351,7 @@ Write the new entry.
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore_Write</td>
+<td class="asm-label">Add_HighScore_Write</td>
 <td class="address-2"><span id="43759"></span>43759</td>
 <td class="instruction">PUSH IX</td>
 <td class="comment-1" rowspan="2">Point <span class="register">DE</span> at the new entry (using the stack).</td>
@@ -387,8 +387,8 @@ Write the new entry.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43772"></span>43772</td>
-<td class="instruction">JR Z,<a href="43689.html#43777">NewHighScore_WriteName</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43777">NewHighScore_WriteName</a> if player one is active.</td>
+<td class="instruction">JR Z,<a href="43689.html#43777">Add_HighScore_WriteName</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43689.html#43777">Add_HighScore_WriteName</a> if player one is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -397,7 +397,7 @@ Write the new entry.
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44175.html#44231">Name_2UP</a> instead.</td>
 </tr>
 <tr>
-<td class="asm-label">NewHighScore_WriteName</td>
+<td class="asm-label">Add_HighScore_WriteName</td>
 <td class="address-2"><span id="43777"></span>43777</td>
 <td class="instruction">LD BC,8</td>
 <td class="comment-1" rowspan="2">Copy the 0008 letters of the name.</td>
@@ -417,7 +417,7 @@ Write the new entry.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43783"></span>43783</td>
 <td class="instruction">LD HL,(43902)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the active player's score, using *<a href="43902.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the active player's score, using *<a href="43902.html">Active_Player</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

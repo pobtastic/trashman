@@ -109,7 +109,7 @@ Sets up the interrupts, then runs everything outside of the streets themselves: 
 <td class="asm-label">GameEntryPoint</td>
 <td class="address-2"><span id="a590"></span>A590</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,38 +183,38 @@ Start a new game from the control selection menu.
 <tr>
 <td class="asm-label">Game_Loop</td>
 <td class="address-2"><span id="a5a3"></span>A5A3</td>
-<td class="instruction">CALL <a href="A740.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A740.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="A740.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A740.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5a6"></span>A5A6</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5a9"></span>A5A9</td>
-<td class="instruction">CALL <a href="A675.html">GameMenu</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A675.html">GameMenu</a>.</td>
+<td class="instruction">CALL <a href="A675.html">Select_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A675.html">Select_Controls</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5ac"></span>A5AC</td>
-<td class="instruction">CALL <a href="A740.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A740.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="A740.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A740.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5af"></span>A5AF</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5b2"></span>A5B2</td>
-<td class="instruction">CALL <a href="A97A.html">InitialiseNewGame</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A97A.html">InitialiseNewGame</a>.</td>
+<td class="instruction">CALL <a href="A97A.html">Initialise_NewGame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A97A.html">Initialise_NewGame</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -225,8 +225,8 @@ Start a new game from the control selection menu.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5b8"></span>A5B8</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -242,10 +242,10 @@ Play a street with the active player.
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewLevel</td>
+<td class="asm-label">New_Level</td>
 <td class="address-2"><span id="a5bb"></span>A5BB</td>
-<td class="instruction">CALL <a href="A944.html">InitialiseStreet</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A944.html">InitialiseStreet</a>.</td>
+<td class="instruction">CALL <a href="A944.html">Initialise_Street</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A944.html">Initialise_Street</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -262,8 +262,8 @@ Play a street with the active player.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5c4"></span>A5C4</td>
-<td class="instruction">CALL <a href="B0A1.html">StartGame</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B0A1.html">StartGame</a>.</td>
+<td class="instruction">CALL <a href="B0A1.html">Start_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B0A1.html">Start_Game</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -279,7 +279,7 @@ The street has ended, so check why.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5c7"></span>A5C7</td>
 <td class="instruction">LD A,($B008)</td>
-<td class="comment-1" rowspan="1">Fetch *<a href="B008.html">Flag_GameOver</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="B008.html">GameOver_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -296,12 +296,12 @@ The street has ended, so check why.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5ce"></span>A5CE</td>
 <td class="instruction">LD HL,$C272</td>
-<td class="comment-1" rowspan="2">Add the time left to the score, by calling <a href="CB22.html">AddPointsToScore</a> with <a href="C272.html">Time_Remaining</a>.</td>
+<td class="comment-1" rowspan="2">Add the time left to the score, by calling <a href="CB22.html">Add_PointsToScore</a> with <a href="C272.html">Time_Remaining</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5d1"></span>A5D1</td>
-<td class="instruction">CALL <a href="CB22.html">AddPointsToScore</a></td>
+<td class="instruction">CALL <a href="CB22.html">Add_PointsToScore</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -317,18 +317,18 @@ Was Trashman killed (see <a href="../reference/pokes.html#immunity">Immunity</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5d4"></span>A5D4</td>
 <td class="instruction">LD A,($B008)</td>
-<td class="comment-1" rowspan="1">Fetch *<a href="B008.html">Flag_GameOver</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="B008.html">GameOver_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5d7"></span>A5D7</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="A62E.html#a667">GameOver_Dead</a> if Trashman was killed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A62E.html#a667">Game_Over_Dead</a> if Trashman was killed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5d9"></span>A5D9</td>
-<td class="instruction">JP NZ,<a href="A62E.html#a667">GameOver_Dead</a></td>
+<td class="instruction">JP NZ,<a href="A62E.html#a667">Game_Over_Dead</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -344,7 +344,7 @@ The street is finished, so has the player completed the game?
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5dc"></span>A5DC</td>
 <td class="instruction">LD HL,($AB7E)</td>
-<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the active player's level, using *<a href="AB7E.html">ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the active player's level, using *<a href="AB7E.html">Active_Player</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -381,8 +381,8 @@ The street is finished, so has the player completed the game?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5e7"></span>A5E7</td>
-<td class="instruction">CALL <a href="A99F.html">FinishedStreet</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A99F.html">FinishedStreet</a>.</td>
+<td class="instruction">CALL <a href="A99F.html">Print_StreetFinished</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A99F.html">Print_StreetFinished</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -404,7 +404,7 @@ Give the other player a turn, if there is one. Otherwise, switch back again and 
 </td>
 </tr>
 <tr>
-<td class="asm-label">SwitchPlayers</td>
+<td class="asm-label">Switch_Players</td>
 <td class="address-2"><span id="a5ed"></span>A5ED</td>
 <td class="instruction">CALL <a href="A9D4.html">Handler_SwitchPlayers</a></td>
 <td class="comment-1" rowspan="1">Call <a href="A9D4.html">Handler_SwitchPlayers</a>.</td>
@@ -412,8 +412,8 @@ Give the other player a turn, if there is one. Otherwise, switch back again and 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5f0"></span>A5F0</td>
-<td class="instruction">JR C,<a href="A590.html#a5bb">NewLevel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">NewLevel</a> if the other player is still in play.</td>
+<td class="instruction">JR C,<a href="A590.html#a5bb">New_Level</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">New_Level</a> if the other player is still in play.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -424,8 +424,8 @@ Give the other player a turn, if there is one. Otherwise, switch back again and 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a5f5"></span>A5F5</td>
-<td class="instruction">JR <a href="A590.html#a5bb">NewLevel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">NewLevel</a>.</td>
+<td class="instruction">JR <a href="A590.html#a5bb">New_Level</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">New_Level</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -485,14 +485,14 @@ Player two completed the game.
 <tr>
 <td class="asm-label">Game_Complete_Diploma</td>
 <td class="address-2"><span id="a604"></span>A604</td>
-<td class="instruction">CALL <a href="A99F.html#a9c5">CopyScore_ActiveScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A99F.html#a9c5">CopyScore_ActiveScore</a>.</td>
+<td class="instruction">CALL <a href="A99F.html#a9c5">Copy_ActiveScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A99F.html#a9c5">Copy_ActiveScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a607"></span>A607</td>
-<td class="instruction">CALL <a href="AAA9.html">NewHighScore</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AAA9.html">NewHighScore</a>.</td>
+<td class="instruction">CALL <a href="AAA9.html">Add_HighScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AAA9.html">Add_HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -527,8 +527,8 @@ Player two completed the game.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a619"></span>A619</td>
-<td class="instruction">JR C,<a href="A590.html#a5bb">NewLevel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">NewLevel</a> if the other player is still in play.</td>
+<td class="instruction">JR C,<a href="A590.html#a5bb">New_Level</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A590.html#a5bb">New_Level</a> if the other player is still in play.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -100,7 +100,7 @@ Next: <a href="45217.html">45217</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="42613.html">GameMenu</a>, <a href="42709.html">Player_Name</a>, <a href="43066.html">Display_PlayerName</a>, <a href="43140.html">Handler_Yes_No</a>, <a href="43163.html">Handler_StreetIntroduction</a>, <a href="43220.html">Handler_NewsFlash</a>, <a href="43423.html">FinishedStreet</a>, <a href="43503.html">Print_SlowWarning</a>, <a href="43571.html">FiredScreen</a>, <a href="43625.html">Print_HighScoreTable</a>, <a href="43794.html">Print_Diploma</a>, <a href="45290.html">Play_Window</a> and <a href="48278.html">Print_BonusMessage</a>.
+Used by the routines at <a href="42613.html">Select_Controls</a>, <a href="42709.html">Player_Name</a>, <a href="43066.html">Display_PlayerName</a>, <a href="43140.html">Handler_Yes_No</a>, <a href="43163.html">Handler_StreetIntroduction</a>, <a href="43220.html">Handler_NewsFlash</a>, <a href="43423.html">Print_StreetFinished</a>, <a href="43503.html">Print_SlowWarning</a>, <a href="43571.html">Print_FiredMessage</a>, <a href="43625.html">Print_HighScoreTable</a>, <a href="43794.html">Print_Diploma</a>, <a href="45290.html">Play_Window</a> and <a href="48278.html">Print_BonusMessage</a>.
 </div>
 <div class="paragraph">
 Prints a message in the game's own font. Bit 7 is set at the end of each message.
@@ -131,13 +131,13 @@ Prints a message in the game's own font. Bit 7 is set at the end of each message
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintString</td>
+<td class="asm-label">Print_String</td>
 <td class="address-2"><span id="45185"></span>45185</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="1">Fetch the first letter of the message.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_Loop</td>
+<td class="asm-label">Print_String_Loop</td>
 <td class="address-2"><span id="45186"></span>45186</td>
 <td class="instruction">PUSH DE</td>
 <td class="comment-1" rowspan="2">Stash the screen address and the message pointer on the stack.</td>
@@ -205,7 +205,7 @@ The font starts at 32 (ASCII "space"), so its base address is 256 bytes earlier 
 <td class="comment-1" rowspan="1">Set a counter for the 8 pixel lines in a letter.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_Copy</td>
+<td class="asm-label">Print_String_Copy</td>
 <td class="address-2"><span id="45201"></span>45201</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="2">Copy one pixel line of the letter to the screen.</td>
@@ -230,8 +230,8 @@ The font starts at 32 (ASCII "space"), so its base address is 256 bytes earlier 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45205"></span>45205</td>
-<td class="instruction">DJNZ <a href="45185.html#45201">PrintString_Copy</a></td>
-<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="45185.html#45201">PrintString_Copy</a> until the letter is printed.</td>
+<td class="instruction">DJNZ <a href="45185.html#45201">Print_String_Copy</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="45185.html#45201">Print_String_Copy</a> until the letter is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -275,8 +275,8 @@ The font starts at 32 (ASCII "space"), so its base address is 256 bytes earlier 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45215"></span>45215</td>
-<td class="instruction">JR <a href="45185.html#45186">PrintString_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="45185.html#45186">PrintString_Loop</a>.</td>
+<td class="instruction">JR <a href="45185.html#45186">Print_String_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45185.html#45186">Print_String_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

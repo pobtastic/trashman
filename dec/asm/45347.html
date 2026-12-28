@@ -118,13 +118,13 @@ Paints two whole lines INK:BLACK, PAPER:YELLOW.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PaintYellow</td>
+<td class="asm-label">Paint_Yellow</td>
 <td class="address-2"><span id="45347"></span>45347</td>
 <td class="instruction">LD B,64</td>
 <td class="comment-1" rowspan="1">Set a counter for the 64 character blocks in two lines.</td>
 </tr>
 <tr>
-<td class="asm-label">PaintYellow_Loop</td>
+<td class="asm-label">Paint_Yellow_Loop</td>
 <td class="address-2"><span id="45349"></span>45349</td>
 <td class="instruction">LD (HL),48</td>
 <td class="comment-1" rowspan="1">Write INK:BLACK, PAPER:YELLOW to this character block.</td>
@@ -138,8 +138,8 @@ Paints two whole lines INK:BLACK, PAPER:YELLOW.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45352"></span>45352</td>
-<td class="instruction">DJNZ <a href="45347.html#45349">PaintYellow_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="45347.html#45349">PaintYellow_Loop</a> until both lines are painted.</td>
+<td class="instruction">DJNZ <a href="45347.html#45349">Paint_Yellow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="45347.html#45349">Paint_Yellow_Loop</a> until both lines are painted.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

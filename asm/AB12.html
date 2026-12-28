@@ -111,14 +111,14 @@ Awards a diploma to the active player for completing the game.
 <tr>
 <td class="asm-label">Print_Diploma</td>
 <td class="address-2"><span id="ab12"></span>AB12</td>
-<td class="instruction">CALL <a href="A740.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A740.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="A740.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A740.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab15"></span>AB15</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -134,7 +134,7 @@ Print "ACADEMY OF TRASHMEN DIPLOMA".
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab18"></span>AB18</td>
 <td class="instruction">LD HL,$AF0E</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AF0E.html">Messaging_TrashmenDiploma</a> at 4822 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AF0E.html">Messaging_TrashmenDiploma</a> at 4822 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Print "ACADEMY OF TRASHMEN DIPLOMA".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab1e"></span>AB1E</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,7 +176,7 @@ Print "This is to certify that ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab29"></span>AB29</td>
 <td class="instruction">LD HL,$AF2A</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AF2A.html">Messaging_Diploma_Certify</a> at 4860 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AF2A.html">Messaging_Diploma_Certify</a> at 4860 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -186,7 +186,7 @@ Print "This is to certify that ".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab2f"></span>AB2F</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -220,8 +220,8 @@ Print "This is to certify that ".
 <tr>
 <td class="asm-label">Print_Diploma_Name</td>
 <td class="address-2"><span id="ab3f"></span>AB3F</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B081.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -237,7 +237,7 @@ Print "has    completed  a  course   in TRASHMANSHIP , and may  go forth to rid 
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab42"></span>AB42</td>
 <td class="instruction">LD DE,$4880</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AF2A.html#af43">Messaging_Diploma_Completed</a> at 4880 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AF2A.html#af43">Messaging_Diploma_Completed</a> at 4880 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,7 +247,7 @@ Print "has    completed  a  course   in TRASHMANSHIP , and may  go forth to rid 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab48"></span>AB48</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -258,8 +258,8 @@ Print "has    completed  a  course   in TRASHMANSHIP , and may  go forth to rid 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab4e"></span>AB4E</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -275,7 +275,7 @@ Print "Your score was ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab51"></span>AB51</td>
 <td class="instruction">LD HL,$AF9E</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AF2A.html#af9e">Messaging_Diploma_YourScore</a> at 4842 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AF2A.html#af9e">Messaging_Diploma_YourScore</a> at 4842 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -285,7 +285,7 @@ Print "Your score was ".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab57"></span>AB57</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -307,12 +307,12 @@ Print " pts.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab5d"></span>AB5D</td>
 <td class="instruction">LD HL,$AE28</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AE07.html#ae28">Messaging_Pts</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="AE07.html#ae28">Messaging_Pts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab60"></span>AB60</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -344,7 +344,7 @@ Print "Your  success  has  given you  a well earned  nomination  for the TRASHMA
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab69"></span>AB69</td>
 <td class="instruction">LD HL,$AFAE</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AF2A.html#afae">Messaging_Diploma_Nomination</a> at 4880 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AF2A.html#afae">Messaging_Diploma_Nomination</a> at 4880 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -354,7 +354,7 @@ Print "Your  success  has  given you  a well earned  nomination  for the TRASHMA
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab6f"></span>AB6F</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -367,7 +367,7 @@ Print "Your  success  has  given you  a well earned  nomination  for the TRASHMA
 <span id="ab73"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="AA33.html">FiredScreen</a>.
+This entry point is used by the routine at <a href="AA33.html">Print_FiredMessage</a>.
 </div>
 <div class="paragraph">
 Print the active player's score.
@@ -395,12 +395,12 @@ Print the active player's score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab78"></span>AB78</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="2">Call <a href="CAB3.html">PrintNumber</a> for the 03 bytes of the score.</td>
+<td class="comment-1" rowspan="2">Call <a href="CAB3.html">Print_Number</a> for the 03 bytes of the score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab7a"></span>AB7A</td>
-<td class="instruction">CALL <a href="CAB3.html">PrintNumber</a></td>
+<td class="instruction">CALL <a href="CAB3.html">Print_Number</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

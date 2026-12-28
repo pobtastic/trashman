@@ -100,102 +100,121 @@ Next: <a href="A002.html">A002</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-This matches the code from <a href="../../asm/B724.html#b970">B970</a>, and carries on from <a href="9E76.html">9E76</a>. The label "BEH3" is <a href="../../asm/B724.html#b944">B944</a>, and "BEH4" is <a href="../../asm/B724.html#b983">B983</a>. The rest was overwritten by the interrupt vectors (<a href="../../asm/9F00.html">9F00</a>).
+This matches the code from <a href="../../asm/B724.html#b970">B970</a>, and carries on from <a href="9E76.html">SourceCode_Hide_FrontDoor_LeftGarden</a>. The label "BEH3" is <a href="../../asm/B724.html#b944">B944</a>, and "BEH4" is <a href="../../asm/B724.html#b983">B983</a>. The rest was overwritten by the interrupt vectors (<a href="../../asm/9F00.html">9F00</a>).
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">SourceCode_Hide_LeftGarden</td>
 <td class="address-1"><span id="9ea9"></span>9EA9</td>
 <td class="instruction">DEFM "R NZ,BEH3"</td>
 <td class="comment-1" rowspan="1">"R NZ,BEH3".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9eb2"></span>9EB2</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9eb3"></span>9EB3</td>
 <td class="instruction">DEFM "POP IX"</td>
 <td class="comment-1" rowspan="1">"POP IX".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9eb9"></span>9EB9</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9eba"></span>9EBA</td>
 <td class="instruction">DEFM "BIT 1,(IX+23)"</td>
 <td class="comment-1" rowspan="1">"BIT 1,(IX+23)".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ec7"></span>9EC7</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ec8"></span>9EC8</td>
 <td class="instruction">DEFM "RET NZ"</td>
 <td class="comment-1" rowspan="1">"RET NZ".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ece"></span>9ECE</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ecf"></span>9ECF</td>
 <td class="instruction">DEFM "LD A,C"</td>
 <td class="comment-1" rowspan="1">"LD A,C".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ed5"></span>9ED5</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ed6"></span>9ED6</td>
 <td class="instruction">DEFM "CP 5"</td>
 <td class="comment-1" rowspan="1">"CP 5".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9eda"></span>9EDA</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9edb"></span>9EDB</td>
 <td class="instruction">DEFM "JR NC,BEH4"</td>
 <td class="comment-1" rowspan="1">"JR NC,BEH4".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ee5"></span>9EE5</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ee6"></span>9EE6</td>
 <td class="instruction">DEFM "SET 0,(IX+23)"</td>
 <td class="comment-1" rowspan="1">"SET 0,(IX+23)".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ef3"></span>9EF3</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ef4"></span>9EF4</td>
 <td class="instruction">DEFM "RET"</td>
 <td class="comment-1" rowspan="1">"RET".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ef7"></span>9EF7</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9ef8"></span>9EF8</td>
 <td class="instruction">DEFM "BEH4:SET"</td>
 <td class="comment-1" rowspan="1">"BEH4:SET".</td>

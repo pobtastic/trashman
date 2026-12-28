@@ -155,7 +155,7 @@ Nothing has been pressed, so there's no sound to make.
 <td class="asm-label">Handler_NameSelect_Loop</td>
 <td class="address-2"><span id="a796"></span>A796</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,7 +197,7 @@ Pause for 0A frames. If a sound has been requested, then it only plays for the f
 <td class="asm-label"></td>
 <td class="address-1"><span id="a7a1"></span>A7A1</td>
 <td class="instruction">LD HL,$CC3D</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -217,6 +217,11 @@ Pause for 0A frames. If a sound has been requested, then it only plays for the f
 <div class="paragraph">
 Request a tone for the next pause. This is cancelled at <a href="A78C.html#a796">Handler_NameSelect_Loop</a> if nothing gets pressed.
 </div>
+<div class="paragraph">
+<audio controls="" src="../audio/change-letter.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/change-letter.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
 </div>
 </td>
 </tr>
@@ -224,7 +229,7 @@ Request a tone for the next pause. This is cancelled at <a href="A78C.html#a796"
 <td class="asm-label"></td>
 <td class="address-1"><span id="a7a8"></span>A7A8</td>
 <td class="instruction">LD (HL),$01</td>
-<td class="comment-1" rowspan="1">Set bit 0 of *<a href="CC3D.html">SoundEffect</a>.</td>
+<td class="comment-1" rowspan="1">Set bit 0 of *<a href="CC3D.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

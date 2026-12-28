@@ -111,8 +111,8 @@ Tells the active player which street is next, and how many bins it has.
 <tr>
 <td class="asm-label">Handler_StreetIntroduction</td>
 <td class="address-2"><span id="a89b"></span>A89B</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -128,7 +128,7 @@ Print "Trashman ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a89e"></span>A89E</td>
 <td class="instruction">LD HL,$ACFA</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="ACFA.html">Messaging_Trashman</a> at 4840 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="ACFA.html">Messaging_Trashman</a> at 4840 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -138,7 +138,7 @@ Print "Trashman ".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8a4"></span>A8A4</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,8 +160,8 @@ Print "Trashman ".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8af"></span>A8AF</td>
-<td class="instruction">JR Z,<a href="A89B.html#a8b4">StreetIntro_PrintName</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A89B.html#a8b4">StreetIntro_PrintName</a> if player one is active.</td>
+<td class="instruction">JR Z,<a href="A89B.html#a8b4">Handler_StreetIntroduction_PrintName</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A89B.html#a8b4">Handler_StreetIntroduction_PrintName</a> if player one is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -170,10 +170,10 @@ Print "Trashman ".
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AC8F.html#acc7">Name_2UP</a> instead.</td>
 </tr>
 <tr>
-<td class="asm-label">StreetIntro_PrintName</td>
+<td class="asm-label">Handler_StreetIntroduction_PrintName</td>
 <td class="address-2"><span id="a8b4"></span>A8B4</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B081.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,12 +195,12 @@ Print " go and collect".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8b8"></span>A8B8</td>
 <td class="instruction">LD HL,$AD04</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="ACFA.html#ad04">Messaging_GoCollect</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="ACFA.html#ad04">Messaging_GoCollect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8bb"></span>A8BB</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -216,7 +216,7 @@ Print the number of bins to collect.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8be"></span>A8BE</td>
 <td class="instruction">LD HL,($C270)</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print *<a href="C270.html">String_NumberOfBins</a> at 4880 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print *<a href="C270.html">String_NumberOfBins</a> at 4880 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -226,7 +226,7 @@ Print the number of bins to collect.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8c4"></span>A8C4</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -242,12 +242,12 @@ Print " bins from ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8c7"></span>A8C7</td>
 <td class="instruction">LD HL,$AD14</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="ACFA.html#ad14">Messaging_BinsFrom</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="ACFA.html#ad14">Messaging_BinsFrom</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8ca"></span>A8CA</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -263,12 +263,12 @@ Print the current street name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8cd"></span>A8CD</td>
 <td class="instruction">LD HL,$C280</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="C280.html">Messaging_RoadName</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="C280.html">Messaging_RoadName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8d0"></span>A8D0</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

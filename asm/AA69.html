@@ -111,14 +111,14 @@ Prints the four high scores, along with who got them.
 <tr>
 <td class="asm-label">Print_HighScoreTable</td>
 <td class="address-2"><span id="aa69"></span>AA69</td>
-<td class="instruction">CALL <a href="A77E.html">BlankMiddleScreenBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A77E.html">BlankMiddleScreenBuffer</a>.</td>
+<td class="instruction">CALL <a href="A77E.html">Blank_MiddleScreenBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A77E.html">Blank_MiddleScreenBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa6c"></span>AA6C</td>
-<td class="instruction">CALL <a href="A740.html">BlankMiddleAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A740.html">BlankMiddleAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="A740.html">Blank_MiddleAttributeBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A740.html">Blank_MiddleAttributeBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -134,7 +134,7 @@ Print "TRASHMAN OF THE YEAR NOMINATIONS".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa6f"></span>AA6F</td>
 <td class="instruction">LD DE,$4820</td>
-<td class="comment-1" rowspan="3">Using <a href="B081.html">PrintString</a> print <a href="AE07.html">Messaging_Nominations</a> at 4820 (screen buffer).</td>
+<td class="comment-1" rowspan="3">Using <a href="B081.html">Print_String</a> print <a href="AE07.html">Messaging_Nominations</a> at 4820 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Print "TRASHMAN OF THE YEAR NOMINATIONS".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa75"></span>AA75</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,7 +166,7 @@ Print "TRASHMAN OF THE YEAR NOMINATIONS".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa80"></span>AA80</td>
 <td class="instruction">LD DE,$4865</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4865 (screen buffer).</td>
+<td class="comment-1" rowspan="1">Set the print position to 4865 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,8 +199,8 @@ Print the player's name for this position.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa89"></span>AA89</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B081.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -249,12 +249,12 @@ Scores are stored with the lowest digits first, so start at the last byte and wo
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa94"></span>AA94</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="2">Call <a href="CAB3.html">PrintNumber</a> for the 03 bytes of the score.</td>
+<td class="comment-1" rowspan="2">Call <a href="CAB3.html">Print_Number</a> for the 03 bytes of the score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa96"></span>AA96</td>
-<td class="instruction">CALL <a href="CAB3.html">PrintNumber</a></td>
+<td class="instruction">CALL <a href="CAB3.html">Print_Number</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -270,12 +270,12 @@ Print " pts.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa99"></span>AA99</td>
 <td class="instruction">LD HL,$AE28</td>
-<td class="comment-1" rowspan="2">Using <a href="B081.html">PrintString</a> print <a href="AE07.html#ae28">Messaging_Pts</a>.</td>
+<td class="comment-1" rowspan="2">Using <a href="B081.html">Print_String</a> print <a href="AE07.html#ae28">Messaging_Pts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa9c"></span>AA9C</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

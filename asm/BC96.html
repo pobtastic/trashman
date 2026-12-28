@@ -177,7 +177,7 @@ Other messages are printed by starting here, with <span class="register">HL</spa
 <td class="asm-label">Print_BonusMessage_Text</td>
 <td class="address-2"><span id="bc9e"></span>BC9E</td>
 <td class="instruction">LD DE,$50C0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50C0 (screen buffer).</td>
+<td class="comment-1" rowspan="1">Set the print position to 50C0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -193,8 +193,8 @@ Other messages are printed by starting here, with <span class="register">HL</spa
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bca6"></span>BCA6</td>
-<td class="instruction">CALL <a href="B081.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B081.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="B081.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B081.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

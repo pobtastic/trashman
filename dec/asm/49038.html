@@ -103,7 +103,7 @@ Next: <a href="49055.html">49055</a>
 Used by the routine at <a href="48976.html">Check_TrashmanHit</a>.
 </div>
 <div class="paragraph">
-Trigger the sound effect and display the message when Trashman is hit by a bike.
+Slows Trashman down after he's been hit by a bike, plays a sound effect and prints a message.
 </div>
 </div>
 </td>
@@ -123,7 +123,7 @@ Trigger the sound effect and display the message when Trashman is hit by a bike.
 <td class="asm-label"></td>
 <td class="address-1"><span id="49043"></span>49043</td>
 <td class="instruction">LD HL,52285</td>
-<td class="comment-1" rowspan="2">Update <a href="52285.html">SoundEffect</a> to enable the "hit by bike" sound effect.</td>
+<td class="comment-1" rowspan="2">Set bit 5 of *<a href="52285.html">Sound_Effect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -134,14 +134,7 @@ Trigger the sound effect and display the message when Trashman is hit by a bike.
 <td class="asm-label"></td>
 <td class="address-1"><span id="49048"></span>49048</td>
 <td class="instruction">LD HL,49738</td>
-<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print: <table class="default">
-<tr>
-<td class="" colspan="1" rowspan="1"><img alt="brat-1" src="../../images/font/brat-1.png" /></td>
-</tr>
-<tr>
-<td class="" colspan="1" rowspan="1"><img alt="brat-2" src="../../images/font/brat-2.png" /></td>
-</tr>
-</table></td>
+<td class="comment-1" rowspan="2">Using <a href="48278.html#48286">Print_BonusMessage_Text</a> print <a href="49738.html">Messaging_Brat</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

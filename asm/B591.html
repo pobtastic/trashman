@@ -100,7 +100,7 @@ Next: <a href="B64C.html">B64C</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="B0A1.html">StartGame</a> and <a href="B724.html">Handler_TrashmanMovement</a>.
+Used by the routines at <a href="B0A1.html">Start_Game</a> and <a href="B724.html">Handler_TrashmanMovement</a>.
 </div>
 <div class="paragraph">
 Scrolls the street by 0C rows when Trashman gets close to the top of the screen, which takes him on towards the end of the street. This is also used to draw the street when the game starts.
@@ -253,7 +253,7 @@ The parked cars move down the screen along with the street.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5c4"></span>B5C4</td>
 <td class="instruction">LD DE,$000D</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=000D (the length of each object).</td>
+<td class="comment-1" rowspan="1">Set the distance to the next car to 000D.</td>
 </tr>
 <tr>
 <td class="asm-label">Scroll_StreetForward_ParkedCars_Loop</td>
@@ -309,7 +309,7 @@ The traffic does too, wrapping around in the same way as at <a href="B4FC.html#b
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5d9"></span>B5D9</td>
 <td class="instruction">LD DE,$000D</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=000D (the length of each object).</td>
+<td class="comment-1" rowspan="1">Set the distance to the next object to 000D.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -556,7 +556,7 @@ Copy the finished view to the screen, between the two lines at the top and the t
 <td class="asm-label"></td>
 <td class="address-1"><span id="b633"></span>B633</td>
 <td class="instruction">LD DE,$4040</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4040 (screen buffer).</td>
+<td class="comment-1" rowspan="1">Set the destination to 4040 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -574,7 +574,7 @@ Copy the finished view to the screen, between the two lines at the top and the t
 <td class="asm-label"></td>
 <td class="address-1"><span id="b63c"></span>B63C</td>
 <td class="instruction">LD IX,$5840</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=5840 (attribute buffer).</td>
+<td class="comment-1" rowspan="1">Set the destination to 5840 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

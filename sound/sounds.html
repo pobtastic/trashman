@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Trashman: Sounds</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Trashman: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Sounds" />
+<meta property="og:description" content="Trashman: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/sound/sounds.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/sound/sounds.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Trashman: Sounds",
+"name": "Trashman: Sounds",
+"description": "Trashman: Sounds. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/sound/sounds.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Sounds"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/sound/sounds.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../trashman.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Sounds">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Sounds</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#select">Select</a></li>
+<li><a href="#change-letter">Change Letter</a></li>
+<li><a href="#clatter">Clatter</a></li>
+<li><a href="#empty-bin">Empty Bin</a></li>
+<li><a href="#full-bin">Full Bin</a></li>
+<li><a href="#dog">Dog</a></li>
+<li><a href="#hit-by-bike">Hit By Bike</a></li>
+<li><a href="#run-over">Run Over</a></li>
+</ul>
+<div><span id="select"></span></div>
+<div class="box box-1">
+<div class="box-title">Select</div>
+<div class="paragraph">
+Played by <a href="../asm/A7F5.html#a7fb">Play_SelectTone</a> when the player chooses a control method, finishes a name or
+presses fire to continue. The same tone is used by <a href="../asm/A78C.html">Controller_NameSelect</a> for each letter of a
+name.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/select.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/select.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="change-letter"></span></div>
+<div class="box box-2">
+<div class="box-title">Change Letter</div>
+<div class="paragraph">
+Played by <a href="../asm/A78C.html">Controller_NameSelect</a> when the player changes a letter of their name. <a href="../asm/A859.html">Controller_Yes_No</a> plays
+the same tone when the answer is changed between "NO" and "YES".
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/change-letter.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/change-letter.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="clatter"></span></div>
+<div class="box box-1">
+<div class="box-title">Clatter</div>
+<div class="paragraph">
+Requested in <a href="../asm/B724.html">Handler_TrashmanMovement</a> when Trashman opens a gate, puts down a full bin or tips a
+bin into the dustcart, and in <a href="../asm/BB73.html">Handler_FrontDoors</a> when a householder makes an offer. This is
+random noise, so it's a little different every time.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/clatter.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/clatter.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="empty-bin"></span></div>
+<div class="box box-2">
+<div class="box-title">Empty Bin</div>
+<div class="paragraph">
+Requested in <a href="../asm/B724.html">Handler_TrashmanMovement</a> when Trashman picks up a bin which has already been emptied
+and returned, or puts down an empty one.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/empty-bin.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/empty-bin.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="full-bin"></span></div>
+<div class="box box-1">
+<div class="box-title">Full Bin</div>
+<div class="paragraph">
+Requested in <a href="../asm/B724.html">Handler_TrashmanMovement</a> when Trashman picks up a full bin.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/full-bin.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/full-bin.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="dog"></span></div>
+<div class="box box-2">
+<div class="box-title">Dog</div>
+<div class="paragraph">
+Requested by <a href="../asm/BE75.html">Move_Dog</a> for every step that the dog takes, although <a href="../asm/CB9C.html">Play_SoundEffects</a> skips
+about half of them at random. This is 0C steps.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/dog.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/dog.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="hit-by-bike"></span></div>
+<div class="box box-1">
+<div class="box-title">Hit By Bike</div>
+<div class="paragraph">
+Requested by <a href="../asm/BF8E.html">Handler_HitByBike</a> when a bike hits Trashman. This is random noise.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/hit-by-bike.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/hit-by-bike.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="run-over"></span></div>
+<div class="box box-2">
+<div class="box-title">Run Over</div>
+<div class="paragraph">
+Played by <a href="../asm/BF9F.html">Flash_Trashman</a> when Trashman is run over. This is random noise too. It
+rises during each flash, but every flash starts lower than the last.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/run-over.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/run-over.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<footer>
+<div class="release">Trashman RAM disassembly 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
+<div><a href="../dec/sound/sounds.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -100,7 +100,7 @@ Next: <a href="51978.html">51978</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="51891.html">PrintNumber</a>.
+Used by the routine at <a href="51891.html">Print_Number</a>.
 </div>
 <div class="paragraph">
 Prints one character in the game's own font.
@@ -131,7 +131,7 @@ Prints one character in the game's own font.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintCharacter</td>
+<td class="asm-label">Print_Character</td>
 <td class="address-2"><span id="51951"></span>51951</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="2">Stash the number pointer and the byte counter on the stack.</td>
@@ -146,7 +146,7 @@ Prints one character in the game's own font.
 <span id="51953"></span>
 <div class="comments">
 <div class="paragraph">
-As in <a href="45185.html">PrintString</a>, the base address is 256 bytes before <a href="58391.html">Font</a>.
+As in <a href="45185.html">Print_String</a>, the base address is 256 bytes before <a href="58391.html">Font</a>.
 </div>
 </div>
 </td>
@@ -205,7 +205,7 @@ As in <a href="45185.html">PrintString</a>, the base address is 256 bytes before
 <td class="comment-1" rowspan="1">Set a counter for the 8 pixel lines in a character.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintCharacter_Loop</td>
+<td class="asm-label">Print_Character_Loop</td>
 <td class="address-2"><span id="51967"></span>51967</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="2">Copy one pixel line of the character to the screen.</td>
@@ -230,8 +230,8 @@ As in <a href="45185.html">PrintString</a>, the base address is 256 bytes before
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51971"></span>51971</td>
-<td class="instruction">DJNZ <a href="51951.html#51967">PrintCharacter_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="51951.html#51967">PrintCharacter_Loop</a> until the character is printed.</td>
+<td class="instruction">DJNZ <a href="51951.html#51967">Print_Character_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="51951.html#51967">Print_Character_Loop</a> until the character is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
