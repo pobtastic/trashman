@@ -152,7 +152,7 @@ Take the active player out of play.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a63d"></span>A63D</td>
 <td class="instruction">BIT 4,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="A62E.html#a645">Handler_Fired_2UP</a> if player two is active.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A62E.html#a645">Handler_Fired_2UP</a> if 2UP is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,7 +176,7 @@ Take the active player out of play.
 <span id="a645"></span>
 <div class="comments">
 <div class="paragraph">
-It's player two's game which has ended.
+It's 2UP's game which has ended.
 </div>
 </div>
 </td>
@@ -186,6 +186,16 @@ It's player two's game which has ended.
 <td class="address-2"><span id="a645"></span>A645</td>
 <td class="instruction">RES 7,(HL)</td>
 <td class="comment-1" rowspan="1">Clear the "2UP in play" flag.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a647"></span>
+<div class="comments">
+<div class="paragraph">
+Both players join back up here. If this score made the High Score table then show it straight away.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Fired_HighScoreCheck</td>
@@ -334,8 +344,8 @@ Next: <a href="A675.html">A675</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../dec/asm/42542.html">Switch to decimal</a>.</div>

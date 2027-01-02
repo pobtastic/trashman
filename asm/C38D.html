@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Trashman: Game status buffer entry at C38D</title>
+<title>Trashman: Game Status Buffer entry at C38D</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Trashman: Game status buffer entry at C38D. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Trashman: Game status buffer entry at C38D" />
-<meta property="og:description" content="Trashman: Game status buffer entry at C38D. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Trashman: Game Status Buffer entry at C38D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Game Status Buffer entry at C38D" />
+<meta property="og:description" content="Trashman: Game Status Buffer entry at C38D. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/C38D.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Trashman: Game status buffer entry at C38D",
-"name": "Trashman: Game status buffer entry at C38D",
-"description": "Trashman: Game status buffer entry at C38D. Complete ZX Spectrum RAM disassembly.",
+"headline": "Trashman: Game Status Buffer entry at C38D",
+"name": "Trashman: Game Status Buffer entry at C38D",
+"description": "Trashman: Game Status Buffer entry at C38D. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer entry at C38D"
+"name": "Game Status Buffer entry at C38D"
 ,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C38D.html"
 }
 ]
@@ -80,7 +80,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -139,130 +139,1090 @@ The houses along the current street, starting with the empty space before the fi
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c38d"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Street_Map</td>
 <td class="address-1"><span id="c38d"></span>C38D</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c38f"></span>C38F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c391"></span>C391</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c393"></span>C393</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c395"></span>C395</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c396"></span>C396</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c397"></span>C397</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c399"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 02.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c399"></span>C399</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39b"></span>C39B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39d"></span>C39D</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39f"></span>C39F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a1"></span>C3A1</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a2"></span>C3A2</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a3"></span>C3A3</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3a5"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 03.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3a5"></span>C3A5</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a7"></span>C3A7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a9"></span>C3A9</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ab"></span>C3AB</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ad"></span>C3AD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ae"></span>C3AE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3af"></span>C3AF</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3b1"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 04.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3b1"></span>C3B1</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b3"></span>C3B3</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b5"></span>C3B5</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b7"></span>C3B7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b9"></span>C3B9</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ba"></span>C3BA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3bb"></span>C3BB</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3bd"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 05.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3bd"></span>C3BD</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3bf"></span>C3BF</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c1"></span>C3C1</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c3"></span>C3C3</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c5"></span>C3C5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c6"></span>C3C6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c7"></span>C3C7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3c9"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 06.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3c9"></span>C3C9</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3cb"></span>C3CB</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3cd"></span>C3CD</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3cf"></span>C3CF</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d1"></span>C3D1</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d2"></span>C3D2</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d3"></span>C3D3</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3d5"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 07.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3d5"></span>C3D5</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d7"></span>C3D7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d9"></span>C3D9</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3db"></span>C3DB</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3dd"></span>C3DD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3de"></span>C3DE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3df"></span>C3DF</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3e1"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 08.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3e1"></span>C3E1</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e3"></span>C3E3</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e5"></span>C3E5</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e7"></span>C3E7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e9"></span>C3E9</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ea"></span>C3EA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3eb"></span>C3EB</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3ed"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 09.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3ed"></span>C3ED</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ef"></span>C3EF</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f1"></span>C3F1</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f3"></span>C3F3</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f5"></span>C3F5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f6"></span>C3F6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f7"></span>C3F7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3f9"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 0A.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3f9"></span>C3F9</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3fb"></span>C3FB</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3fd"></span>C3FD</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ff"></span>C3FF</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c401"></span>C401</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c402"></span>C402</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c403"></span>C403</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c405"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 0B.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c405"></span>C405</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c407"></span>C407</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c409"></span>C409</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40b"></span>C40B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40d"></span>C40D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40e"></span>C40E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40f"></span>C40F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c411"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 0C.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c411"></span>C411</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c413"></span>C413</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c415"></span>C415</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c417"></span>C417</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c419"></span>C419</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c41a"></span>C41A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c41b"></span>C41B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c41d"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 0D.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c41d"></span>C41D</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c41f"></span>C41F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c421"></span>C421</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c423"></span>C423</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c425"></span>C425</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c426"></span>C426</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c427"></span>C427</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c429"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 0E.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c429"></span>C429</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c42b"></span>C42B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c42d"></span>C42D</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c42f"></span>C42F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c431"></span>C431</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c432"></span>C432</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c433"></span>C433</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c435"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 0F.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c435"></span>C435</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c437"></span>C437</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c439"></span>C439</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c43b"></span>C43B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c43d"></span>C43D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c43e"></span>C43E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c43f"></span>C43F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c441"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 10.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c441"></span>C441</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c443"></span>C443</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c445"></span>C445</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c447"></span>C447</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c449"></span>C449</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c44a"></span>C44A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c44b"></span>C44B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c44d"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 11.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c44d"></span>C44D</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c44f"></span>C44F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c451"></span>C451</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c453"></span>C453</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c455"></span>C455</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c456"></span>C456</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c457"></span>C457</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c459"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 12.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c459"></span>C459</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c45b"></span>C45B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c45d"></span>C45D</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c45f"></span>C45F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c461"></span>C461</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c462"></span>C462</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c463"></span>C463</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c465"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 13.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c465"></span>C465</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c467"></span>C467</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c469"></span>C469</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c46b"></span>C46B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c46d"></span>C46D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c46e"></span>C46E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c46f"></span>C46F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c471"></span>
+<div class="comments">
+<div class="paragraph">
+Entry 14.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c471"></span>C471</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c473"></span>C473</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c475"></span>C475</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c477"></span>C477</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c479"></span>C479</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c47a"></span>C47A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c47b"></span>C47B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c47d"></span>
+<div class="comments">
+<div class="paragraph">
+Copying a level to <a href="C270.html">String_NumberOfBins</a> always moves 0217 bytes, which stops partway through this entry. Even the longest street only has 10 of them.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c47d"></span>C47D</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c47f"></span>C47F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the bin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c481"></span>C481</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address of the bin tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c483"></span>C483</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of the gate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c485"></span>C485</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row of the gap which the dog can use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c486"></span>C486</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="B724.html">Handler_TrashmanMovement</a>).</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -277,8 +1237,8 @@ Next: <a href="C487.html">C487</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../dec/asm/50061.html">Switch to decimal</a>.</div>

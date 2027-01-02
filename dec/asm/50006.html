@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Trashman: Game status buffer entry at 50006</title>
+<title>Trashman: Game Status Buffer entry at 50006</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Trashman: Game status buffer entry at 50006. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Trashman: Game status buffer entry at 50006" />
-<meta property="og:description" content="Trashman: Game status buffer entry at 50006. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Trashman: Game Status Buffer entry at 50006. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Game Status Buffer entry at 50006" />
+<meta property="og:description" content="Trashman: Game Status Buffer entry at 50006. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/50006.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/50006.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/C356.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/C356.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Trashman: Game status buffer entry at 50006",
-"name": "Trashman: Game status buffer entry at 50006",
-"description": "Trashman: Game status buffer entry at 50006. Complete ZX Spectrum RAM disassembly.",
+"headline": "Trashman: Game Status Buffer entry at 50006",
+"name": "Trashman: Game Status Buffer entry at 50006",
+"description": "Trashman: Game Status Buffer entry at 50006. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -40,7 +40,7 @@
 "name": "Trashman",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50006.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C356.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
 },
 {
@@ -61,8 +61,8 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer entry at 50006"
-,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50006.html"
+"name": "Game Status Buffer entry at 50006"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C356.html"
 }
 ]
 }
@@ -80,7 +80,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -108,8 +108,32 @@ A copy of the first 7 bytes of <a href="50013.html">Dog_Data</a> from before the
 <tr>
 <td class="asm-label">Dog_PreviousDrawingData</td>
 <td class="address-1"><span id="50006"></span>50006</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50007"></span>50007</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50009"></span>50009</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50010"></span>50010</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50011"></span>50011</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -124,8 +148,8 @@ Next: <a href="50013.html">50013</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../../asm/C356.html">Switch to hexadecimal</a>.</div>

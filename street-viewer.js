@@ -1,4 +1,4 @@
-// Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+// Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 (function () {
   function openViewer(el, number) {
     var img = el.querySelector('img');

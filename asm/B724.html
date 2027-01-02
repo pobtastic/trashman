@@ -148,6 +148,18 @@ Moves Trashman, and deals with everything which can happen to him as he walks ar
 <td class="centre" colspan="1" rowspan="1">18, bit 0</td>
 <td class="centre" colspan="1" rowspan="1">Inside a house</td>
 </tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">18, bit 4</td>
+<td class="centre" colspan="1" rowspan="1">Walking on the grass</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">18, bit 5</td>
+<td class="centre" colspan="1" rowspan="1">The dog is passing through the gap</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">18, bit 7</td>
+<td class="centre" colspan="1" rowspan="1">Already erased, while he's inside a house</td>
+</tr>
 </table> The flags at 21 for each house are: <table class="default">
 <tr>
 <th colspan="1" rowspan="1">Bit</th>
@@ -610,6 +622,16 @@ Trashman is sober.
 <td class="comment-1" rowspan="1">Reset the counter to 01.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b7a1"></span>
+<div class="comments">
+<div class="paragraph">
+The player has control, so see which way they want Trashman to go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Trashman_ReadControls</td>
 <td class="address-2"><span id="b7a1"></span>B7A1</td>
 <td class="instruction">CALL <a href="B6BB.html">Read_Controls</a></td>
@@ -793,6 +815,16 @@ Trashman is outside. Once there's no bonus left to collect, make sure that the f
 <td class="address-1"><span id="b7df"></span>B7DF</td>
 <td class="instruction">SET 3,(HL)</td>
 <td class="comment-1" rowspan="1">Set bit 3 to close the front door.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7e1"></span>
+<div class="comments">
+<div class="paragraph">
+The front door is dealt with, so move on to Trashman himself.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Trashman_FetchDirection</td>
@@ -1329,6 +1361,16 @@ Trashman is coming out from being hidden.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b885"></span>B885</td>
 <td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b886"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman can be seen, or is about to be. Check what's at the new position before he moves there.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Trashman_StepTestGarden</td>
@@ -2902,7 +2944,7 @@ On the later streets, returning the bin wakes up the dog. The operand at <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba66"></span>BA66</td>
 <td class="instruction">LD A,($C36D)</td>
-<td class="comment-1" rowspan="3">Merge the self-modified value into *<a href="C35D.html#c36d">C36D</a>.</td>
+<td class="comment-1" rowspan="3">Merge the self-modified value into *<a href="C35D.html#c36d">Dog_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3305,8 +3347,8 @@ Next: <a href="BADD.html">BADD</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../dec/asm/46884.html">Switch to decimal</a>.</div>

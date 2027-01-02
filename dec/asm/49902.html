@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Trashman: Game status buffer entry at 49902</title>
+<title>Trashman: Game Status Buffer entry at 49902</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Trashman: Game status buffer entry at 49902. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Trashman: Game status buffer entry at 49902" />
-<meta property="og:description" content="Trashman: Game status buffer entry at 49902. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Trashman: Game Status Buffer entry at 49902. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Game Status Buffer entry at 49902" />
+<meta property="og:description" content="Trashman: Game Status Buffer entry at 49902. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/49902.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/49902.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/C2EE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/C2EE.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Trashman: Game status buffer entry at 49902",
-"name": "Trashman: Game status buffer entry at 49902",
-"description": "Trashman: Game status buffer entry at 49902. Complete ZX Spectrum RAM disassembly.",
+"headline": "Trashman: Game Status Buffer entry at 49902",
+"name": "Trashman: Game Status Buffer entry at 49902",
+"description": "Trashman: Game Status Buffer entry at 49902. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -40,7 +40,7 @@
 "name": "Trashman",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/49902.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C2EE.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
 },
 {
@@ -61,8 +61,8 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer entry at 49902"
-,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/49902.html"
+"name": "Game Status Buffer entry at 49902"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C2EE.html"
 }
 ]
 }
@@ -80,7 +80,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -118,14 +118,62 @@ Object 1.
 <tr>
 <td class="asm-label">Table_ParkedCars</td>
 <td class="address-1"><span id="49902"></span>49902</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49903"></span>49903</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49905"></span>49905</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49906"></span>49906</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49907"></span>49907</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49909"></span>49909</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49910"></span>49910</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49911"></span>49911</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49913"></span>49913</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49914"></span>49914</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -140,14 +188,62 @@ Object 2.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49915"></span>49915</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49916"></span>49916</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49918"></span>49918</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49919"></span>49919</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49920"></span>49920</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49922"></span>49922</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49923"></span>49923</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49924"></span>49924</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49926"></span>49926</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49927"></span>49927</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -162,14 +258,62 @@ Object 3.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49928"></span>49928</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49929"></span>49929</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49931"></span>49931</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49932"></span>49932</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49933"></span>49933</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49935"></span>49935</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49936"></span>49936</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49937"></span>49937</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49939"></span>49939</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49940"></span>49940</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -184,14 +328,62 @@ Object 4.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49941"></span>49941</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49942"></span>49942</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49944"></span>49944</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49945"></span>49945</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49946"></span>49946</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49948"></span>49948</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49949"></span>49949</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49950"></span>49950</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49952"></span>49952</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49953"></span>49953</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -206,14 +398,62 @@ Object 5.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49954"></span>49954</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49955"></span>49955</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49957"></span>49957</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49958"></span>49958</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49959"></span>49959</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49961"></span>49961</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49962"></span>49962</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49963"></span>49963</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49965"></span>49965</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49966"></span>49966</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -228,14 +468,62 @@ Object 6.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49967"></span>49967</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49968"></span>49968</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49970"></span>49970</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49971"></span>49971</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49972"></span>49972</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49974"></span>49974</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49975"></span>49975</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49976"></span>49976</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49978"></span>49978</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49979"></span>49979</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -250,14 +538,62 @@ Object 7.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49980"></span>49980</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49981"></span>49981</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49983"></span>49983</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49984"></span>49984</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49985"></span>49985</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49987"></span>49987</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49988"></span>49988</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49989"></span>49989</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49991"></span>49991</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49992"></span>49992</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -272,14 +608,62 @@ Object 8.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49993"></span>49993</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49994"></span>49994</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49996"></span>49996</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Visible height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49997"></span>49997</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49998"></span>49998</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50000"></span>50000</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and pixel offset (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="50001"></span>50001</td>
-<td class="instruction">DEFB 0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speed (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50002"></span>50002</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50004"></span>50004</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position where it's gone off the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50005"></span>50005</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Full height.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -294,8 +678,8 @@ Next: <a href="50006.html">50006</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../../asm/C2EE.html">Switch to hexadecimal</a>.</div>

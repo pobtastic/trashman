@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Trashman: Game status buffer entry at C356</title>
+<title>Trashman: Game Status Buffer entry at C356</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Trashman: Game status buffer entry at C356. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Trashman: Game status buffer entry at C356" />
-<meta property="og:description" content="Trashman: Game status buffer entry at C356. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Trashman: Game Status Buffer entry at C356. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Game Status Buffer entry at C356" />
+<meta property="og:description" content="Trashman: Game Status Buffer entry at C356. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/C356.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Trashman: Game status buffer entry at C356",
-"name": "Trashman: Game status buffer entry at C356",
-"description": "Trashman: Game status buffer entry at C356. Complete ZX Spectrum RAM disassembly.",
+"headline": "Trashman: Game Status Buffer entry at C356",
+"name": "Trashman: Game Status Buffer entry at C356",
+"description": "Trashman: Game Status Buffer entry at C356. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer entry at C356"
+"name": "Game Status Buffer entry at C356"
 ,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C356.html"
 }
 ]
@@ -80,7 +80,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -108,8 +108,32 @@ A copy of the first 07 bytes of <a href="C35D.html">Dog_Data</a> from before the
 <tr>
 <td class="asm-label">Dog_PreviousDrawingData</td>
 <td class="address-1"><span id="c356"></span>C356</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c357"></span>C357</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c359"></span>C359</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Height of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35a"></span>C35A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Width of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35b"></span>C35B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -124,8 +148,8 @@ Next: <a href="C35D.html">C35D</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../dec/asm/50006.html">Switch to decimal</a>.</div>

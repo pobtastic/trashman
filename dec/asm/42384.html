@@ -9,8 +9,8 @@
 <meta property="og:description" content="Trashman: Routine at 42384. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/42384.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/42384.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/A590.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/A590.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
 "name": "Trashman",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/42384.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/A590.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
 },
 {
@@ -62,7 +62,7 @@
 "@type": "ListItem",
 "position": 3,
 "name": "Routine at 42384"
-,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/42384.html"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/A590.html"
 }
 ]
 }
@@ -447,7 +447,7 @@ The game is complete, so take this player out of play.
 <td class="asm-label"></td>
 <td class="address-1"><span id="42490"></span>42490</td>
 <td class="instruction">BIT 4,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42384.html#42498">Game_Complete_2UP</a> if player two is active.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42384.html#42498">Game_Complete_2UP</a> if 2UP is active.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -471,7 +471,7 @@ The game is complete, so take this player out of play.
 <span id="42498"></span>
 <div class="comments">
 <div class="paragraph">
-Player two completed the game.
+2UP completed the game.
 </div>
 </div>
 </td>
@@ -481,6 +481,16 @@ Player two completed the game.
 <td class="address-2"><span id="42498"></span>42498</td>
 <td class="instruction">RES 7,(HL)</td>
 <td class="comment-1" rowspan="1">Clear the "2UP in play" flag.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42500"></span>
+<div class="comments">
+<div class="paragraph">
+Either way, the game is over for this player, so save their score and award the diploma.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Game_Complete_Diploma</td>
@@ -549,8 +559,8 @@ Next: <a href="42525.html">42525</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../../asm/A590.html">Switch to hexadecimal</a>.</div>

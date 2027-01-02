@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Trashman: Game status buffer entry at 50013</title>
+<title>Trashman: Game Status Buffer entry at 50013</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Trashman: Game status buffer entry at 50013. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Trashman: Game status buffer entry at 50013" />
-<meta property="og:description" content="Trashman: Game status buffer entry at 50013. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Trashman: Game Status Buffer entry at 50013. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Trashman: Game Status Buffer entry at 50013" />
+<meta property="og:description" content="Trashman: Game Status Buffer entry at 50013. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/50013.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/50013.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/trashman/asm/C35D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/trashman/asm/C35D.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Trashman: Game status buffer entry at 50013",
-"name": "Trashman: Game status buffer entry at 50013",
-"description": "Trashman: Game status buffer entry at 50013. Complete ZX Spectrum RAM disassembly.",
+"headline": "Trashman: Game Status Buffer entry at 50013",
+"name": "Trashman: Game Status Buffer entry at 50013",
+"description": "Trashman: Game Status Buffer entry at 50013. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -40,7 +40,7 @@
 "name": "Trashman",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50013.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C35D.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/trashman/images/logo.png"
 },
 {
@@ -61,8 +61,8 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer entry at 50013"
-,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/50013.html"
+"name": "Game Status Buffer entry at 50013"
+,"item": "https://skoolkit.arcadegeek.co.uk/trashman/asm/C35D.html"
 }
 ]
 }
@@ -80,7 +80,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -100,7 +100,7 @@ Next: <a href="50030.html">50030</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-The current data for the dog. Together with <a href="50006.html">Dog_PreviousDrawingData</a> this has the same layout as <a href="50030.html">Player_Data</a>, so offsets are counted from there. See <a href="48521.html">Handler_DogMovement</a> for what the flags mean.
+The current data for the dog. Together with <a href="50006.html">Dog_PreviousDrawingData</a> this has the same layout as <a href="50030.html">Player_Data</a>, so offsets are counted from <a href="50006.html">Dog_PreviousDrawingData</a>.
 </div>
 </div>
 </td>
@@ -108,20 +108,74 @@ The current data for the dog. Together with <a href="50006.html">Dog_PreviousDra
 <tr>
 <td class="asm-label">Dog_Data</td>
 <td class="address-1"><span id="50013"></span>50013</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Row.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="50021"></span>50021</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="asm-label">Dog_ScreenBuffer</td>
+<td class="address-1"><span id="50014"></span>50014</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Screen buffer address.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">Dog_SpriteHeight</td>
+<td class="address-1"><span id="50016"></span>50016</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_SpriteWidth</td>
+<td class="address-1"><span id="50017"></span>50017</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_AttributeBuffer</td>
+<td class="address-1"><span id="50018"></span>50018</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_SpriteGraphics</td>
+<td class="address-1"><span id="50020"></span>50020</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the sprite graphics.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_Position</td>
+<td class="address-1"><span id="50022"></span>50022</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Position in <a href="30784.html">ShadowBuffer_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_Colour</td>
+<td class="address-1"><span id="50024"></span>50024</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Colour.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_Direction</td>
+<td class="address-1"><span id="50025"></span>50025</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction and flags (see <a href="46884.html">Handler_TrashmanMovement</a>).</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_AnimationTablePointer</td>
+<td class="address-1"><span id="50026"></span>50026</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Address of the animation table.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_SpriteColumnLength</td>
+<td class="address-1"><span id="50028"></span>50028</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Length of each column of the sprite, in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">Dog_Flags</td>
 <td class="address-1"><span id="50029"></span>50029</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Flags.</td>
+<td class="comment-1" rowspan="1">Flags (see <a href="48521.html">Handler_DogMovement</a>).</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -136,8 +190,8 @@ Next: <a href="50030.html">50030</a>
 </tr>
 </table>
 <footer>
-<div class="release">Trashman RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/trashman/">Source code</a>.</div>
 <div><a href="../../asm/C35D.html">Switch to hexadecimal</a>.</div>
