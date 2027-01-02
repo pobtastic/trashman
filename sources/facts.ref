@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Fact:randomNumbers:Not So Random Numbers]
 The random numbers repeat after #N($01FF,$04,$04) steps. Each one is worked out
@@ -50,8 +50,8 @@ hidden in the same way (see #R$DA0C).
 
 [Fact:wrongBin:The Wrong Bin]
 One of the houses on #LINK(Locations#street-7)(Milsom Street) has the wrong
-address for its bin (see #R$E357). It should be #N($8C48), but it's #N$C848
-instead, which is in the middle of the pictures of
+address for its bin (see #R$E357). It should be #R$8C48, but it's
+#R$C595(#N$C848) instead, which is in the middle of the pictures of
 #LINK(Graphics#trashman)(Trashman).
 
 It doesn't matter, because this house is right at the start of the street. Only

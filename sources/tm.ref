@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ;
 ; SkoolKit ref file for Trashman
@@ -18,8 +18,8 @@ HtmlWriterClass=:tm.TrashmanHtmlWriter
 [Game]
 Game=Trashman
 Logo=#LOGO0,0(logo)
-Release=Trashman RAM disassembly 20261223
-Copyright=&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.
+Release=Trashman RAM disassembly 20270102
+Copyright=&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/trashman/
 Canonical=https://skoolkit.arcadegeek.co.uk/trashman/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/trashman/
@@ -30,12 +30,15 @@ StyleSheet=skoolkit.css;trashman.css
 
 [OtherCode:sourcecode]
 
-[PageHeaders]
+[PageHeaders+]
+Asm-g=Game Status Buffer
 GameIndex=The complete<>RAM disassembly
 Locations=Streets
 
 [Titles+]
+Asm-g=Game Status Buffer entry at {entry[address]}
 GameStatusBuffer=Game Status Buffer
+GraphicGlitches=Graphic Glitches
 Locations=Streets
 MemoryMap=Memory Map
 UnusedMap=Unused Addresses

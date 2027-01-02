@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Audio:select:Select]
 Played by #R$A7FB when the player chooses a control method, finishes a name or

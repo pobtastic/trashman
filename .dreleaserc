@@ -1,4 +1,4 @@
-# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+# Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=tm
 SRCFILES=$(echo {tm,sourcecode}.skool {tm,analytics,bases,changelog,data,facts,graphics,locations,pokes,sounds}.ref trashman.css {openseadragon.min,street-viewer}.js tm.py COPYING)
 DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"

@@ -1,7 +1,15 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Changelog]
 SectionType=BulletPoints
+
+[Changelog:20270102]
+-
+
+- Corrected and tidied the annotations.
+- Documented two more of the flags at #R$C386.
+- Split the street, vehicle and dog data into separate fields.
+- Marked the three bytes at #R$CB99 as unused.
 
 [Changelog:20261223]
 -

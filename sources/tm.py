@@ -1,4 +1,4 @@
-# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+# Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 """HtmlWriter for Trashman.
 
 Pictures of the streets, title-case headers on the game index, and working links

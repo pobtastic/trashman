@@ -1,4 +1,4 @@
-; Copyright New Generation Software 1984, 2026 ArcadeGeek LTD.
+; Copyright New Generation Software 1984, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g.
 ; Print_HighScore_Loop.
 
@@ -6,15 +6,15 @@
 > $4000 @org=$4000
 > $4000 @set-handle-unsupported-macros=1
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-> $4000 @expand=#DEF(#SPRITE(addr,w,h)(name)#UDGARRAY#($w,attr=7,scale=4,step=2,mask=2(#FOR(0,$h-1)//r/#EVAL($addr+1+r*16)-#EVAL($addr+1+r*16+($w-1)*$h*16)-#EVAL($h*16):#EVAL($addr+r*16)-#EVAL($addr+r*16+($w-1)*$h*16)-#EVAL($h*16)/;//)($name)))
-> $4000 @expand=#DEF(#PICTURE(addr,w,h)(name)#UDGARRAY#($w(#FOR(0,$w*$h-1)//n/#EVAL(#PEEK($addr+n*2)+#PEEK($addr+n*2+1)*256),#EVAL(#PEEK($addr+$w*$h*2+n)&127)/;//)($name)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#POSITION(addr)#LET(pos=#PEEK($addr)+#PEEK($addr+1)*256-$7840)#IF({pos}>=0)//column #N({pos}&$1F), row #N({pos}>>5)/none//)
+> $4000 @expand=#DEF(#SPRITE(addr,w,h)(name)#UDGARRAY#($w,attr=$07,scale=$04,step=$02,mask=$02(#FOR($00,$h-$01)//r/#EVAL($addr+$01+r*$10)-#EVAL($addr+$01+r*$10+($w-$01)*$h*$10)-#EVAL($h*$10):#EVAL($addr+r*$10)-#EVAL($addr+r*$10+($w-$01)*$h*$10)-#EVAL($h*$10)/;//)($name)))
+> $4000 @expand=#DEF(#PICTURE(addr,w,h)(name)#UDGARRAY#($w(#FOR($00,$w*$h-$01)//n/#EVAL(#PEEK($addr+n*$02)+#PEEK($addr+n*$02+$01)*$100),#EVAL(#PEEK($addr+$w*$h*$02+n)&$7F)/;//)($name)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#POSITION(addr)#LET(pos=#PEEK($addr)+#PEEK($addr+$01)*$100-$7840)#IF({pos}>=$00)//column #N({pos}&$1F), row #N({pos}>>$05)/none//)
 > $4000 @expand=#DEF(#ROW(addr)#LET(row=#PEEK($addr))#IF({row}<$80)//row #N({row})/#N($100-{row}) rows below the playarea//)
-> $4000 @expand=#DEF(#OBJECT(addr)#PICTURE(#EVAL(#PEEK($addr)+#PEEK($addr+1)*256),#EVAL(#PEEK($addr-5)),#EVAL(#PEEK($addr+3)))(object-#EVAL(#PEEK($addr)+#PEEK($addr+1)*256)))
-> $4000 @expand=#DEF(#BIN(addr)#LET(bin=#PEEK($addr)+#PEEK($addr+1)*256)#IF({bin}==0)(none)#IF({bin}>0&&{bin}<$9000)(#R(#PEEK($addr)+#PEEK($addr+1)*256): )#IF({bin}>0)(#UDG({bin})))
+> $4000 @expand=#DEF(#OBJECT(addr)#PICTURE(#EVAL(#PEEK($addr)+#PEEK($addr+$01)*$100),#EVAL(#PEEK($addr-$05)),#EVAL(#PEEK($addr+$03)))(object-#EVAL(#PEEK($addr)+#PEEK($addr+$01)*$100)))
+> $4000 @expand=#DEF(#BIN(addr)#LET(bin=#PEEK($addr)+#PEEK($addr+$01)*$100)#IF({bin}==$00)(none)#IF({bin}>$00&&{bin}<$9000)(#R(#PEEK($addr)+#PEEK($addr+$01)*$100): )#IF({bin}>$00)(#UDG({bin})))
 b $4000 Loading Screen
 @ $4000 label=Loading
 D $4000 The picture which is shown while the game loads.
@@ -27,11 +27,11 @@ N $4000 #UDGTABLE
 
 i $5B00
 
-u $5CF0 Loader Remains
+u $5CF0
 @ $5CF0 org=$5CF0
 D $5CF0 What's left of the BASIC loader, along with a tape header for
 . "TRASHMAN", which is #R$E840. The game doesn't use any of this.
-  $5CF0,$A1,$10
+B $5CF0,$A1,$10
 S $5D91,$12EF
 
 b $7080 Shadow Buffer: Tile Addresses
@@ -192,7 +192,7 @@ W $9C34,$0180,$20 Tile addresses.
   $9DB4,$C0,$10 Attributes.
 W $9E74,$02 Offers: #R$CCFE.
 
-u $9E76 Leftover Source Code
+u $9E76
 D $9E76 Part of the assembly language source for the game's own code, left
 . behind from when it was written. See
 . #LINK(sourcecode-Index)(Source Code Remnants) for how each piece matches the
@@ -214,7 +214,7 @@ D $9E9E Runs at the start of every frame, and flags this in #R$CC3D so that the
   $9EA6,$01 Enable interrupts.
   $9EA7,$02 Return.
 
-u $9EA9 Leftover Source Code
+u $9EA9
 D $9EA9 More of the same as #R$9E76. The interrupt routine was placed over the
 . middle of it.
 T $9EA9,$0A,$09:n$01
@@ -234,7 +234,7 @@ D $9F00 The game uses interrupt mode 2 with #REGi set to #N$9F. Every byte in
 . this table is #N($9E), so the address is always #R$9E9E.
   $9F00,$0102,$10
 
-u $A002 Leftover Source Code
+u $A002
 D $A002 Another piece of the source code (see #R$9E76).
 T $A002,$06
 
@@ -423,12 +423,14 @@ N $A5ED Give the other player a turn, if there is one. Otherwise, switch back
 N $A5F7 The game is complete, so take this player out of play.
 @ $A5F7 label=Game_Complete
   $A5F7,$03 Point #REGhl at #R$AB8A.
-  $A5FA,$04 Jump to #R$A602 if player two is active.
+  $A5FA,$04 Jump to #R$A602 if 2UP is active.
   $A5FE,$02 Clear the "1UP in play" flag.
   $A600,$02 Jump to #R$A604.
-N $A602 Player two completed the game.
+N $A602 2UP completed the game.
 @ $A602 label=Game_Complete_2UP
   $A602,$02 Clear the "2UP in play" flag.
+N $A604 Either way, the game is over for this player, so save their score and
+. award the diploma.
 @ $A604 label=Game_Complete_Diploma
   $A604,$03 Call #R$A9C5.
   $A607,$03 Call #R$AAA9.
@@ -465,12 +467,14 @@ D $A62E Ends the game for the active player.
 N $A63A Take the active player out of play.
 @ $A63A label=Handler_Fired_PlayerCheck
   $A63A,$03 Point #REGhl at #R$AB8A.
-  $A63D,$04 Jump to #R$A645 if player two is active.
+  $A63D,$04 Jump to #R$A645 if 2UP is active.
   $A641,$02 Clear the "1UP in play" flag.
   $A643,$02 Jump to #R$A647.
-N $A645 It's player two's game which has ended.
+N $A645 It's 2UP's game which has ended.
 @ $A645 label=Handler_Fired_2UP
   $A645,$02 Clear the "2UP in play" flag.
+N $A647 Both players join back up here. If this score made the High Score table
+. then show it straight away.
 @ $A647 label=Handler_Fired_HighScoreCheck
   $A647,$04 Jump to #R$A659 if the score is on the High Score table.
   $A64B,$03 Call #R$A9D4.
@@ -558,7 +562,7 @@ D $A6D5 Prints the job advert and asks for the players' names.
   $A6DE,$08 Underline the title, using #R$A895 for #N$10 characters.
   $A6E6,$09 Using #R$B081 print #R$AC8F at #N$48C0 (screen buffer).
   $A6EF,$05 Underline the first letter of the name.
-  $A6F4,$05 Make player one active.
+  $A6F4,$05 Make 1UP active.
   $A6F9,$06 Call #R$A78C for the name at #R$ACA6.
   $A6FF,$03 Call #R$A7FB.
 N $A702 Are there any more applicants?
@@ -570,12 +574,12 @@ N $A702 Are there any more applicants?
   $A71A,$02 Set the "1UP in play" flag.
   $A71C,$03 Return if this isn't a two player game.
 N $A71F There's a second player, so ask for their name too.
-  $A71F,$02 Make player two active.
+  $A71F,$02 Make 2UP active.
   $A721,$09 Using #R$B081 print #R$ACB0 at #N$48C0 (screen buffer).
   $A72A,$05 Underline the first letter of the name.
   $A72F,$06 Call #R$A78C for the name at #R$ACC7.
   $A735,$03 Call #R$A7FB.
-  $A738,$05 Make player one active again.
+  $A738,$05 Make 1UP active again.
   $A73D,$02 Set the "2UP in play" flag.
   $A73F,$01 Return.
 
@@ -731,9 +735,9 @@ c $A83A Display Player Name
 @ $A83A label=Display_PlayerName
 D $A83A Prints the name being entered, and underlines the current letter.
 R $A83A HL Pointer to #R$AB8A
-  $A83A,$02 Test whether player two is active.
+  $A83A,$02 Test whether 2UP is active.
   $A83C,$03 Point #REGhl at #R$ACA6.
-  $A83F,$02 Jump to #R$A844 if player one is active.
+  $A83F,$02 Jump to #R$A844 if 1UP is active.
   $A841,$03 Point #REGhl at #R$ACC7 instead.
 @ $A844 label=Display_PlayerName_Print
   $A844,$06 Using #R$B081 print the name at #N$48D7 (screen buffer).
@@ -801,9 +805,9 @@ D $A89B Tells the active player which street is next, and how many bins it has.
   $A89B,$03 Call #R$A77E.
 N $A89E Print "Trashman ".
   $A89E,$09 Using #R$B081 print #R$ACFA at #N$4840 (screen buffer).
-  $A8A7,$05 Test whether player two is active.
+  $A8A7,$05 Test whether 2UP is active.
   $A8AC,$03 Point #REGhl at #R$ACA6.
-  $A8AF,$02 Jump to #R$A8B4 if player one is active.
+  $A8AF,$02 Jump to #R$A8B4 if 1UP is active.
   $A8B1,$03 Point #REGhl at #R$ACC7 instead.
 @ $A8B4 label=Handler_StreetIntroduction_PrintName
   $A8B4,$03 Call #R$B081.
@@ -840,7 +844,7 @@ N $A908 Print "Fred Scrunge, (".
   $A908,$06 Using #R$B081 print #R$AD60.
   $A90E,$03 Point #REGhl at #R$ACA6.
   $A911,$03 Fetch *#R$AB8A.
-  $A914,$04 Jump to #R$A91B if player one is active.
+  $A914,$04 Jump to #R$A91B if 1UP is active.
   $A918,$03 Point #REGhl at #R$ACC7 instead.
 @ $A91B label=Handler_NewsFlash_Write
   $A91B,$03 Call #R$B081.
@@ -885,9 +889,9 @@ D $A97A Resets both of the players.
   $A97D,$03 Set the starting lives to #N$03.
   $A980,$03 Set the starting level to #N$00.
   $A983,$09 Set the starting score to zero.
-  $A98C,$02 Point #REGde at the lives for player two (#R$AB85).
-  $A98E,$06 Make player one active, by writing #R$AB80 to *#R$AB7E.
-  $A994,$05 Copy the same values to player two.
+  $A98C,$02 Point #REGde at the lives for 2UP (#R$AB85).
+  $A98E,$06 Make 1UP active, by writing #R$AB80 to *#R$AB7E.
+  $A994,$05 Copy the same values to 2UP.
   $A999,$05 Write #N$00 to *#R$AB8A.
   $A99E,$01 Return.
 
@@ -898,9 +902,9 @@ D $A99F Congratulates the active player on finishing a street.
   $A9A2,$03 Call #R$A740.
 N $A9A5 Print " Good days work  there, Trashman".
   $A9A5,$09 Using #R$B081 print #R$AD98 at #N$4840 (screen buffer).
-  $A9AE,$05 Test whether player two is active.
+  $A9AE,$05 Test whether 2UP is active.
   $A9B3,$03 Point #REGhl at #R$ACA6.
-  $A9B6,$02 Jump to #R$A9BB if player one is active.
+  $A9B6,$02 Jump to #R$A9BB if 1UP is active.
   $A9B8,$03 Point #REGhl at #R$ACC7 instead.
 @ $A9BB label=Print_StreetFinished_Print
   $A9BB,$03 Call #R$B081.
@@ -921,12 +925,12 @@ R $A9D4 O:F The carry flag is set if this player is still in play
   $A9D7,$02,b$01 Flip bit 4 (the active player).
   $A9D9,$03 Write the result back to *#R$AB8A.
   $A9DC,$03 Point #REGhl at #R$AB80.
-  $A9DF,$04 Jump to #R$A9E6 if player one is now active.
+  $A9DF,$04 Jump to #R$A9E6 if 1UP is now active.
   $A9E3,$03 Point #REGhl at #R$AB85 instead.
 @ $A9E6 label=Handler_SwitchPlayers_Write
   $A9E6,$03 Write this to *#R$AB7E.
   $A9E9,$01 Move the "2UP in play" flag into the carry flag.
-  $A9EA,$03 Return if player two is now active.
+  $A9EA,$03 Return if 2UP is now active.
   $A9ED,$01 Move the "1UP in play" flag into the carry flag instead.
   $A9EE,$01 Return.
 
@@ -938,9 +942,9 @@ D $A9EF Warns the active player that they're too slow, and how many more times
   $A9F2,$03 Call #R$A740.
 N $A9F5 Print "Trashman ".
   $A9F5,$09 Using #R$B081 print #R$ACFA at #N$4840 (screen buffer).
-  $A9FE,$05 Test whether player two is active.
+  $A9FE,$05 Test whether 2UP is active.
   $AA03,$03 Point #REGhl at #R$ACA6.
-  $AA06,$02 Jump to #R$AA0B if player one is active.
+  $AA06,$02 Jump to #R$AA0B if 1UP is active.
   $AA08,$03 Point #REGhl at #R$ACC7 instead.
 @ $AA0B label=Print_SlowWarning_Name
   $AA0B,$03 Call #R$B081.
@@ -1059,9 +1063,9 @@ N $AAEF Write the new entry.
 @ $AAEF label=Add_HighScore_Write
   $AAEF,$03 Point #REGde at the new entry (using the stack).
   $AAF2,$05 Set the "on High Score table" flag in *#R$AB8A.
-  $AAF7,$02 Test whether player two is active.
+  $AAF7,$02 Test whether 2UP is active.
   $AAF9,$03 Point #REGhl at #R$ACA6.
-  $AAFC,$02 Jump to #R$AB01 if player one is active.
+  $AAFC,$02 Jump to #R$AB01 if 1UP is active.
   $AAFE,$03 Point #REGhl at #R$ACC7 instead.
 @ $AB01 label=Add_HighScore_WriteName
   $AB01,$05 Copy the #N($0008,$04,$04) letters of the name.
@@ -1080,9 +1084,9 @@ N $AB18 Print "ACADEMY OF TRASHMEN DIPLOMA".
   $AB21,$08 Underline the title, using #R$A895 for #N$1B characters.
 N $AB29 Print "This is to certify that ".
   $AB29,$09 Using #R$B081 print #R$AF2A at #N$4860 (screen buffer).
-  $AB32,$05 Test whether player two is active.
+  $AB32,$05 Test whether 2UP is active.
   $AB37,$03 Point #REGhl at #R$ACA6.
-  $AB3A,$02 Jump to #R$AB3F if player one is active.
+  $AB3A,$02 Jump to #R$AB3F if 1UP is active.
   $AB3C,$03 Point #REGhl at #R$ACC7 instead.
 @ $AB3F label=Print_Diploma_Name
   $AB3F,$03 Call #R$B081.
@@ -1113,7 +1117,7 @@ g $AB7E Pointer To Active Player
 D $AB7E Points at the lives for whichever player is active, either #R$AB80 or
 . #R$AB85.
 W $AB7E,$02
-N $AB80 Player one. The level goes up in twos, and the score is stored with the
+N $AB80 1UP. The level goes up in twos, and the score is stored with the
 . lowest digits first.
 @ $AB80 label=1UP_Lives
   $AB80,$01 Lives.
@@ -1121,7 +1125,7 @@ N $AB80 Player one. The level goes up in twos, and the score is stored with the
   $AB81,$01 Level.
 @ $AB82 label=1UP_Score
   $AB82,$03 Score.
-N $AB85 Player two.
+N $AB85 2UP.
 @ $AB85 label=2UP_Lives
   $AB85,$01 Lives.
 @ $AB86 label=2UP_Level
@@ -1144,130 +1148,130 @@ D $AB8A #TABLE(default,centre,centre,centre,centre)
 t $AB8B Messaging: Selection Screen
 @ $AB8B label=Messaging_SelectControl
 D $AB8B Each string uses #N$80 as a terminator (bit 7 is set).
-  $AB8B,$20,$1F:$01 #FONT$E417,attr=$30,chars=0(Please select method of control)(select-01)
+  $AB8B,$20,$1F:$01 #FONT$E417,attr=$30,chars=$00(Please select method of control)(select-01)
 @ $ABAB label=Messaging_SelectKeyboard
-  $ABAB,$1D,$1C:$01 #FONT$E417,attr=$30,chars=0(1 : Keyboard ( cursor keys ))(select-02)
+  $ABAB,$1D,$1C:$01 #FONT$E417,attr=$30,chars=$00(1 : Keyboard ( cursor keys ))(select-02)
 @ $ABC8 label=Messaging_SelectKempston
-  $ABC8,$16,$15:$01 #FONT$E417,attr=$30,chars=0(2 : Kempston joystick)(select-03)
+  $ABC8,$16,$15:$01 #FONT$E417,attr=$30,chars=$00(2 : Kempston joystick)(select-03)
 @ $ABDE label=Messaging_SelectInterface2
-  $ABDE,$10,$0F:$01 #FONT$E417,attr=$30,chars=0(3 : Interface 2)(select-04)
+  $ABDE,$10,$0F:$01 #FONT$E417,attr=$30,chars=$00(3 : Interface 2)(select-04)
 @ $ABEE label=Messaging_SelectCursor
-  $ABEE,$1E,$1D:$01 #FONT$E417,attr=$30,chars=0(4 : Cursor key type joysticks)(select-05)
+  $ABEE,$1E,$1D:$01 #FONT$E417,attr=$30,chars=$00(4 : Cursor key type joysticks)(select-05)
 
 t $AC0C Messaging: Situation Vacant
 @ $AC0C label=Messaging_SituationVacant
-  $AC0C,$83,$10,$14,$14,$20,$20,$0A:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(SITUATION VACANT)(situation-vacant-1) }
-. { #FONT$E417,attr=$30,chars=0(                    )(situation-vacant-2) }
-. { #FONT$E417,attr=$30,chars=0(                    )(situation-vacant-2) }
-. { #FONT$E417,attr=$30,chars=0(Trashman required: must be alert)(situation-vacant-3) }
-. { #FONT$E417,attr=$30,chars=0(nimble footed, and able to  hold)(situation-vacant-4) }
-. { #FONT$E417,attr=$30,chars=0(his drink.)(situation-vacant-5) }
+  $AC0C,$83,$10,$14,$14,$20,$20,$0A:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(SITUATION VACANT)(situation-vacant-1) }
+. { #FONT$E417,attr=$30,chars=$00(                    )(situation-vacant-2) }
+. { #FONT$E417,attr=$30,chars=$00(                    )(situation-vacant-2) }
+. { #FONT$E417,attr=$30,chars=$00(Trashman required: must be alert)(situation-vacant-3) }
+. { #FONT$E417,attr=$30,chars=$00(nimble footed, and able to  hold)(situation-vacant-4) }
+. { #FONT$E417,attr=$30,chars=$00(his drink.)(situation-vacant-5) }
 . TABLE#
 
 t $AC8F Messaging: Enter Applicants Name
 @ $AC8F label=Messaging_EnterName1UP
-  $AC8F,$17 #FONT$E417,attr=$30,chars=0(Enter applicants name &#40;)(applicant-name)
+  $AC8F,$17 #FONT$E417,attr=$30,chars=$00(Enter applicants name &#40;)(applicant-name)
 @ $ACA6 label=Name_1UP
-  $ACA6,$08 Player one's name.
-  $ACAE,$02,$01:$01 #FONT$E417,attr=$30,chars=0(&#41;)(close-bracket)
+  $ACA6,$08 1UP's name.
+  $ACAE,$02,$01:$01 #FONT$E417,attr=$30,chars=$00(&#41;)(close-bracket)
 @ $ACB0 label=Messaging_EnterName2UP
-  $ACB0,$17 #FONT$E417,attr=$30,chars=0(Enter applicants name &#40;)(applicant-name)
+  $ACB0,$17 #FONT$E417,attr=$30,chars=$00(Enter applicants name &#40;)(applicant-name)
 @ $ACC7 label=Name_2UP
-  $ACC7,$08 Player two's name.
-  $ACCF,$02,$01:$01 #FONT$E417,attr=$30,chars=0(&#41;)(close-bracket)
+  $ACC7,$08 2UP's name.
+  $ACCF,$02,$01:$01 #FONT$E417,attr=$30,chars=$00(&#41;)(close-bracket)
 @ $ACD1 label=Messaging_AnyMoreApplicants
-  $ACD1,$21,$20:$01 #FONT$E417,attr=$30,chars=0(Any more applicants             )(more-applicants)
+  $ACD1,$21,$20:$01 #FONT$E417,attr=$30,chars=$00(Any more applicants             )(more-applicants)
 @ $ACF2 label=Messaging_No
-  $ACF2,$04,$03:$01 #FONT$E417,attr=$30,chars=0(NO )(no)
+  $ACF2,$04,$03:$01 #FONT$E417,attr=$30,chars=$00(NO )(no)
 @ $ACF6 label=Messaging_Yes
-  $ACF6,$04,$03:$01 #FONT$E417,attr=$30,chars=0(YES)(yes)
+  $ACF6,$04,$03:$01 #FONT$E417,attr=$30,chars=$00(YES)(yes)
 
 t $ACFA Messaging: Street Introduction
 @ $ACFA label=Messaging_Trashman
-  $ACFA,$0A,$09:$01 #FONT$E417,attr=$30,chars=0(Trashman )(trashman)
+  $ACFA,$0A,$09:$01 #FONT$E417,attr=$30,chars=$00(Trashman )(trashman)
 @ $AD04 label=Messaging_GoCollect
-  $AD04,$10,$0F:$01 #FONT$E417,attr=$30,chars=0( go and collect)(go-collect)
+  $AD04,$10,$0F:$01 #FONT$E417,attr=$30,chars=$00( go and collect)(go-collect)
 @ $AD14 label=Messaging_BinsFrom
-  $AD14,$0C,$0B:$01 #FONT$E417,attr=$30,chars=0( bins from )(bins-from)
+  $AD14,$0C,$0B:$01 #FONT$E417,attr=$30,chars=$00( bins from )(bins-from)
 
 t $AD20 Messaging: News Flash
 @ $AD20 label=Messaging_NewsFlash_Title
-  $AD20,$0B,$0A:$01 #FONT$E417,attr=$30,chars=0(NEWS FLASH)(news-flash)
+  $AD20,$0B,$0A:$01 #FONT$E417,attr=$30,chars=$00(NEWS FLASH)(news-flash)
 @ $AD2B label=Messaging_NewsFlash_TrashmanKilled
-  $AD2B,$14,$13:$01 #FONT$E417,attr=$30,chars=0(Trashman killed in )(trashman-killed)
+  $AD2B,$14,$13:$01 #FONT$E417,attr=$30,chars=$00(Trashman killed in )(trashman-killed)
 @ $AD3F label=Messaging_NewsFlash_Nominee
-  $AD3F,$21,$20:$01 #FONT$E417,attr=$30,chars=0(Nominee for TRASHMAN of the YEAR)(nominee)
+  $AD3F,$21,$20:$01 #FONT$E417,attr=$30,chars=$00(Nominee for TRASHMAN of the YEAR)(nominee)
 @ $AD60 label=Messaging_NewsFlash_FredScrunge
-  $AD60,$10,$0F:$01 #FONT$E417,attr=$30,chars=0(Fred Scrunge, &#40;)(fred-scrunge)
+  $AD60,$10,$0F:$01 #FONT$E417,attr=$30,chars=$00(Fred Scrunge, &#40;)(fred-scrunge)
 @ $AD70 label=Messaging_NewsFlash_Leaves
-  $AD70,$0A,$09:$01 #FONT$E417,attr=$30,chars=0(&#41;, leaves)(leaves)
+  $AD70,$0A,$09:$01 #FONT$E417,attr=$30,chars=$00(&#41;, leaves)(leaves)
 @ $AD7A label=Messaging_NewsFlash_Family
-  $AD7A,$1E,$1D:$01 #FONT$E417,attr=$30,chars=0(wife, 3 kids, and        pts.)(wife)
+  $AD7A,$1E,$1D:$01 #FONT$E417,attr=$30,chars=$00(wife, 3 kids, and        pts.)(wife)
 
 t $AD98 Messaging: Finished Street
 @ $AD98 label=Messaging_FinishedStreet_GoodDaysWork
-  $AD98,$21,$20:$01 #FONT$E417,attr=$30,chars=0( Good days work  there, Trashman)(good-days)
+  $AD98,$21,$20:$01 #FONT$E417,attr=$30,chars=$00( Good days work  there, Trashman)(good-days)
 @ $ADB9 label=Messaging_FinishedStreet_Tomorrow
-  $ADB9,$4E,$18,$20,$15:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(. Tomorrow we've another)(another-street-1) }
-. { #FONT$E417,attr=$30,chars=0(street for you.  Let's  see  how)(another-street-2) }
-. { #FONT$E417,attr=$30,chars=0(you fair on that one.)(another-street-3) }
+  $ADB9,$4E,$18,$20,$15:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(. Tomorrow we've another)(another-street-1) }
+. { #FONT$E417,attr=$30,chars=$00(street for you.  Let's  see  how)(another-street-2) }
+. { #FONT$E417,attr=$30,chars=$00(you fair on that one.)(another-street-3) }
 . TABLE#
 
 t $AE07 Messaging: Trashman Of The Year Nominations
 @ $AE07 label=Messaging_Nominations
-  $AE07,$21,$20:$01 #FONT$E417,attr=$30,chars=0(TRASHMAN OF THE YEAR NOMINATIONS)(nominations)
+  $AE07,$21,$20:$01 #FONT$E417,attr=$30,chars=$00(TRASHMAN OF THE YEAR NOMINATIONS)(nominations)
 @ $AE28 label=Messaging_Pts
-  $AE28,$06,$05:$01 #FONT$E417,attr=$30,chars=0( pts.)(pts)
+  $AE28,$06,$05:$01 #FONT$E417,attr=$30,chars=$00( pts.)(pts)
 N $AE2E Nothing uses these spaces.
-  $AE2E,$05,$04:$01 #FONT$E417,attr=$30,chars=0(    )(four-spaces)
+  $AE2E,$05,$04:$01 #FONT$E417,attr=$30,chars=$00(    )(four-spaces)
 
 t $AE33 Messaging: Slow Warning
 @ $AE33 label=Messaging_SlowWarning_TooSlow
-  $AE33,$3E,$0F,$20,$0E:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(, you're  slow.)(complaints-1) }
-. { #FONT$E417,attr=$30,chars=0(We've had complaints  about your)(complaints-2) }
-. { #FONT$E417,attr=$30,chars=0(activities in )(complaints-3) }
+  $AE33,$3E,$0F,$20,$0E:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(, you're  slow.)(complaints-1) }
+. { #FONT$E417,attr=$30,chars=$00(We've had complaints  about your)(complaints-2) }
+. { #FONT$E417,attr=$30,chars=$00(activities in )(complaints-3) }
 . TABLE#
 @ $AE71 label=Messaging_SlowWarning_More
-  $AE71,$18,$17:$01 #FONT$E417,attr=$30,chars=0( more and you're fired.)(more)
+  $AE71,$18,$17:$01 #FONT$E417,attr=$30,chars=$00( more and you're fired.)(more)
 
 t $AE89 Messaging: YOU'RE FIRED!
 @ $AE89 label=Messaging_Fired
-  $AE89,$0E,$0D:$01 #FONT$E417,attr=$30,chars=0(YOU'RE FIRED!)(fired)
+  $AE89,$0E,$0D:$01 #FONT$E417,attr=$30,chars=$00(YOU'RE FIRED!)(fired)
 
 t $AE97 Messaging: Trashman Of The Year
 @ $AE97 label=Messaging_TrashmanOfTheYear
-  $AE97,$55,$1A,$20,$1A:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(&#40; for  some  unaccountable)(trashman-of-the-year-1) }
-. { #FONT$E417,attr=$30,chars=0(reason, you have been  nominated)(trashman-of-the-year-2) }
-. { #FONT$E417,attr=$30,chars=0(for TRASHMAN OF THE YEAR &#41;)(trashman-of-the-year-3) }
+  $AE97,$55,$1A,$20,$1A:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(&#40; for  some  unaccountable)(trashman-of-the-year-1) }
+. { #FONT$E417,attr=$30,chars=$00(reason, you have been  nominated)(trashman-of-the-year-2) }
+. { #FONT$E417,attr=$30,chars=$00(for TRASHMAN OF THE YEAR &#41;)(trashman-of-the-year-3) }
 . TABLE#
 
 t $AEEC Messaging: Go! Take Your Pts With You
 @ $AEEC label=Messaging_Go
-  $AEEC,$11,$10:$01 #FONT$E417,attr=$30,chars=0( GO!  Take your )(go-1)
+  $AEEC,$11,$10:$01 #FONT$E417,attr=$30,chars=$00( GO!  Take your )(go-1)
 @ $AEFD label=Messaging_PtsWithYou
-  $AEFD,$11,$10:$01 #FONT$E417,attr=$30,chars=0( Pts  withyou.  )(go-2)
+  $AEFD,$11,$10:$01 #FONT$E417,attr=$30,chars=$00( Pts  withyou.  )(go-2)
 
 t $AF0E Messaging: Academy Of Trashmen Diploma
 @ $AF0E label=Messaging_TrashmenDiploma
-  $AF0E,$1C,$1B:$01 #FONT$E417,attr=$30,chars=0(ACADEMY OF TRASHMEN DIPLOMA)(diploma)
+  $AF0E,$1C,$1B:$01 #FONT$E417,attr=$30,chars=$00(ACADEMY OF TRASHMEN DIPLOMA)(diploma)
 
 t $AF2A Messaging: This Is To Certify
 @ $AF2A label=Messaging_Diploma_Certify
-  $AF2A,$19,$18:$01 #FONT$E417,attr=$30,chars=0(This is to certify that )(certify-line-1)
+  $AF2A,$19,$18:$01 #FONT$E417,attr=$30,chars=$00(This is to certify that )(certify-line-1)
 @ $AF43 label=Messaging_Diploma_Completed
-  $AF43,$20 #FONT$E417,attr=$30,chars=0(has    completed  a  course   in)(certify-line-2)
-  $AF63,$20 #FONT$E417,attr=$30,chars=0(TRASHMANSHIP , and may  go forth)(certify-line-3)
-  $AF83,$1B,$1A:$01 #FONT$E417,attr=$30,chars=0(to rid the world of trash.)(certify-line-4)
+  $AF43,$20 #FONT$E417,attr=$30,chars=$00(has    completed  a  course   in)(certify-line-2)
+  $AF63,$20 #FONT$E417,attr=$30,chars=$00(TRASHMANSHIP , and may  go forth)(certify-line-3)
+  $AF83,$1B,$1A:$01 #FONT$E417,attr=$30,chars=$00(to rid the world of trash.)(certify-line-4)
 @ $AF9E label=Messaging_Diploma_YourScore
-  $AF9E,$10,$0F:$01 #FONT$E417,attr=$30,chars=0(Your score was )(certify-line-5)
+  $AF9E,$10,$0F:$01 #FONT$E417,attr=$30,chars=$00(Your score was )(certify-line-5)
 @ $AFAE label=Messaging_Diploma_Nomination
-  $AFAE,$20 #FONT$E417,attr=$30,chars=0(Your  success  has  given you  a)(certify-line-6)
-  $AFCE,$20 #FONT$E417,attr=$30,chars=0(well earned  nomination  for the)(certify-line-7)
-  $AFEE,$1A,$19:$01 #FONT$E417,attr=$30,chars=0(    TRASHMAN OF THE YEAR.)(certify-line-8)
+  $AFAE,$20 #FONT$E417,attr=$30,chars=$00(Your  success  has  given you  a)(certify-line-6)
+  $AFCE,$20 #FONT$E417,attr=$30,chars=$00(well earned  nomination  for the)(certify-line-7)
+  $AFEE,$1A,$19:$01 #FONT$E417,attr=$30,chars=$00(    TRASHMAN OF THE YEAR.)(certify-line-8)
 
 g $B008 Game Over Flag
 @ $B008 label=GameOver_Flag
@@ -1284,27 +1288,27 @@ D $B008 A flag to indicate if the game is still in-play, or what the reason for
 
 t $B009 Messaging: Once
 @ $B009 label=Messaging_Once
-  $B009,$0A,$09:$01 #FONT$E417,attr=$30,chars=0(.    Once)(once)
+  $B009,$0A,$09:$01 #FONT$E417,attr=$30,chars=$00(.    Once)(once)
 
 t $B013 Messaging: Twice
 @ $B013 label=Messaging_Twice
-  $B013,$0B,$0A:$01 #FONT$E417,attr=$30,chars=0(.    Twice)(twice)
+  $B013,$0B,$0A:$01 #FONT$E417,attr=$30,chars=$00(.    Twice)(twice)
 
 t $B01E Messaging: Number Of Bins To Collect
 @ $B01E label=Messaging_Five
-  $B01E,$05,$04:$01 #FONT$E417,attr=$30,chars=0(five)(five)
+  $B01E,$05,$04:$01 #FONT$E417,attr=$30,chars=$00(five)(five)
 @ $B023 label=Messaging_Six
-  $B023,$04,$03:$01 #FONT$E417,attr=$30,chars=0(six)(six)
+  $B023,$04,$03:$01 #FONT$E417,attr=$30,chars=$00(six)(six)
 @ $B027 label=Messaging_Seven
-  $B027,$06,$05:$01 #FONT$E417,attr=$30,chars=0(seven)(seven)
+  $B027,$06,$05:$01 #FONT$E417,attr=$30,chars=$00(seven)(seven)
 @ $B02D label=Messaging_Eight
-  $B02D,$06,$05:$01 #FONT$E417,attr=$30,chars=0(eight)(eight)
+  $B02D,$06,$05:$01 #FONT$E417,attr=$30,chars=$00(eight)(eight)
 @ $B033 label=Messaging_Nine
-  $B033,$05,$04:$01 #FONT$E417,attr=$30,chars=0(nine)(nine)
+  $B033,$05,$04:$01 #FONT$E417,attr=$30,chars=$00(nine)(nine)
 @ $B038 label=Messaging_Ten
-  $B038,$04,$03:$01 #FONT$E417,attr=$30,chars=0(ten)(ten)
+  $B038,$04,$03:$01 #FONT$E417,attr=$30,chars=$00(ten)(ten)
 @ $B03C label=Messaging_Twelve
-  $B03C,$07,$06:$01 #FONT$E417,attr=$30,chars=0(twelve)(twelve)
+  $B03C,$07,$06:$01 #FONT$E417,attr=$30,chars=$00(twelve)(twelve)
 
 g $B043 High Score Table
 @ $B043 label=Table_HighScore
@@ -2318,6 +2322,9 @@ D $B724 Moves Trashman, and deals with everything which can happen to him as he
 . { #N($17), bit 4 | Carrying a full bin }
 . { #N($17), bit 5 | Injured }
 . { #N($18), bit 0 | Inside a house }
+. { #N($18), bit 4 | Walking on the grass }
+. { #N($18), bit 5 | The dog is passing through the gap }
+. { #N($18), bit 7 | Already erased, while he's inside a house }
 . TABLE#
 . The flags at #N$21 for each house are:
 . #TABLE(default,centre,centre)
@@ -2388,6 +2395,7 @@ N $B781 Is Trashman still drunk? If he is, then bits 0-1 of the counter decide
 N $B79F Trashman is sober.
 @ $B79F label=Trashman_Sober
   $B79F,$02 Reset the counter to #N$01.
+N $B7A1 The player has control, so see which way they want Trashman to go.
 @ $B7A1 label=Trashman_ReadControls
   $B7A1,$03 Call #R$B6BB.
   $B7A4,$03 Return if no direction is being pressed.
@@ -2417,6 +2425,7 @@ N $B7CB Trashman is outside. Once there's no bonus left to collect, make sure
   $B7DA,$01 Point #REGhl at the flags for this house.
   $B7DB,$04 Jump to #R$B7E1 if a bonus is available.
   $B7DF,$02 Set bit 3 to close the front door.
+N $B7E1 The front door is dealt with, so move on to Trashman himself.
 @ $B7E1 label=Trashman_FetchDirection
   $B7E1,$03 Fetch Trashman's current direction and flags.
 N $B7E4 Is Trashman already facing this way?
@@ -2505,6 +2514,8 @@ N $B881 Trashman is coming out from being hidden.
 @ $B881 label=Trashman_StepReappear
   $B881,$03 Call #R$B919.
   $B884,$02 Fetch the new position, but keep a copy on the stack.
+N $B886 Trashman can be seen, or is about to be. Check what's at the new
+. position before he moves there.
 @ $B886 label=Trashman_StepTestGarden
   $B886,$03 Call #R$B99F.
 N $B889 Trashman is definitely moving. If something had been in his way then the
@@ -3197,6 +3208,8 @@ N $BDDE Trashman is on the left side of the street.
 @ $BDDE label=Dog_TestLeftGarden
   $BDDE,$04 Jump to #R$BE4E if he isn't in the left garden (up to column
 . #N$09).
+N $BDE2 Trashman is in one of the gardens, but the dog leaves him alone if he's
+. already hurt.
 @ $BDE2 label=Dog_TestInjured
   $BDE2,$06 Jump to #R$BE4E if Trashman is already injured.
 N $BDE8 Chase Trashman! Set #REGc to his column and #REGb to his row.
@@ -3592,6 +3605,8 @@ N $C0A9 Only the bottom of the object is visible.
   $C0B1,$05 Subtract this from the full height to give the rows to skip.
   $C0B6,$06 Jump to #R$C0BD if the object is only one column wide.
   $C0BC,$01 Double this, as there are two tiles in each row.
+N $C0BD #REGa now holds the number of tiles to skip. The visible part of the
+. object starts on the top row of the playarea.
 @ $C0BD label=Place_StreetObject_TopRow
   $C0BD,$03 Set #REGbc to the number of tiles to skip.
   $C0C0,$03 Fetch the low byte of the object's attribute buffer address.
@@ -3692,6 +3707,7 @@ N $C15A It's the other way around for cars moving down the screen.
 @ $C15A label=Wrap_Traffic_Down
   $C15A,$01 Finish at *#R$C38C.
   $C15B,$02 Start again from #N$20.
+N $C15D #REGa is now where the car finishes, and #REGc is where it starts again.
 @ $C15D label=Wrap_Traffic_TestPosition
   $C15D,$04 Return if the car hasn't finished yet.
   $C161,$03 Move the car back to the start.
@@ -3788,31 +3804,31 @@ W $C1ED,$02 Up.
 
 t $C1EF Messaging: Bonus
 @ $C1EF label=Messaging_Bonus
-  $C1EF,$06,$05:$01 #FONT$E417,attr=$30,chars=0(Bonus)(bonus)
+  $C1EF,$06,$05:$01 #FONT$E417,attr=$30,chars=$00(Bonus)(bonus)
 
 t $C1F5 Messaging: Score
 @ $C1F5 label=Messaging_Score
-  $C1F5,$06,$05:$01 #FONT$E417,attr=$30,chars=0(Score)(score)
+  $C1F5,$06,$05:$01 #FONT$E417,attr=$30,chars=$00(Score)(score)
 
 t $C1FB Messaging: You have not collected all the bins
 @ $C1FB label=Messaging_NotAllTheBins
-  $C1FB,$26,$20,$05:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(You have not collected  all  the)(all-the-bins-1) }
-. { #FONT$E417,attr=$30,chars=0(bins.)(all-the-bins-2) }
+  $C1FB,$26,$20,$05:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(You have not collected  all  the)(all-the-bins-1) }
+. { #FONT$E417,attr=$30,chars=$00(bins.)(all-the-bins-2) }
 . TABLE#
 
 t $C221 Messaging: Ouch! Scat, before I bite YOUR leg orf
 @ $C221 label=Messaging_LegOrf
-  $C221,$29,$20,$08:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Ouch!  Scat, before I bite  YOUR)(leg-orf-1) }
-. { #FONT$E417,attr=$30,chars=0(leg orf.)(leg-orf-2) }
+  $C221,$29,$20,$08:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Ouch!  Scat, before I bite  YOUR)(leg-orf-1) }
+. { #FONT$E417,attr=$30,chars=$00(leg orf.)(leg-orf-2) }
 . TABLE#
 
 t $C24A Messaging: Ouch! Ge'orf the pavement you brat
 @ $C24A label=Messaging_Brat
-  $C24A,$26,$20,$05:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Ouch!    Ge'orf the pavement you)(brat-1) }
-. { #FONT$E417,attr=$30,chars=0(brat.)(brat-2) }
+  $C24A,$26,$20,$05:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Ouch!    Ge'orf the pavement you)(brat-1) }
+. { #FONT$E417,attr=$30,chars=$00(brat.)(brat-2) }
 . TABLE#
 
 g $C270 Number Of Bins String
@@ -3935,7 +3951,16 @@ D $C293 Four cars, the dustcart and two pavement bikes. Only the column is used
 . { #N$0C | Full height }
 . TABLE#
 N $C293 Object #N($01+(#PC-$C293)/$0D).
-  $C293,$0D
+  $C293,$01 Position.
+W $C294,$02 Screen buffer address.
+  $C296,$01 Visible height.
+  $C297,$01 Width.
+W $C298,$02 Attribute buffer address.
+  $C29A,$01 Direction and pixel offset.
+  $C29B,$01 Speed, in pixels.
+W $C29C,$02 Address of the graphics.
+  $C29E,$01 Position where it's gone off the top of the screen.
+  $C29F,$01 Full height.
 L $C293,$0D,$07
 
 g $C2EE Table: Parked Cars
@@ -3943,22 +3968,55 @@ g $C2EE Table: Parked Cars
 D $C2EE The cars which are parked along the street. These have the same layout
 . as the objects in #R$C293, but they never move.
 N $C2EE Object #N($01+(#PC-$C2EE)/$0D).
-  $C2EE,$0D
+  $C2EE,$01 Position.
+W $C2EF,$02 Screen buffer address.
+  $C2F1,$01 Visible height.
+  $C2F2,$01 Width.
+W $C2F3,$02 Attribute buffer address.
+  $C2F5,$01 Direction and pixel offset (not used).
+  $C2F6,$01 Speed (not used).
+W $C2F7,$02 Address of the graphics.
+  $C2F9,$01 Position where it's gone off the top of the screen.
+  $C2FA,$01 Full height.
 L $C2EE,$0D,$08
 
 g $C356 Previous Dog Drawing Data
 @ $C356 label=Dog_PreviousDrawingData
 D $C356 A copy of the first #N$07 bytes of #R$C35D from before the dog moved,
 . which is used to erase it.
-  $C356,$07
+  $C356,$01 Row.
+W $C357,$02 Screen buffer address.
+  $C359,$01 Height of the sprite.
+  $C35A,$01 Width of the sprite.
+W $C35B,$02 Attribute buffer address.
 
 g $C35D Dog Data
 @ $C35D label=Dog_Data
 D $C35D The current data for the dog. Together with #R$C356 this has the same
-. layout as #R$C36E, so offsets are counted from there. See #R$BD89 for what the
-. flags mean.
-  $C35D,$10
-  $C36D,$01 Flags.
+. layout as #R$C36E, so offsets are counted from #R$C356.
+  $C35D,$01 Row.
+@ $C35E label=Dog_ScreenBuffer
+W $C35E,$02 Screen buffer address.
+@ $C360 label=Dog_SpriteHeight
+  $C360,$01 Height of the sprite.
+@ $C361 label=Dog_SpriteWidth
+  $C361,$01 Width of the sprite.
+@ $C362 label=Dog_AttributeBuffer
+W $C362,$02 Attribute buffer address.
+@ $C364 label=Dog_SpriteGraphics
+W $C364,$02 Address of the sprite graphics.
+@ $C366 label=Dog_Position
+W $C366,$02 Position in #R$7840.
+@ $C368 label=Dog_Colour
+  $C368,$01 Colour.
+@ $C369 label=Dog_Direction
+  $C369,$01 Direction and flags (see #R$B724).
+@ $C36A label=Dog_AnimationTablePointer
+W $C36A,$02 Address of the animation table.
+@ $C36C label=Dog_SpriteColumnLength
+  $C36C,$01 Length of each column of the sprite, in bytes.
+@ $C36D label=Dog_Flags
+  $C36D,$01 Flags (see #R$BD89).
 
 g $C36E Player Data
 @ $C36E label=Player_Data
@@ -3966,7 +4024,11 @@ D $C36E Everything about Trashman. The routines which move him use #REGix to
 . point here, so the offsets in their comments are counted from this address.
 N $C36E A copy of the data at #R$C375 from before he moved, which is used to
 . erase him.
-  $C36E,$07
+  $C36E,$01 Row.
+W $C36F,$02 Screen buffer address.
+  $C371,$01 Height of the sprite.
+  $C372,$01 Width of the sprite.
+W $C373,$02 Attribute buffer address.
 N $C375 The current data.
 @ $C375 label=Player_Row
   $C375,$01 Row.
@@ -3996,6 +4058,8 @@ N $C386 #TABLE(default,centre,centre)
 . { =h Bit | =h Meaning }
 . { #N$00 | Inside a house }
 . { #N$04 | Walking on the grass }
+. { #N$05 | The dog is passing through the gap }
+. { #N$07 | Already erased, while he's inside a house }
 . TABLE#
 @ $C386 label=Player_HouseFlags
   $C386,$01
@@ -4046,7 +4110,23 @@ D $C38D The houses along the current street, starting with the empty space
 . { #N$09 | Flags (see #R$B724) }
 . { #N$0A-#N$0B | Position of the front door }
 . TABLE#
-  $C38D,$FA,$0C
+N $C38D Entry #N($01+(#PC-$C38D)/$0C).
+W $C38D,$02 Address of the picture.
+W $C38F,$02 Position of the bin.
+W $C391,$02 Address of the bin tile.
+W $C393,$02 Position of the gate.
+  $C395,$01 Row of the gap which the dog can use.
+  $C396,$01 Flags (see #R$B724).
+W $C397,$02 Position of the front door.
+L $C38D,$0C,$14
+N $C47D Copying a level to #R$C270 always moves #N$0217 bytes, which stops
+. partway through this entry. Even the longest street only has #N$10 of them.
+W $C47D,$02 Address of the picture.
+W $C47F,$02 Position of the bin.
+W $C481,$02 Address of the bin tile.
+W $C483,$02 Position of the gate.
+  $C485,$01 Row of the gap which the dog can use.
+  $C486,$01 Flags (see #R$B724).
 
 u $C487
 S $C487,$0E
@@ -4423,10 +4503,8 @@ D $CB96 The active player's score, which is stored in BCD with the lowest digits
 . TABLE#
   $CB96,$03,$01
 
-g $CB99 Inactive Player's Score
-@ $CB99 label=InactivePlayer_Score
-D $CB99 See #R$CB96 for explanation.
-  $CB99,$03,$01
+u $CB99
+B $CB99,$03,$01
 
 c $CB9C Play Sound Effects
 @ $CB9C label=Play_SoundEffects
@@ -4563,388 +4641,388 @@ L $CC3E,$08,$20
 
 t $CD3E Messaging: One for the road?
 @ $CD3E label=Messaging_OneForTheRoad
-  $CD3E,$18,$17:$01 #FONT$E417,attr=$30,chars=0(One for the road? (250))(one-for-the-road)
+  $CD3E,$18,$17:$01 #FONT$E417,attr=$30,chars=$00(One for the road? (250))(one-for-the-road)
 
 t $CD56 Messaging: You're supposed to empty the bin
 @ $CD56 label=Messaging_SupposedToEmptyTheBin
-  $CD56,$30,$20,$0F:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(You're supposed to empty the bin)(empty-the-bin-1) }
-. { #FONT$E417,attr=$30,chars=0(not the barrel.)(empty-the-bin-2) }
+  $CD56,$30,$20,$0F:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(You're supposed to empty the bin)(empty-the-bin-1) }
+. { #FONT$E417,attr=$30,chars=$00(not the barrel.)(empty-the-bin-2) }
 . TABLE#
 
 t $CD86 Messaging: Come in for a quick pint
 @ $CD86 label=Messaging_QuickPint
-  $CD86,$20,$1F:$01 #FONT$E417,attr=$30,chars=0(Come in for a quick pint. (230))(quick-pint)
+  $CD86,$20,$1F:$01 #FONT$E417,attr=$30,chars=$00(Come in for a quick pint. (230))(quick-pint)
 
 t $CDA6 Messaging: Well, milk's better for you
 @ $CDA6 label=Messaging_BetterForYou
-  $CDA6,$1D,$1C:$01 #FONT$E417,attr=$30,chars=0(Well, milk's better for you.)(milk)
+  $CDA6,$1D,$1C:$01 #FONT$E417,attr=$30,chars=$00(Well, milk's better for you.)(milk)
 
 t $CDC3 Messaging: Fancy a swift 'arf?
 @ $CDC3 label=Messaging_SwiftArf
-  $CDC3,$1A,$19:$01 #FONT$E417,attr=$30,chars=0(Fancy a swift 'arf? (270))(swift-arf)
+  $CDC3,$1A,$19:$01 #FONT$E417,attr=$30,chars=$00(Fancy a swift 'arf? (270))(swift-arf)
 
 t $CDDD Messaging: Last time I saw Trashman
 @ $CDDD label=Messaging_LastTimeISawTrashman
-  $CDDD,$3A,$20,$19:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Last time I saw Trashman 'e were)(saw-trashman-1) }
-. { #FONT$E417,attr=$30,chars=0(pi-eyed and wiv a sailor.)(saw-trashman-2) }
+  $CDDD,$3A,$20,$19:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Last time I saw Trashman 'e were)(saw-trashman-1) }
+. { #FONT$E417,attr=$30,chars=$00(pi-eyed and wiv a sailor.)(saw-trashman-2) }
 . TABLE#
 
 t $CE17 Messaging: Hic! *%&#'@ Hic!
 @ $CE17 label=Messaging_HicHic
-  $CE17,$11,$10:$01 #FONT$E417,attr=$30,chars=0(Hic! *%&#'@ Hic!)(hic)
+  $CE17,$11,$10:$01 #FONT$E417,attr=$30,chars=$00(Hic! *%&#'@ Hic!)(hic)
 
 t $CE28 Messaging: Would you like a Quick Byte?
 @ $CE28 label=Messaging_QuickByte
-  $CE28,$26,$20,$05:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Would you like a Quick Byte?    )(quick-byte-1) }
-. { #FONT$E417,attr=$30,chars=0((150))(quick-byte-2) }
+  $CE28,$26,$20,$05:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Would you like a Quick Byte?    )(quick-byte-1) }
+. { #FONT$E417,attr=$30,chars=$00((150))(quick-byte-2) }
 . TABLE#
 
 t $CE4E Messaging: Good grief!
 @ $CE4E label=Messaging_GoodGrief
-  $CE4E,$19,$18:$01 #FONT$E417,attr=$30,chars=0(Good grief! He liked it.)(good-grief)
+  $CE4E,$19,$18:$01 #FONT$E417,attr=$30,chars=$00(Good grief! He liked it.)(good-grief)
 
 t $CE67 Messaging: Come here, I've got something for you
 @ $CE67 label=Messaging_GotSomethingForYou
-  $CE67,$2F,$20,$0E:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Come  here,  I've got  something)(got-something-1) }
-. { #FONT$E417,attr=$30,chars=0(for you. (130))(got-something-2) }
+  $CE67,$2F,$20,$0E:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Come  here,  I've got  something)(got-something-1) }
+. { #FONT$E417,attr=$30,chars=$00(for you. (130))(got-something-2) }
 . TABLE#
 
 t $CE96 Messaging: I didn't mean you to eat it
 @ $CE96 label=Messaging_DidntMeanYouToEatIt
-  $CE96,$1D,$1C:$01 #FONT$E417,attr=$30,chars=0(I didn't mean you to eat it.)(eat-it)
+  $CE96,$1D,$1C:$01 #FONT$E417,attr=$30,chars=$00(I didn't mean you to eat it.)(eat-it)
 
 t $CEB3 Messaging: Trashman. Try today's special
 @ $CEB3 label=Messaging_TodaysSpecial
-  $CEB3,$38,$20,$17:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Trashman.  Try today's  special,)(todays-special-1) }
-. { #FONT$E417,attr=$30,chars=0(" Paradise Isle " (170))(todays-special-2) }
+  $CEB3,$38,$20,$17:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Trashman.  Try today's  special,)(todays-special-1) }
+. { #FONT$E417,attr=$30,chars=$00(" Paradise Isle " (170))(todays-special-2) }
 . TABLE#
 
 t $CEEB Messaging: But some like fried egg floating in a sea of grease
 @ $CEEB label=Messaging_FriedEgg
-  $CEEB,$34,$20,$13:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(But some like fried egg floating)(fried-egg-1) }
-. { #FONT$E417,attr=$30,chars=0(in a sea of grease.)(fried-egg-2) }
+  $CEEB,$34,$20,$13:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(But some like fried egg floating)(fried-egg-1) }
+. { #FONT$E417,attr=$30,chars=$00(in a sea of grease.)(fried-egg-2) }
 . TABLE#
 
 t $CF1F Messaging: Wolfing that lot down like that will slow you down
 @ $CF1F label=Messaging_WolfingThatLotDown
-  $CF1F,$3A,$20,$19:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Wolfing that lot  down like that)(wolfing-1) }
-. { #FONT$E417,attr=$30,chars=0(will slow you down, mate.)(wolfing-2) }
+  $CF1F,$3A,$20,$19:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Wolfing that lot  down like that)(wolfing-1) }
+. { #FONT$E417,attr=$30,chars=$00(will slow you down, mate.)(wolfing-2) }
 . TABLE#
 
 t $CF59 Messaging: Help! My pet llama's running amok upstairs
 @ $CF59 label=Messaging_LlamaRunningAmok
-  $CF59,$34,$20,$13:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Help!   My pet  llama's  running)(llama-1) }
-. { #FONT$E417,attr=$30,chars=0(amok upstairs. (80))(llama-2) }
+  $CF59,$34,$20,$13:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Help!   My pet  llama's  running)(llama-1) }
+. { #FONT$E417,attr=$30,chars=$00(amok upstairs. (80))(llama-2) }
 . TABLE#
 
 t $CF8D Messaging: That was an awesome experience
 @ $CF8D label=Messaging_AwesomeExperience
-  $CF8D,$20,$1F:$01 #FONT$E417,attr=$30,chars=0(That was an awesome experience.)(awesome-experience)
+  $CF8D,$20,$1F:$01 #FONT$E417,attr=$30,chars=$00(That was an awesome experience.)(awesome-experience)
 
 t $CFAD Messaging: Want a tip?
 @ $CFAD label=Messaging_WantATip
-  $CFAD,$11,$10:$01 #FONT$E417,attr=$30,chars=0(Want a tip? (45))(tip)
+  $CFAD,$11,$10:$01 #FONT$E417,attr=$30,chars=$00(Want a tip? (45))(tip)
 
 t $CFBE Messaging: Keep off the grass
 @ $CFBE label=Messaging_KeepOffTheGrass
-  $CFBE,$3B,$20,$1A:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Keep off the  grass.  I've taken)(keep-off-the-grass-1) }
-. { #FONT$E417,attr=$30,chars=0(the bover to use my hover.)(keep-off-the-grass-2) }
+  $CFBE,$3B,$20,$1A:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Keep off the  grass.  I've taken)(keep-off-the-grass-1) }
+. { #FONT$E417,attr=$30,chars=$00(the bover to use my hover.)(keep-off-the-grass-2) }
 . TABLE#
 
 t $CFF9 Messaging: Want a quick game of Scrabble?
 @ $CFF9 label=Messaging_GameOfScrabble
-  $CFF9,$26,$20,$05:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Want a quick  game of  Scrabble?)(scrabble-1) }
-. { #FONT$E417,attr=$30,chars=0((100))(scrabble-2) }
+  $CFF9,$26,$20,$05:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Want a quick  game of  Scrabble?)(scrabble-1) }
+. { #FONT$E417,attr=$30,chars=$00((100))(scrabble-2) }
 . TABLE#
 
 t $D01F Messaging: O.K. I give in. TRASHMAN is a proper name
 @ $D01F label=Messaging_ProperName
-  $D01F,$2D,$20,$0C:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(O.K.   I give in.  TRASHMAN is a)(give-in-1) }
-. { #FONT$E417,attr=$30,chars=0(proper name.)(give-in-2) }
+  $D01F,$2D,$20,$0C:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(O.K.   I give in.  TRASHMAN is a)(give-in-1) }
+. { #FONT$E417,attr=$30,chars=$00(proper name.)(give-in-2) }
 . TABLE#
 
 t $D04C Messaging: Could you look at my T.V.?
 @ $D04C label=Messaging_LookAtMyTV
-  $D04C,$20,$1F:$01 #FONT$E417,attr=$30,chars=0(Could you look at my T.V.? (50))(tv)
+  $D04C,$20,$1F:$01 #FONT$E417,attr=$30,chars=$00(Could you look at my T.V.? (50))(tv)
 
 t $D06C Messaging: I meant mend it, not watch it
 @ $D06C label=Messaging_MeantMendIt
-  $D06C,$1F,$1E:$01 #FONT$E417,attr=$30,chars=0(I meant mend it, not watch it.)(mend-it)
+  $D06C,$1F,$1E:$01 #FONT$E417,attr=$30,chars=$00(I meant mend it, not watch it.)(mend-it)
 
 t $D08B Messaging: Take this thing away. My son is obsessed with it
 @ $D08B label=Messaging_TakeThisThingAway
-  $D08B,$37,$20,$16:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Take this thing away.  My son is)(take-away-1) }
-. { #FONT$E417,attr=$30,chars=0(obsessed with it. (50))(take-away-2) }
+  $D08B,$37,$20,$16:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Take this thing away.  My son is)(take-away-1) }
+. { #FONT$E417,attr=$30,chars=$00(obsessed with it. (50))(take-away-2) }
 . TABLE#
 
 t $D0C2 Messaging: No one will ever believe I've picked up a Spectrum
 @ $D0C2 label=Messaging_PickedUpASpectrum
-  $D0C2,$36,$20,$15:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(No one  will ever  believe  I've)(believe-1) }
-. { #FONT$E417,attr=$30,chars=0(picked up a Spectrum.)(believe-2) }
+  $D0C2,$36,$20,$15:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(No one  will ever  believe  I've)(believe-1) }
+. { #FONT$E417,attr=$30,chars=$00(picked up a Spectrum.)(believe-2) }
 . TABLE#
 
 t $D0F8 Messaging: D'you want a quick game of Space Invaders?
 @ $D0F8 label=Messaging_GameOfSpaceInvaders
-  $D0F8,$2F,$20,$0E:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(D'you want a quick game of Space)(quick-game-1) }
-. { #FONT$E417,attr=$30,chars=0(Invaders? (70))(quick-game-2) }
+  $D0F8,$2F,$20,$0E:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(D'you want a quick game of Space)(quick-game-1) }
+. { #FONT$E417,attr=$30,chars=$00(Invaders? (70))(quick-game-2) }
 . TABLE#
 
 t $D127 Messaging: Get out! Zapping the cat is not part of the game
 @ $D127 label=Messaging_ZappingTheCat
-  $D127,$32,$20,$11:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Get out!  Zapping the cat is not)(get-out-1) }
-. { #FONT$E417,attr=$30,chars=0(part of the game.)(get-out-2) }
+  $D127,$32,$20,$11:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Get out!  Zapping the cat is not)(get-out-1) }
+. { #FONT$E417,attr=$30,chars=$00(part of the game.)(get-out-2) }
 . TABLE#
 
 t $D159 Messaging: Can you help with an anagram? It's I, ENIGMA
 @ $D159 label=Messaging_HelpWithAnAnagram
-  $D159,$36,$20,$15:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Can you  help with  an  anagram?)(anagram-1) }
-. { #FONT$E417,attr=$30,chars=0(It's  I, ENIGMA. (55))(anagram-2) }
+  $D159,$36,$20,$15:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Can you  help with  an  anagram?)(anagram-1) }
+. { #FONT$E417,attr=$30,chars=$00(It's  I, ENIGMA. (55))(anagram-2) }
 . TABLE#
 
 t $D18F Messaging: I'm no good at anagrams. I can't even imagine the answer
 @ $D18F label=Messaging_NoGoodAtAnagrams
-  $D18F,$39,$20,$18:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(I'm no good at anagrams. I can't)(no-good-anagrams-1) }
-. { #FONT$E417,attr=$30,chars=0(even imagine the answer.)(no-good-anagrams-2) }
+  $D18F,$39,$20,$18:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(I'm no good at anagrams. I can't)(no-good-anagrams-1) }
+. { #FONT$E417,attr=$30,chars=$00(even imagine the answer.)(no-good-anagrams-2) }
 . TABLE#
 
 t $D1C8 Messaging: Could you have a look at my COMMODORE 64?
 @ $D1C8 label=Messaging_LookAtMyCommodore64
-  $D1C8,$33,$20,$12:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Could  you  have  a look  at  my)(look-at-my-1) }
-. { #FONT$E417,attr=$30,chars=0(COMMODORE 64? (95))(look-at-my-2) }
+  $D1C8,$33,$20,$12:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Could  you  have  a look  at  my)(look-at-my-1) }
+. { #FONT$E417,attr=$30,chars=$00(COMMODORE 64? (95))(look-at-my-2) }
 . TABLE#
 
 t $D1FB Messaging: Sorry, but I think the elephant got there first
 @ $D1FB label=Messaging_ElephantGotThereFirst
-  $D1FB,$31,$20,$10:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Sorry, but I think the  elephant)(elephant-1) }
-. { #FONT$E417,attr=$30,chars=0(got there first.)(elephant-2) }
+  $D1FB,$31,$20,$10:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Sorry, but I think the  elephant)(elephant-1) }
+. { #FONT$E417,attr=$30,chars=$00(got there first.)(elephant-2) }
 . TABLE#
 
 t $D22C Messaging: Do you want a copy of 3D Monster Maze?
 @ $D22C label=Messaging_CopyOf3DMonsterMaze
-  $D22C,$2B,$20,$0A:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Do you want a copy of 3D Monster)(monster-1) }
-. { #FONT$E417,attr=$30,chars=0(Maze? (55))(monster-2) }
+  $D22C,$2B,$20,$0A:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Do you want a copy of 3D Monster)(monster-1) }
+. { #FONT$E417,attr=$30,chars=$00(Maze? (55))(monster-2) }
 . TABLE#
 
 t $D257 Messaging: What on earth did you expect? An original!
 @ $D257 label=Messaging_ExpectAnOriginal
-  $D257,$2D,$20,$0C:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(What  on earth  did you  expect?)(earth-1) }
-. { #FONT$E417,attr=$30,chars=0(An original!)(earth-2) }
+  $D257,$2D,$20,$0C:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(What  on earth  did you  expect?)(earth-1) }
+. { #FONT$E417,attr=$30,chars=$00(An original!)(earth-2) }
 . TABLE#
 
 t $D284 Messaging: Come and see our new puppy
 @ $D284 label=Messaging_NewPuppy
-  $D284,$25,$20,$04:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Come  and  see  our  new   puppy)(puppy-1) }
-. { #FONT$E417,attr=$30,chars=0((70))(puppy-2) }
+  $D284,$25,$20,$04:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Come  and  see  our  new   puppy)(puppy-1) }
+. { #FONT$E417,attr=$30,chars=$00((70))(puppy-2) }
 . TABLE#
 
 t $D2A9 Messaging: We had our old dog put down when the last Trashman bit him
 @ $D2A9 label=Messaging_OldDogPutDown
-  $D2A9,$3B,$20,$1A:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(We had our old dog put down when)(put-down-1) }
-. { #FONT$E417,attr=$30,chars=0(the last Trashman bit him.)(put-down-2) }
+  $D2A9,$3B,$20,$1A:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(We had our old dog put down when)(put-down-1) }
+. { #FONT$E417,attr=$30,chars=$00(the last Trashman bit him.)(put-down-2) }
 . TABLE#
 
 t $D2E4 Messaging: Do you think I'm a megalomaniac?
 @ $D2E4 label=Messaging_Megalomaniac
-  $D2E4,$25,$20,$04:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Do you think I'm a megalomaniac?)(megalomaniac-1) }
-. { #FONT$E417,attr=$30,chars=0((50))(megalomaniac-2) }
+  $D2E4,$25,$20,$04:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Do you think I'm a megalomaniac?)(megalomaniac-1) }
+. { #FONT$E417,attr=$30,chars=$00((50))(megalomaniac-2) }
 . TABLE#
 
 t $D309 Messaging: Just give me a ZX81, and I'll control the world
 @ $D309 label=Messaging_ControlTheWorld
-  $D309,$33,$20,$12:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Just  give  me a  ZX81, and I'll)(zx81-1) }
-. { #FONT$E417,attr=$30,chars=0(control the world.)(zx81-2) }
+  $D309,$33,$20,$12:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Just  give  me a  ZX81, and I'll)(zx81-1) }
+. { #FONT$E417,attr=$30,chars=$00(control the world.)(zx81-2) }
 . TABLE#
 
 t $D33C Messaging: Do you want to play some games on my Spectrum?
 @ $D33C label=Messaging_PlayGamesOnMySpectrum
-  $D33C,$35,$20,$14:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Do you want to  play some  games)(play-games-1) }
-. { #FONT$E417,attr=$30,chars=0(on my Spectrum? (95))(play-games-2) }
+  $D33C,$35,$20,$14:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Do you want to  play some  games)(play-games-1) }
+. { #FONT$E417,attr=$30,chars=$00(on my Spectrum? (95))(play-games-2) }
 . TABLE#
 
 t $D371 Messaging: That game was Virgin on the impossible !!!!
 @ $D371 label=Messaging_VirginOnTheImpossible
-  $D371,$30,$20,$0F:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(That  game  was  Virgin  on  the)(virgin-1) }
-. { #FONT$E417,attr=$30,chars=0(impossible !!!!)(virgin-2) }
+  $D371,$30,$20,$0F:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(That  game  was  Virgin  on  the)(virgin-1) }
+. { #FONT$E417,attr=$30,chars=$00(impossible !!!!)(virgin-2) }
 . TABLE#
 
 t $D3A1 Messaging: Have you seen that delinquent son of mine?
 @ $D3A1 label=Messaging_DelinquentSon
-  $D3A1,$32,$20,$11:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Have you  seen  that  delinquent)(delinquent-1) }
-. { #FONT$E417,attr=$30,chars=0(son of mine? (55))(delinquent-2) }
+  $D3A1,$32,$20,$11:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Have you  seen  that  delinquent)(delinquent-1) }
+. { #FONT$E417,attr=$30,chars=$00(son of mine? (55))(delinquent-2) }
 . TABLE#
 
 t $D3D3 Messaging: Yes,you're right. You could call him a Maniac Minor
 @ $D3D3 label=Messaging_ManiacMinor
-  $D3D3,$34,$20,$13:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Yes,you're right. You could call)(right-1) }
-. { #FONT$E417,attr=$30,chars=0(him a Maniac Minor.)(right-2) }
+  $D3D3,$34,$20,$13:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Yes,you're right. You could call)(right-1) }
+. { #FONT$E417,attr=$30,chars=$00(him a Maniac Minor.)(right-2) }
 . TABLE#
 
 t $D407 Messaging: Come and look at my Spectrum with 4 megabyte memory
 @ $D407 label=Messaging_FourMegabyteMemory
-  $D407,$3D,$20,$1C:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Come  and look  at  my  Spectrum)(spectrum-1) }
-. { #FONT$E417,attr=$30,chars=0(with 4 megabyte memory. (60))(spectrum-2) }
+  $D407,$3D,$20,$1C:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Come  and look  at  my  Spectrum)(spectrum-1) }
+. { #FONT$E417,attr=$30,chars=$00(with 4 megabyte memory. (60))(spectrum-2) }
 . TABLE#
 
 t $D444 Messaging: Only trouble is, I've forgotten what I wanted it for
 @ $D444 label=Messaging_ForgottenWhatFor
-  $D444,$36,$20,$15:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Only trouble is,  I've forgotten)(forgotten-1) }
-. { #FONT$E417,attr=$30,chars=0(what I wanted it for.)(forgotten-2) }
+  $D444,$36,$20,$15:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Only trouble is,  I've forgotten)(forgotten-1) }
+. { #FONT$E417,attr=$30,chars=$00(what I wanted it for.)(forgotten-2) }
 . TABLE#
 
 t $D47A Messaging: Help!! The curtains are on fire!
 @ $D47A label=Messaging_CurtainsOnFire
-  $D47A,$25,$20,$04:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Help!! The curtains are on fire!)(curtains-1) }
-. { #FONT$E417,attr=$30,chars=0((75))(curtains-2) }
+  $D47A,$25,$20,$04:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Help!! The curtains are on fire!)(curtains-1) }
+. { #FONT$E417,attr=$30,chars=$00((75))(curtains-2) }
 . TABLE#
 
 t $D49F Messaging: A tongue of flame came out of my Dragon
 @ $D49F label=Messaging_TongueOfFlame
-  $D49F,$28,$20,$07:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(A tongue of flame came out of my)(tongue-1) }
-. { #FONT$E417,attr=$30,chars=0(Dragon.)(tongue-2) }
+  $D49F,$28,$20,$07:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(A tongue of flame came out of my)(tongue-1) }
+. { #FONT$E417,attr=$30,chars=$00(Dragon.)(tongue-2) }
 . TABLE#
 
 t $D4C7 Messaging: Oh dear, what shall I do? My husband's been taken away
 @ $D4C7 label=Messaging_HusbandTakenAway
-  $D4C7,$3F,$20,$1E:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Oh  dear,  what shall  I do?  My)(shall-i-do-1) }
-. { #FONT$E417,attr=$30,chars=0(husband's been taken away.(75))(shall-i-do-2) }
+  $D4C7,$3F,$20,$1E:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Oh  dear,  what shall  I do?  My)(shall-i-do-1) }
+. { #FONT$E417,attr=$30,chars=$00(husband's been taken away.(75))(shall-i-do-2) }
 . TABLE#
 
 t $D506 Messaging: He was a Schizoid
 @ $D506 label=Messaging_Schizoid
-  $D506,$13,$12:$01 #FONT$E417,attr=$30,chars=0(He was a Schizoid.)(schizoid)
+  $D506,$13,$12:$01 #FONT$E417,attr=$30,chars=$00(He was a Schizoid.)(schizoid)
 
 t $D519 Messaging: Do you want a tip?
 @ $D519 label=Messaging_DoYouWantATip
-  $D519,$18,$17:$01 #FONT$E417,attr=$30,chars=0(Do you want a tip? (50))(want-tip)
+  $D519,$18,$17:$01 #FONT$E417,attr=$30,chars=$00(Do you want a tip? (50))(want-tip)
 
 t $D531 Messaging: That's got Trashman worried. I'm his tax inspector
 @ $D531 label=Messaging_TaxInspector
-  $D531,$33,$20,$12:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(That's got Trashman worried. I'm)(worried-1) }
-. { #FONT$E417,attr=$30,chars=0(his tax inspector.)(worried-2) }
+  $D531,$33,$20,$12:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(That's got Trashman worried. I'm)(worried-1) }
+. { #FONT$E417,attr=$30,chars=$00(his tax inspector.)(worried-2) }
 . TABLE#
 
 t $D564 Messaging: Give us a hand mate
 @ $D564 label=Messaging_GiveUsAHand
-  $D564,$1A,$19:$01 #FONT$E417,attr=$30,chars=0(Give us a hand mate. (60))(hand)
+  $D564,$1A,$19:$01 #FONT$E417,attr=$30,chars=$00(Give us a hand mate. (60))(hand)
 
 t $D57E Messaging: That was NOT funny. Applauding while everything collapsed
 @ $D57E label=Messaging_NotFunny
-  $D57E,$3C,$20,$1B:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(That  was NOT funny.  Applauding)(not-funny-1) }
-. { #FONT$E417,attr=$30,chars=0(while everything collapsed.)(not-funny-2) }
+  $D57E,$3C,$20,$1B:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(That  was NOT funny.  Applauding)(not-funny-1) }
+. { #FONT$E417,attr=$30,chars=$00(while everything collapsed.)(not-funny-2) }
 . TABLE#
 
 t $D5BA Messaging: Please help find my little doggy woggy
 @ $D5BA label=Messaging_LittleDoggyWoggy
-  $D5BA,$2C,$20,$0B:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Please help find my little doggy)(doggy-1) }
-. { #FONT$E417,attr=$30,chars=0(woggy. (65))(doggy-2) }
+  $D5BA,$2C,$20,$0B:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Please help find my little doggy)(doggy-1) }
+. { #FONT$E417,attr=$30,chars=$00(woggy. (65))(doggy-2) }
 . TABLE#
 
 t $D5E6 Messaging: You've been a great help. At least I know where he's been
 @ $D5E6 label=Messaging_GreatHelp
-  $D5E6,$3E,$20,$1D:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(You've  been  a great  help.  At)(great-help-1) }
-. { #FONT$E417,attr=$30,chars=0(least I know where he's been.)(great-help-2) }
+  $D5E6,$3E,$20,$1D:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(You've  been  a great  help.  At)(great-help-1) }
+. { #FONT$E417,attr=$30,chars=$00(least I know where he's been.)(great-help-2) }
 . TABLE#
 
 t $D624 Messaging: Are you the chimney sweep?
 @ $D624 label=Messaging_ChimneySweep
-  $D624,$20,$1F:$01 #FONT$E417,attr=$30,chars=0(Are you the chimney sweep? (80))(chimney-sweep)
+  $D624,$20,$1F:$01 #FONT$E417,attr=$30,chars=$00(Are you the chimney sweep? (80))(chimney-sweep)
 
 t $D644 Messaging: Sorry, but you must admit you do have the same complexion
 @ $D644 label=Messaging_SameComplexion
-  $D644,$3A,$20,$19:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Sorry, but you must admit you do)(admit-1) }
-. { #FONT$E417,attr=$30,chars=0(have the same complexion.)(admit-2) }
+  $D644,$3A,$20,$19:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Sorry, but you must admit you do)(admit-1) }
+. { #FONT$E417,attr=$30,chars=$00(have the same complexion.)(admit-2) }
 . TABLE#
 
 t $D67E Messaging: Hallo Trashman. Your move this week, I think?
 @ $D67E label=Messaging_YourMoveThisWeek
-  $D67E,$34,$20,$13:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Hallo Trashman.  Your move  this)(hallo-1) }
-. { #FONT$E417,attr=$30,chars=0(week, I think? (65))(hallo-2) }
+  $D67E,$34,$20,$13:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Hallo Trashman.  Your move  this)(hallo-1) }
+. { #FONT$E417,attr=$30,chars=$00(week, I think? (65))(hallo-2) }
 . TABLE#
 
 t $D6B2 Messaging: You know, it might be quicker playing chess with a computer
 @ $D6B2 label=Messaging_ChessWithAComputer
-  $D6B2,$3F,$20,$1E:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(You know,  it  might be  quicker)(quicker-1) }
-. { #FONT$E417,attr=$30,chars=0(playing chess with a computer.)(quicker-2) }
+  $D6B2,$3F,$20,$1E:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(You know,  it  might be  quicker)(quicker-1) }
+. { #FONT$E417,attr=$30,chars=$00(playing chess with a computer.)(quicker-2) }
 . TABLE#
 
 t $D6F1 Messaging: Come and see the computer my Auntie gave me
 @ $D6F1 label=Messaging_ComputerFromAuntie
-  $D6F1,$35,$20,$14:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Come  and  see the  computer  my)(computer-1) }
-. { #FONT$E417,attr=$30,chars=0(Auntie gave me. (45))(computer-2) }
+  $D6F1,$35,$20,$14:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Come  and  see the  computer  my)(computer-1) }
+. { #FONT$E417,attr=$30,chars=$00(Auntie gave me. (45))(computer-2) }
 . TABLE#
 
 t $D726 Messaging: Oh good! I thought I might need a licence for it
 @ $D726 label=Messaging_NeedALicence
-  $D726,$32,$20,$11:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Oh good!  I thought I might need)(oh-good-1) }
-. { #FONT$E417,attr=$30,chars=0(a licence for it.)(oh-good-2) }
+  $D726,$32,$20,$11:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Oh good!  I thought I might need)(oh-good-1) }
+. { #FONT$E417,attr=$30,chars=$00(a licence for it.)(oh-good-2) }
 . TABLE#
 
 t $D758 Messaging: Hey, Bilbo, help me solve this adventure
 @ $D758 label=Messaging_SolveThisAdventure
-  $D758,$31,$20,$10:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Hey, Bilbo,  help me  solve this)(bilbo-1) }
-. { #FONT$E417,attr=$30,chars=0(adventure. (100))(bilbo-2) }
+  $D758,$31,$20,$10:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Hey, Bilbo,  help me  solve this)(bilbo-1) }
+. { #FONT$E417,attr=$30,chars=$00(adventure. (100))(bilbo-2) }
 . TABLE#
 
 t $D789 Messaging: You're no help. HOPPIT!
 @ $D789 label=Messaging_NoHelp
-  $D789,$18,$17:$01 #FONT$E417,attr=$30,chars=0(You're no help. HOPPIT!)(no-help)
+  $D789,$18,$17:$01 #FONT$E417,attr=$30,chars=$00(You're no help. HOPPIT!)(no-help)
 
 t $D7A1 Messaging: Help me! Sophie's drowning. Can you revive her?
 @ $D7A1 label=Messaging_SophiesDrowning
-  $D7A1,$35,$20,$14:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(Help  me! Sophie's drowning. Can)(drowning-1) }
-. { #FONT$E417,attr=$30,chars=0(you revive her? (85))(drowning-2) }
+  $D7A1,$35,$20,$14:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(Help  me! Sophie's drowning. Can)(drowning-1) }
+. { #FONT$E417,attr=$30,chars=$00(you revive her? (85))(drowning-2) }
 . TABLE#
 
 t $D7D6 Messaging: If you hadn't laughed, the gold-fish might still be alive
 @ $D7D6 label=Messaging_GoldFishStillAlive
-  $D7D6,$3B,$20,$1A:$01 #TABLE(default)
-. { #FONT$E417,attr=$30,chars=0(If you hadn't laughed, the gold-)(laughed-1) }
-. { #FONT$E417,attr=$30,chars=0(fish might still be alive.)(laughed-2) }
+  $D7D6,$3B,$20,$1A:$01 #TABLE(default,centre)
+. { #FONT$E417,attr=$30,chars=$00(If you hadn't laughed, the gold-)(laughed-1) }
+. { #FONT$E417,attr=$30,chars=$00(fish might still be alive.)(laughed-2) }
 . TABLE#
 
 t $D811 Messaging: Blank
@@ -4965,10 +5043,10 @@ W $D81E,$02 Dustcart waiting time.
 W $D820,$02 Dustcart wait counter.
   $D822,$01 First stop for the dustcart.
 T $D823,$0E,$0D:$01 Street name:
-. #FONT$E417,attr=$30,chars=0(Montague Road)(montague-road)
+. #FONT$E417,attr=$30,chars=$00(Montague Road)(montague-road)
   $D831,$02,$01 Trashman's movement delay.
   $D833,$03,$01 Slowdown and drunk counters.
-N $D836 #MAP((#PC-$D836)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
+N $D836 #MAP((#PC-$D836)/$0D)(Car,$04:Dustcart,$05:Bike,$06:Bike) (see #R$C293).
   $D836,$01 Position: #ROW(#PC).
 W $D837,$02 Screen buffer address (column #N(#PEEK(#PC)&$1F)).
   $D839,$01 Visible height: #N(#PEEK(#PC)).
@@ -5049,7 +5127,7 @@ W $D934,$02 Bin tile: #BIN(#PC)
 W $D936,$02 Gate: #POSITION(#PC).
   $D938,$01 Row of the gap for the dog: #N(#PEEK(#PC)&$1F).
   $D939,$01 Flags:
-. #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
+. #MAP(#PEEK(#PC))(unknown,$00:none,$20:there's a dog,$C0:no bin to collect).
 W $D93A,$02 Front door: #POSITION(#PC).
 L $D930,$0C,$0A,$02
 
@@ -5067,10 +5145,10 @@ W $D9B3,$02 Dustcart waiting time.
 W $D9B5,$02 Dustcart wait counter.
   $D9B7,$01 First stop for the dustcart.
 T $D9B8,$0E,$0D:$01 Street name:
-. #FONT$E417,attr=$30,chars=0(Pulteney Road)(pulteney-road)
+. #FONT$E417,attr=$30,chars=$00(Pulteney Road)(pulteney-road)
   $D9C6,$02,$01 Trashman's movement delay.
   $D9C8,$03,$01 Slowdown and drunk counters.
-N $D9CB #MAP((#PC-$D9CB)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
+N $D9CB #MAP((#PC-$D9CB)/$0D)(Car,$04:Dustcart,$05:Bike,$06:Bike) (see #R$C293).
   $D9CB,$01 Position: #ROW(#PC).
 W $D9CC,$02 Screen buffer address (column #N(#PEEK(#PC)&$1F)).
   $D9CE,$01 Visible height: #N(#PEEK(#PC)).
@@ -5154,7 +5232,7 @@ W $DAC9,$02 Bin tile: #BIN(#PC)
 W $DACB,$02 Gate: #POSITION(#PC).
   $DACD,$01 Row of the gap for the dog: #N(#PEEK(#PC)&$1F).
   $DACE,$01 Flags:
-. #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
+. #MAP(#PEEK(#PC))(unknown,$00:none,$20:there's a dog,$C0:no bin to collect).
 W $DACF,$02 Front door: #POSITION(#PC).
 L $DAC5,$0C,$0C,$02
 
@@ -5172,10 +5250,10 @@ W $DB60,$02 Dustcart waiting time.
 W $DB62,$02 Dustcart wait counter.
   $DB64,$01 First stop for the dustcart.
 T $DB65,$0E,$0D:$01 Street name:
-. #FONT$E417,attr=$30,chars=0( Grove Street)(grove-street)
+. #FONT$E417,attr=$30,chars=$00( Grove Street)(grove-street)
   $DB73,$02,$01 Trashman's movement delay.
   $DB75,$03,$01 Slowdown and drunk counters.
-N $DB78 #MAP((#PC-$DB78)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
+N $DB78 #MAP((#PC-$DB78)/$0D)(Car,$04:Dustcart,$05:Bike,$06:Bike) (see #R$C293).
   $DB78,$01 Position: #ROW(#PC).
 W $DB79,$02 Screen buffer address (column #N(#PEEK(#PC)&$1F)).
   $DB7B,$01 Visible height: #N(#PEEK(#PC)).
@@ -5256,7 +5334,7 @@ W $DC76,$02 Bin tile: #BIN(#PC)
 W $DC78,$02 Gate: #POSITION(#PC).
   $DC7A,$01 Row of the gap for the dog: #N(#PEEK(#PC)&$1F).
   $DC7B,$01 Flags:
-. #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
+. #MAP(#PEEK(#PC))(unknown,$00:none,$20:there's a dog,$C0:no bin to collect).
 W $DC7C,$02 Front door: #POSITION(#PC).
 L $DC72,$0C,$0C,$02
 
@@ -5274,10 +5352,10 @@ W $DD0D,$02 Dustcart waiting time.
 W $DD0F,$02 Dustcart wait counter.
   $DD11,$01 First stop for the dustcart.
 T $DD12,$0E,$0D:$01 Street name:
-. #FONT$E417,attr=$30,chars=0(Lyncombe Vale)(lyncombe-vale)
+. #FONT$E417,attr=$30,chars=$00(Lyncombe Vale)(lyncombe-vale)
   $DD20,$02,$01 Trashman's movement delay.
   $DD22,$03,$01 Slowdown and drunk counters.
-N $DD25 #MAP((#PC-$DD25)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
+N $DD25 #MAP((#PC-$DD25)/$0D)(Car,$04:Dustcart,$05:Bike,$06:Bike) (see #R$C293).
   $DD25,$01 Position: #ROW(#PC).
 W $DD26,$02 Screen buffer address (column #N(#PEEK(#PC)&$1F)).
   $DD28,$01 Visible height: #N(#PEEK(#PC)).
@@ -5361,7 +5439,7 @@ W $DE23,$02 Bin tile: #BIN(#PC)
 W $DE25,$02 Gate: #POSITION(#PC).
   $DE27,$01 Row of the gap for the dog: #N(#PEEK(#PC)&$1F).
   $DE28,$01 Flags:
-. #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
+. #MAP(#PEEK(#PC))(unknown,$00:none,$20:there's a dog,$C0:no bin to collect).
 W $DE29,$02 Front door: #POSITION(#PC).
 L $DE1F,$0C,$0C,$02
 
@@ -5379,10 +5457,10 @@ W $DEBA,$02 Dustcart waiting time.
 W $DEBC,$02 Dustcart wait counter.
   $DEBE,$01 First stop for the dustcart.
 T $DEBF,$0E,$0D:$01 Street name:
-. #FONT$E417,attr=$30,chars=0(Widcombe Hill)(widcombe-hill)
+. #FONT$E417,attr=$30,chars=$00(Widcombe Hill)(widcombe-hill)
   $DECD,$02,$01 Trashman's movement delay.
   $DECF,$03,$01 Slowdown and drunk counters.
-N $DED2 #MAP((#PC-$DED2)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
+N $DED2 #MAP((#PC-$DED2)/$0D)(Car,$04:Dustcart,$05:Bike,$06:Bike) (see #R$C293).
   $DED2,$01 Position: #ROW(#PC).
 W $DED3,$02 Screen buffer address (column #N(#PEEK(#PC)&$1F)).
   $DED5,$01 Visible height: #N(#PEEK(#PC)).
@@ -5465,7 +5543,7 @@ W $DFD0,$02 Bin tile: #BIN(#PC)
 W $DFD2,$02 Gate: #POSITION(#PC).
   $DFD4,$01 Row of the gap for the dog: #N(#PEEK(#PC)&$1F).
   $DFD5,$01 Flags:
-. #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
+. #MAP(#PEEK(#PC))(unknown,$00:none,$20:there's a dog,$C0:no bin to collect).
 W $DFD6,$02 Front door: #POSITION(#PC).
 L $DFCC,$0C,$0E,$02
   $E074,$01 Unused.
@@ -5484,10 +5562,10 @@ W $E080,$02 Dustcart waiting time.
 W $E082,$02 Dustcart wait counter.
   $E084,$01 First stop for the dustcart.
 T $E085,$0E,$0D:$01 Street name:
-. #FONT$E417,attr=$30,chars=0(Lansdown Road)(lansdown-road)
+. #FONT$E417,attr=$30,chars=$00(Lansdown Road)(lansdown-road)
   $E093,$02,$01 Trashman's movement delay.
   $E095,$03,$01 Slowdown and drunk counters.
-N $E098 #MAP((#PC-$E098)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
+N $E098 #MAP((#PC-$E098)/$0D)(Car,$04:Dustcart,$05:Bike,$06:Bike) (see #R$C293).
   $E098,$01 Position: #ROW(#PC).
 W $E099,$02 Screen buffer address (column #N(#PEEK(#PC)&$1F)).
   $E09B,$01 Visible height: #N(#PEEK(#PC)).
@@ -5568,7 +5646,7 @@ W $E196,$02 Bin tile: #BIN(#PC)
 W $E198,$02 Gate: #POSITION(#PC).
   $E19A,$01 Row of the gap for the dog: #N(#PEEK(#PC)&$1F).
   $E19B,$01 Flags:
-. #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
+. #MAP(#PEEK(#PC))(unknown,$00:none,$20:there's a dog,$C0:no bin to collect).
 W $E19C,$02 Front door: #POSITION(#PC).
 L $E192,$0C,$0E,$02
 
@@ -5586,10 +5664,10 @@ W $E245,$02 Dustcart waiting time.
 W $E247,$02 Dustcart wait counter.
   $E249,$01 First stop for the dustcart.
 T $E24A,$0E,$0D:$01 Street name:
-. #FONT$E417,attr=$30,chars=0(Milsom Street)(milsom-street)
+. #FONT$E417,attr=$30,chars=$00(Milsom Street)(milsom-street)
   $E258,$02,$01 Trashman's movement delay.
   $E25A,$03,$01 Slowdown and drunk counters.
-N $E25D #MAP((#PC-$E25D)/$0D)(Car,4:Dustcart,5:Bike,6:Bike) (see #R$C293).
+N $E25D #MAP((#PC-$E25D)/$0D)(Car,$04:Dustcart,$05:Bike,$06:Bike) (see #R$C293).
   $E25D,$01 Position: #ROW(#PC).
 W $E25E,$02 Screen buffer address (column #N(#PEEK(#PC)&$1F)).
   $E260,$01 Visible height: #N(#PEEK(#PC)).
@@ -5664,31 +5742,32 @@ N $E351 The rest of the counters and flags (see #R$C387 onwards).
 W $E354,$02 Offer pointer.
   $E356,$01 Traffic wrap position.
 N $E357 The houses along the street (see #R$C38D). The second one has a mistake
-. in the original game: the address of its bin tile is #N$C848 when it should be
-. #N($8C48), so this points into the middle of #R$C595. It never shows, as only
-. the top of this house can be seen at the start of the street.
+. in the original game: the address of its bin tile is #R$C595(#N$C848)
+. when it should be #R$8C48, so this points into the middle of the sprites. It
+. never shows, as only the top of this house can be seen at the start of the
+. street.
 W $E357,$02 Picture: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$100).
 W $E359,$02 Bin: #POSITION(#PC).
 W $E35B,$02 Bin tile: #BIN(#PC)
 W $E35D,$02 Gate: #POSITION(#PC).
   $E35F,$01 Row of the gap for the dog: #N(#PEEK(#PC)&$1F).
   $E360,$01 Flags:
-. #MAP(#PEEK(#PC))(unknown,0:none,32:there's a dog,192:no bin to collect).
+. #MAP(#PEEK(#PC))(unknown,$00:none,$20:there's a dog,$C0:no bin to collect).
 W $E361,$02 Front door: #POSITION(#PC).
 L $E357,$0C,$10,$02
 
 b $E417 Font
 @ $E417 label=Font
 D $E417 The characters from #N$20 (ASCII "space") onwards.
-  $E417,$08 #UDG(#PC,attr=56)
+  $E417,$08 #UDG(#PC,attr=$38)
 L $E417,$08,$5D
   $E6FF,$01 Unused.
 
-u $E700 Loader Flag Byte
+u $E700
 D $E700 This is the first byte from the tape, which says what kind of block it
 . is (#N$FF). It's been stored along with the game's data by #R$E840, which
 . flips bit 7 of everything.
-  $E700,$01
+B $E700,$01
 S $E701,$013F
 
 c $E840 Load Game
@@ -5827,12 +5906,12 @@ N $E8FA An edge has been found.
 u $E905
 S $E905,$1613
 
-u $FF18 Leftover Stack
+u $FF18
 D $FF18 What's left of the stack from before the game was loaded.
-  $FF18,$40,$08
+B $FF18,$40,$08
 
-u $FF58 Default UDGs
+u $FF58
 D $FF58 The letters "A" to "U", which the ROM copies here when the computer
 . starts. The game doesn't use them.
-  $FF58,$08 #UDG(#PC)
+B $FF58,$08 #UDG(#PC)
 L $FF58,$08,$15

@@ -1,6 +1,6 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright New Generation Software 1984, 2027 ArcadeGeek LTD.
 
-> $9E76 ; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+> $9E76 ; Copyright New Generation Software 1984, 2027 ArcadeGeek LTD.
 > $9E76
 > $9E76 @remote=main:$9E9E
 > $9E76 @remote=main:$9F00
